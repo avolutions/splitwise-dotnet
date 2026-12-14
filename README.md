@@ -5,7 +5,7 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** Every endpoint works except creating and updating expenses (see Calling the API). This README
+> **Status: work in progress.** All 27 endpoints work (see Calling the API). This README
 > describes what works today and is updated as features land.
 
 ## Creating a client
@@ -61,6 +61,8 @@ Available today:
 | `client.Expenses.ListAsync(query)` | `GET /get_expenses` (one page) |
 | `client.Expenses.ListAllAsync(query)` | `GET /get_expenses` (all pages, as `IAsyncEnumerable`) |
 | `client.Expenses.GetAsync(id)` | `GET /get_expense/{id}` |
+| `client.Expenses.CreateAsync(request)` | `POST /create_expense` |
+| `client.Expenses.UpdateAsync(id, update)` | `POST /update_expense/{id}` |
 | `client.Expenses.DeleteAsync(id)` | `POST /delete_expense/{id}` |
 | `client.Expenses.UndeleteAsync(id)` | `POST /undelete_expense/{id}` |
 | `client.Comments.ListAsync(expenseId)` | `GET /get_comments` |
@@ -131,7 +133,7 @@ await client.Friends.DeleteAsync(grace.Id);
 If Splitwise reports an error for one of the users in `CreateManyAsync`, the call throws, even though the other users
 may have been added. Call `ListAsync` to see the result.
 
-Expenses (creating and updating expenses is not available yet):
+Expenses:
 
 ```csharp
 // One page: Splitwise returns the 20 newest unless you set Limit and Offset.
@@ -153,6 +155,37 @@ await client.Expenses.DeleteAsync(51023);   // UndeleteAsync restores it
 ```
 
 Dates in filters are sent in UTC. With `GroupId` set, Splitwise ignores `FriendId`.
+
+Creating and changing expenses:
+
+```csharp
+// Split equally between all members of a group, paid by you.
+Expense brunch = await client.Expenses.CreateAsync(
+    ExpenseRequest.SplitEqually(groupId: 391, cost: 25m, description: "Brunch") with { CurrencyCode = "EUR" });
+
+// Explicit shares: paid shares and owed shares must each add up to the cost.
+Expense taxi = await client.Expenses.CreateAsync(ExpenseRequest.ByShares(
+    cost: 30m,
+    description: "Taxi",
+    shares:
+    [
+        ExpenseShareRequest.ById(54123, paidShare: 30m, owedShare: 10m),
+        ExpenseShareRequest.ByEmail("neu@example.com", "Neu", "Yewzer", paidShare: 0m, owedShare: 20m),
+    ]));
+
+// Even split with exact cents: 10.00 for three is 3.34, 3.33 and 3.33. User 54123 paid.
+var shares = ExpenseShareRequest.SplitEvenly(10m, paidByUserId: 54123, userIds: [54123, 67890, 13579]);
+Expense pizza = await client.Expenses.CreateAsync(ExpenseRequest.ByShares(10m, "Pizza", shares, groupId: 391));
+
+// Only the properties you set change. Setting Shares replaces all shares.
+await client.Expenses.UpdateAsync(pizza.Id, new ExpenseUpdate { Description = "Pizza and drinks", Cost = 12m,
+    Shares = ExpenseShareRequest.SplitEvenly(12m, 54123, [54123, 67890, 13579]) });
+```
+
+Amounts may have at most 2 decimal places, and shares that do not add up throw an `ArgumentException` before
+anything is sent. Splitwise reports other problems as HTTP 200 with `errors`; the client throws a
+`SplitwiseApiException` for those. Create and update requests are never retried, so an expense is never created
+twice.
 
 Comments:
 

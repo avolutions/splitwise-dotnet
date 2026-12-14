@@ -39,6 +39,31 @@ internal sealed class ExpensesClient(SplitwiseTransport transport) : IExpensesCl
         return ExpenseMapper.ToModel(response.Expense ?? throw MappingErrors.Missing("response", "expense"));
     }
 
+    public async Task<Expense> CreateAsync(ExpenseRequest request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var body = ExpenseRequestMapper.ToBody(request);
+
+        // Errors arrive as HTTP 200 with a non-empty "errors" object; the transport turns that into an exception.
+        var response = await transport.SendAsync(
+            () => Endpoints.Expenses.Create.CreateRequest(content: JsonBody.Create(body)),
+            SplitwiseJsonContext.Default.CreateExpenseResponse,
+            cancellationToken).ConfigureAwait(false);
+        return SingleExpense(response.Expenses);
+    }
+
+    public async Task<Expense> UpdateAsync(long id, ExpenseUpdate update, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(update);
+        var body = ExpenseRequestMapper.ToBody(update);
+
+        var response = await transport.SendAsync(
+            () => Endpoints.Expenses.Update.CreateRequest(id, JsonBody.Create(body)),
+            SplitwiseJsonContext.Default.UpdateExpenseResponse,
+            cancellationToken).ConfigureAwait(false);
+        return SingleExpense(response.Expenses);
+    }
+
     // A failure arrives as HTTP 200 with "success": false; the transport turns that into an exception.
     public Task DeleteAsync(long id, CancellationToken cancellationToken = default) =>
         transport.SendAsync(() => Endpoints.Expenses.Delete.CreateRequest(id), cancellationToken);
@@ -77,6 +102,15 @@ internal sealed class ExpensesClient(SplitwiseTransport transport) : IExpensesCl
             cancellationToken).ConfigureAwait(false);
         return response.Expenses?.Select(ExpenseMapper.ToModel).ToList() ?? [];
     }
+
+    // Create and update answer with a list of expenses; it holds the one expense that was written.
+    private static Expense SingleExpense(List<Generated.Expense>? expenses) => expenses switch
+    {
+        [var expense] => ExpenseMapper.ToModel(expense),
+        null or [] => throw MappingErrors.Missing("response", "expenses"),
+        _ => throw new SplitwiseApiException(
+            $"Splitwise returned {expenses.Count} expenses where one was expected.", System.Net.HttpStatusCode.OK),
+    };
 
     private static KeyValuePair<string, string?>[] ToQuery(ExpenseQuery query) =>
     [
