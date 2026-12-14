@@ -56,12 +56,18 @@ dotnet run eng/update-spec.cs -- --ref <ref>   # a specific branch, tag or commi
 
 The wrappers `eng/update-spec.sh` and `eng/update-spec.ps1` do the same and pass their arguments on.
 
+Updating needs [Node.js](https://nodejs.org/) (for `npx`) in addition to the .NET SDK. Building and testing the
+library does not.
+
 The script currently:
 
 1. Resolves the ref to an exact commit through the GitHub API.
 2. Downloads that commit and replaces `openapi/upstream/` with the spec files (`splitwise.yaml`, `paths/`, `schemas/`,
    `responses/`).
-3. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
+3. Bundles the multi-file spec into `openapi/splitwise.bundled.json` with
+   [Redocly CLI](https://redocly.com/docs/cli/) (version pinned in the script). Schemas that upstream only references
+   by file become named entries under `components/schemas`.
+4. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
 
 Running it twice for the same commit produces no changes. Set `GITHUB_TOKEN` if you hit the GitHub API rate limit.
 

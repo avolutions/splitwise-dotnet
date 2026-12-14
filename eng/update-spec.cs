@@ -3,14 +3,18 @@
 // Usage (from anywhere in the repository):
 //   dotnet run eng/update-spec.cs [-- --ref <branch|tag|commit>]     (default ref: main)
 //
+// Requires Node.js (for npx) to bundle the spec with Redocly. Node is only needed here, never to build the library.
 // Set GITHUB_TOKEN to avoid the GitHub API rate limit for anonymous requests.
 
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Formats.Tar;
 using System.IO.Compression;
 using System.Net.Http.Headers;
 using System.Text.Json;
 
 const string UpstreamRepository = "splitwise/api-docs";
+const string RedoclyCli = "@redocly/cli@2.91.0";
 
 // The entry file and the folders its relative $refs point into.
 string[] specEntries = ["splitwise.yaml", "paths", "schemas", "responses"];
@@ -101,6 +105,18 @@ finally
     tempDirectory.Delete(recursive: true);
 }
 
+// 3. Bundle the multi-file spec into one JSON document. Redocly resolves the relative $refs (including the
+//    non-standard `paths: $ref`) and turns schemas referenced by file into named entries under components.
+Console.WriteLine($"Bundling with {RedoclyCli} ...");
+Environment.SetEnvironmentVariable("REDOCLY_TELEMETRY", "off");
+Environment.SetEnvironmentVariable("REDOCLY_SUPPRESS_UPDATE_NOTICE", "true");
+Environment.SetEnvironmentVariable("NPM_CONFIG_UPDATE_NOTIFIER", "false");
+await RunAsync(
+    FindOnPath(OperatingSystem.IsWindows() ? "npx.cmd" : "npx"),
+    ["--yes", RedoclyCli, "bundle", "openapi/upstream/splitwise.yaml", "--output", "openapi/splitwise.bundled.json", "--ext", "json"],
+    repoRoot);
+Console.WriteLine("  wrote openapi/splitwise.bundled.json");
+
 // 6. Record the imported version.
 var specVersion = $"""
     repository: https://github.com/{UpstreamRepository}
@@ -112,6 +128,43 @@ await File.WriteAllTextAsync(Path.Combine(openApiDirectory, "SPEC_VERSION"), spe
 Console.WriteLine("  wrote openapi/SPEC_VERSION");
 
 return 0;
+
+// Returns the full path of a program on the PATH. Windows batch files such as npx.cmd misbehave when
+// started by bare name from another process (they resolve their own folder to the working directory).
+static string FindOnPath(string fileName)
+{
+    var directories = (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
+    return directories.Select(directory => Path.Combine(directory, fileName)).FirstOrDefault(File.Exists)
+        ?? throw new InvalidOperationException($"'{fileName}' was not found on the PATH. Is it installed?");
+}
+
+static async Task RunAsync(string fileName, string[] arguments, string workingDirectory)
+{
+    var startInfo = new ProcessStartInfo(fileName) { WorkingDirectory = workingDirectory };
+    foreach (var argument in arguments)
+    {
+        startInfo.ArgumentList.Add(argument);
+    }
+
+    Process process;
+    try
+    {
+        process = Process.Start(startInfo) ?? throw new InvalidOperationException($"Could not start '{fileName}'.");
+    }
+    catch (Win32Exception exception)
+    {
+        throw new InvalidOperationException($"'{fileName}' was not found. Is it installed and on the PATH?", exception);
+    }
+
+    using (process)
+    {
+        await process.WaitForExitAsync();
+        if (process.ExitCode != 0)
+        {
+            throw new InvalidOperationException($"'{fileName} {string.Join(' ', arguments)}' failed with exit code {process.ExitCode}.");
+        }
+    }
+}
 
 static int CopyDirectory(string source, string target)
 {
