@@ -53,5 +53,7 @@
   {"op": "test", "path": "/components/schemas/DeleteCommentResponse/properties/comment/allOf/0/$ref", "value": "#/components/schemas/Comment"},
   {"op": "replace", "path": "/components/schemas/DeleteCommentResponse/properties/comment", "value": {"$ref": "#/components/schemas/Comment"}},
   {"op": "test", "path": "/paths/~1get_expenses/get/parameters/4/name", "value": "updated_after"},
-  {"op": "replace", "path": "/paths/~1get_expenses/get/parameters/4/schema/format", "value": "date-time"}
+  {"op": "replace", "path": "/paths/~1get_expenses/get/parameters/4/schema/format", "value": "date-time"},
+  {"op": "test", "path": "/paths/~1update_user~1{id}/post/responses/200/content/application~1json/schema/$ref", "value": "#/components/schemas/User"},
+  {"op": "replace", "path": "/paths/~1update_user~1{id}/post/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/GetUserResponse"}}
 ]

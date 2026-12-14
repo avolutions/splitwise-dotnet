@@ -30,11 +30,10 @@ internal sealed class UsersClient(SplitwiseTransport transport) : IUsersClient
         ArgumentNullException.ThrowIfNull(request);
         var body = UserMapper.ToDto(request);
 
-        // The spec documents the updated user as the whole response body, not wrapped in {"user": ...}.
         var response = await transport.SendAsync(
             () => Endpoints.Users.Update.CreateRequest(id, JsonContent.Create(body, SplitwiseJsonContext.Default.UpdateUserRequest)),
-            SplitwiseJsonContext.Default.User,
+            SplitwiseJsonContext.Default.GetUserResponse,
             cancellationToken).ConfigureAwait(false);
-        return UserMapper.ToModel(response);
+        return UserMapper.ToModel(response.User ?? throw MappingErrors.Missing("response", "user"));
     }
 }

@@ -9,7 +9,10 @@ namespace Splitwise.Models;
 /// </remarks>
 public sealed record ExpenseUpdate
 {
-    /// <summary>The new total cost. At most 2 decimal places. With <see cref="Shares"/>, they must add up to it.</summary>
+    /// <summary>
+    /// The new total cost. At most 2 decimal places. Splitwise does not split a new cost again by itself: set
+    /// <see cref="Shares"/> too, adding up to the new cost, or Splitwise rejects the update.
+    /// </summary>
     public decimal? Cost { get; init; }
 
     /// <summary>The new description.</summary>

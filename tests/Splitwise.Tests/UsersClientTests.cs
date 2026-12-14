@@ -135,7 +135,7 @@ public sealed class UsersClientTests : IDisposable
     [TestMethod]
     public async Task UpdateAsync_PostsOnlyTheSetFieldsAsJson()
     {
-        _handler.RespondJson(UserJson);
+        _handler.RespondJson("""{"user":""" + UserJson + ""","errors":[]}""");
 
         var user = await _client.Users.UpdateAsync(42, new UpdateUserRequest { FirstName = "Ada", DefaultCurrency = "EUR" });
 

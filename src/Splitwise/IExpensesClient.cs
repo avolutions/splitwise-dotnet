@@ -36,7 +36,9 @@ public interface IExpensesClient
     /// <param name="id">The expense's ID.</param>
     /// <param name="cancellationToken">A token to cancel the request.</param>
     /// <returns>The expense.</returns>
-    /// <exception cref="SplitwiseNotFoundException">The expense does not exist or is not visible to you.</exception>
+    /// <exception cref="SplitwiseForbiddenException">
+    /// The expense does not exist or is not visible to you: Splitwise answers both with HTTP 403.
+    /// </exception>
     /// <exception cref="SplitwiseApiException">Splitwise rejected the request.</exception>
     Task<Expense> GetAsync(long id, CancellationToken cancellationToken = default);
 

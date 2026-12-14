@@ -299,7 +299,8 @@ retried. Every attempt has its own timeout, and canceling your `CancellationToke
 After the last retry, the last error is thrown.
 
 Specific statuses have their own subclass: `SplitwiseAuthenticationException` (401), `SplitwiseForbiddenException`
-(403), `SplitwiseNotFoundException` (404) and `SplitwiseRateLimitException` (429, with `RetryAfter`).
+(403), `SplitwiseNotFoundException` (404) and `SplitwiseRateLimitException` (429, with `RetryAfter`). For an expense
+that does not exist, Splitwise answers 403, so `GetAsync` throws `SplitwiseForbiddenException` there.
 
 ## Dependency injection
 
@@ -402,8 +403,6 @@ dotnet test
 
 Warnings are errors, and analyzers run at the `latest-recommended` level.
 
-Integration tests against the live API are skipped unless `SPLITWISE_API_KEY` is set.
-
 The contract tests in `tests/Splitwise.Tests/Contract` check every endpoint against `openapi/splitwise.bundled.json`:
 the request must use the documented method and path, a response built from the documented schema must be readable,
 the response examples of the spec must succeed or fail as documented, and every documented error status must throw its
@@ -411,6 +410,28 @@ exception type (for example 404 → `SplitwiseNotFoundException`).
 
 CI also publishes `samples/ConsoleNoDi` with Native AOT, so trimming or AOT warnings in the library fail the build.
 Publishing it locally on Windows needs the "Desktop development with C++" workload of Visual Studio.
+
+### Integration tests
+
+The tests in `tests/Splitwise.IntegrationTests` call the live API and are skipped unless `SPLITWISE_API_KEY` is set:
+
+```sh
+export SPLITWISE_API_KEY=<your key>          # PowerShell: $env:SPLITWISE_API_KEY = "<your key>"
+dotnet test --project tests/Splitwise.IntegrationTests
+```
+
+- `ReadOnlyTests` read every list and single item (users, groups, friends, expenses with paging, notifications,
+  currencies, categories) and check error handling with an unknown expense and an invalid key. `update_user` is
+  called with your own first name, so nothing changes.
+- `RoundTripTests` create a group named `splitwise-dotnet test <time>`, delete and restore it, add an expense, update
+  it, comment on it, delete and restore it, and finally delete the group. The group is deleted even if a step fails.
+  It stays in your account's deleted groups.
+- `OAuthTests` run only with `SPLITWISE_CLIENT_ID` and `SPLITWISE_CLIENT_SECRET` set. They send an invalid code to
+  the token endpoint and check that it throws `SplitwiseOAuthException`. Splitwise answers an invalid code and invalid
+  app credentials alike (an HTML 404 page), so only a full sign-in in a browser shows that the credentials work.
+
+They are not run in CI. Use an account you test with: the round trip creates real data, and Splitwise may send
+notifications about it.
 
 ## Repository layout
 

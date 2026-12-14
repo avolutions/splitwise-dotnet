@@ -46,3 +46,9 @@ before each replacement fail the update if upstream changes this shape.
 ## `get_expenses`: `updated_after` has format `update-time`
 
 `update-time` is not a format; every other date parameter uses `date-time`. Replaced with `date-time`.
+
+## `update_user` returns the user wrapped in `user`
+
+The spec documents the updated user as the whole response body. The live API answers like `get_user`:
+`{"user": {...}, "errors": []}`. The response schema is replaced with `GetUserResponse`; the `test` operation fails
+the update if upstream changes the documented response.
