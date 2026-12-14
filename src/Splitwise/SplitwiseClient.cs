@@ -59,6 +59,7 @@ public sealed class SplitwiseClient : ISplitwiseClient, IDisposable
         Users = new UsersClient(Transport);
         Groups = new GroupsClient(Transport);
         Friends = new FriendsClient(Transport);
+        Expenses = new ExpensesClient(Transport);
         Comments = new CommentsClient(Transport);
         Notifications = new NotificationsClient(Transport);
         Other = new OtherClient(Transport);
@@ -74,6 +75,9 @@ public sealed class SplitwiseClient : ISplitwiseClient, IDisposable
 
     /// <inheritdoc />
     public IFriendsClient Friends { get; }
+
+    /// <inheritdoc />
+    public IExpensesClient Expenses { get; }
 
     /// <inheritdoc />
     public ICommentsClient Comments { get; }

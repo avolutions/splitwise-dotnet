@@ -3,6 +3,12 @@ Splitwise.ICommentsClient
 Splitwise.ICommentsClient.CreateAsync(long expenseId, string! content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.Comment!>!
 Splitwise.ICommentsClient.DeleteAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.Comment!>!
 Splitwise.ICommentsClient.ListAsync(long expenseId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Comment!>!>!
+Splitwise.IExpensesClient
+Splitwise.IExpensesClient.DeleteAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Splitwise.IExpensesClient.GetAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.Expense!>!
+Splitwise.IExpensesClient.ListAllAsync(Splitwise.Models.ExpenseQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Splitwise.Models.Expense!>!
+Splitwise.IExpensesClient.ListAsync(Splitwise.Models.ExpenseQuery? query = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Expense!>!>!
+Splitwise.IExpensesClient.UndeleteAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Splitwise.IFriendsClient
 Splitwise.IFriendsClient.CreateAsync(Splitwise.Models.CreateFriendRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.Friend!>!
 Splitwise.IFriendsClient.CreateManyAsync(System.Collections.Generic.IReadOnlyList<Splitwise.Models.CreateFriendRequest!>! requests, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Friend!>!>!
@@ -24,6 +30,7 @@ Splitwise.IOtherClient.GetCategoriesAsync(System.Threading.CancellationToken can
 Splitwise.IOtherClient.GetCurrenciesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Currency!>!>!
 Splitwise.ISplitwiseClient
 Splitwise.ISplitwiseClient.Comments.get -> Splitwise.ICommentsClient!
+Splitwise.ISplitwiseClient.Expenses.get -> Splitwise.IExpensesClient!
 Splitwise.ISplitwiseClient.Friends.get -> Splitwise.IFriendsClient!
 Splitwise.ISplitwiseClient.Groups.get -> Splitwise.IGroupsClient!
 Splitwise.ISplitwiseClient.Notifications.get -> Splitwise.INotificationsClient!
@@ -164,6 +171,117 @@ Splitwise.Models.Debt.From.get -> long
 Splitwise.Models.Debt.From.init -> void
 Splitwise.Models.Debt.To.get -> long
 Splitwise.Models.Debt.To.init -> void
+Splitwise.Models.Expense
+Splitwise.Models.Expense.<Clone>$() -> Splitwise.Models.Expense!
+Splitwise.Models.Expense.Category.get -> Splitwise.Models.ExpenseCategory?
+Splitwise.Models.Expense.Category.init -> void
+Splitwise.Models.Expense.Comments.get -> System.Collections.Generic.IReadOnlyList<Splitwise.Models.Comment!>!
+Splitwise.Models.Expense.Comments.init -> void
+Splitwise.Models.Expense.CommentsCount.get -> int
+Splitwise.Models.Expense.CommentsCount.init -> void
+Splitwise.Models.Expense.Cost.get -> decimal
+Splitwise.Models.Expense.Cost.init -> void
+Splitwise.Models.Expense.CreatedAt.get -> System.DateTimeOffset?
+Splitwise.Models.Expense.CreatedAt.init -> void
+Splitwise.Models.Expense.CreatedBy.get -> Splitwise.Models.User?
+Splitwise.Models.Expense.CreatedBy.init -> void
+Splitwise.Models.Expense.CurrencyCode.get -> string!
+Splitwise.Models.Expense.CurrencyCode.init -> void
+Splitwise.Models.Expense.Date.get -> System.DateTimeOffset?
+Splitwise.Models.Expense.Date.init -> void
+Splitwise.Models.Expense.DeletedAt.get -> System.DateTimeOffset?
+Splitwise.Models.Expense.DeletedAt.init -> void
+Splitwise.Models.Expense.DeletedBy.get -> Splitwise.Models.User?
+Splitwise.Models.Expense.DeletedBy.init -> void
+Splitwise.Models.Expense.Description.get -> string!
+Splitwise.Models.Expense.Description.init -> void
+Splitwise.Models.Expense.Details.get -> string?
+Splitwise.Models.Expense.Details.init -> void
+Splitwise.Models.Expense.EmailReminder.get -> bool
+Splitwise.Models.Expense.EmailReminder.init -> void
+Splitwise.Models.Expense.EmailReminderInAdvance.get -> int?
+Splitwise.Models.Expense.EmailReminderInAdvance.init -> void
+Splitwise.Models.Expense.Equals(Splitwise.Models.Expense? other) -> bool
+Splitwise.Models.Expense.Expense() -> void
+Splitwise.Models.Expense.ExpenseBundleId.get -> long?
+Splitwise.Models.Expense.ExpenseBundleId.init -> void
+Splitwise.Models.Expense.FriendshipId.get -> long?
+Splitwise.Models.Expense.FriendshipId.init -> void
+Splitwise.Models.Expense.GroupId.get -> long?
+Splitwise.Models.Expense.GroupId.init -> void
+Splitwise.Models.Expense.Id.get -> long
+Splitwise.Models.Expense.Id.init -> void
+Splitwise.Models.Expense.IsDeleted.get -> bool
+Splitwise.Models.Expense.NextRepeat.get -> System.DateTimeOffset?
+Splitwise.Models.Expense.NextRepeat.init -> void
+Splitwise.Models.Expense.Payment.get -> bool
+Splitwise.Models.Expense.Payment.init -> void
+Splitwise.Models.Expense.Receipt.get -> Splitwise.Models.ExpenseReceipt?
+Splitwise.Models.Expense.Receipt.init -> void
+Splitwise.Models.Expense.Repayments.get -> System.Collections.Generic.IReadOnlyList<Splitwise.Models.Repayment!>!
+Splitwise.Models.Expense.Repayments.init -> void
+Splitwise.Models.Expense.RepeatInterval.get -> Splitwise.Models.RepeatInterval
+Splitwise.Models.Expense.RepeatInterval.init -> void
+Splitwise.Models.Expense.Repeats.get -> bool
+Splitwise.Models.Expense.Repeats.init -> void
+Splitwise.Models.Expense.TransactionConfirmed.get -> bool
+Splitwise.Models.Expense.TransactionConfirmed.init -> void
+Splitwise.Models.Expense.UpdatedAt.get -> System.DateTimeOffset?
+Splitwise.Models.Expense.UpdatedAt.init -> void
+Splitwise.Models.Expense.UpdatedBy.get -> Splitwise.Models.User?
+Splitwise.Models.Expense.UpdatedBy.init -> void
+Splitwise.Models.Expense.Users.get -> System.Collections.Generic.IReadOnlyList<Splitwise.Models.ExpenseShare!>!
+Splitwise.Models.Expense.Users.init -> void
+Splitwise.Models.ExpenseCategory
+Splitwise.Models.ExpenseCategory.<Clone>$() -> Splitwise.Models.ExpenseCategory!
+Splitwise.Models.ExpenseCategory.Equals(Splitwise.Models.ExpenseCategory? other) -> bool
+Splitwise.Models.ExpenseCategory.ExpenseCategory() -> void
+Splitwise.Models.ExpenseCategory.Id.get -> long
+Splitwise.Models.ExpenseCategory.Id.init -> void
+Splitwise.Models.ExpenseCategory.Name.get -> string!
+Splitwise.Models.ExpenseCategory.Name.init -> void
+Splitwise.Models.ExpenseQuery
+Splitwise.Models.ExpenseQuery.<Clone>$() -> Splitwise.Models.ExpenseQuery!
+Splitwise.Models.ExpenseQuery.DatedAfter.get -> System.DateTimeOffset?
+Splitwise.Models.ExpenseQuery.DatedAfter.init -> void
+Splitwise.Models.ExpenseQuery.DatedBefore.get -> System.DateTimeOffset?
+Splitwise.Models.ExpenseQuery.DatedBefore.init -> void
+Splitwise.Models.ExpenseQuery.Equals(Splitwise.Models.ExpenseQuery? other) -> bool
+Splitwise.Models.ExpenseQuery.ExpenseQuery() -> void
+Splitwise.Models.ExpenseQuery.FriendId.get -> long?
+Splitwise.Models.ExpenseQuery.FriendId.init -> void
+Splitwise.Models.ExpenseQuery.GroupId.get -> long?
+Splitwise.Models.ExpenseQuery.GroupId.init -> void
+Splitwise.Models.ExpenseQuery.Limit.get -> int?
+Splitwise.Models.ExpenseQuery.Limit.init -> void
+Splitwise.Models.ExpenseQuery.Offset.get -> int?
+Splitwise.Models.ExpenseQuery.Offset.init -> void
+Splitwise.Models.ExpenseQuery.UpdatedAfter.get -> System.DateTimeOffset?
+Splitwise.Models.ExpenseQuery.UpdatedAfter.init -> void
+Splitwise.Models.ExpenseQuery.UpdatedBefore.get -> System.DateTimeOffset?
+Splitwise.Models.ExpenseQuery.UpdatedBefore.init -> void
+Splitwise.Models.ExpenseReceipt
+Splitwise.Models.ExpenseReceipt.<Clone>$() -> Splitwise.Models.ExpenseReceipt!
+Splitwise.Models.ExpenseReceipt.Equals(Splitwise.Models.ExpenseReceipt? other) -> bool
+Splitwise.Models.ExpenseReceipt.ExpenseReceipt() -> void
+Splitwise.Models.ExpenseReceipt.Large.get -> System.Uri?
+Splitwise.Models.ExpenseReceipt.Large.init -> void
+Splitwise.Models.ExpenseReceipt.Original.get -> System.Uri?
+Splitwise.Models.ExpenseReceipt.Original.init -> void
+Splitwise.Models.ExpenseShare
+Splitwise.Models.ExpenseShare.<Clone>$() -> Splitwise.Models.ExpenseShare!
+Splitwise.Models.ExpenseShare.Equals(Splitwise.Models.ExpenseShare? other) -> bool
+Splitwise.Models.ExpenseShare.ExpenseShare() -> void
+Splitwise.Models.ExpenseShare.NetBalance.get -> decimal
+Splitwise.Models.ExpenseShare.NetBalance.init -> void
+Splitwise.Models.ExpenseShare.OwedShare.get -> decimal
+Splitwise.Models.ExpenseShare.OwedShare.init -> void
+Splitwise.Models.ExpenseShare.PaidShare.get -> decimal
+Splitwise.Models.ExpenseShare.PaidShare.init -> void
+Splitwise.Models.ExpenseShare.User.get -> Splitwise.Models.CommentUser?
+Splitwise.Models.ExpenseShare.User.init -> void
+Splitwise.Models.ExpenseShare.UserId.get -> long
+Splitwise.Models.ExpenseShare.UserId.init -> void
 Splitwise.Models.Friend
 Splitwise.Models.Friend.Balance.get -> System.Collections.Generic.IReadOnlyList<Splitwise.Models.Balance!>!
 Splitwise.Models.Friend.Balance.init -> void
@@ -312,6 +430,23 @@ Splitwise.Models.RegistrationStatus.Confirmed = 1 -> Splitwise.Models.Registrati
 Splitwise.Models.RegistrationStatus.Dummy = 2 -> Splitwise.Models.RegistrationStatus
 Splitwise.Models.RegistrationStatus.Invited = 3 -> Splitwise.Models.RegistrationStatus
 Splitwise.Models.RegistrationStatus.Unknown = 0 -> Splitwise.Models.RegistrationStatus
+Splitwise.Models.Repayment
+Splitwise.Models.Repayment.<Clone>$() -> Splitwise.Models.Repayment!
+Splitwise.Models.Repayment.Amount.get -> decimal
+Splitwise.Models.Repayment.Amount.init -> void
+Splitwise.Models.Repayment.Equals(Splitwise.Models.Repayment? other) -> bool
+Splitwise.Models.Repayment.From.get -> long
+Splitwise.Models.Repayment.From.init -> void
+Splitwise.Models.Repayment.Repayment() -> void
+Splitwise.Models.Repayment.To.get -> long
+Splitwise.Models.Repayment.To.init -> void
+Splitwise.Models.RepeatInterval
+Splitwise.Models.RepeatInterval.Fortnightly = 3 -> Splitwise.Models.RepeatInterval
+Splitwise.Models.RepeatInterval.Monthly = 4 -> Splitwise.Models.RepeatInterval
+Splitwise.Models.RepeatInterval.Never = 1 -> Splitwise.Models.RepeatInterval
+Splitwise.Models.RepeatInterval.Unknown = 0 -> Splitwise.Models.RepeatInterval
+Splitwise.Models.RepeatInterval.Weekly = 2 -> Splitwise.Models.RepeatInterval
+Splitwise.Models.RepeatInterval.Yearly = 5 -> Splitwise.Models.RepeatInterval
 Splitwise.Models.UpdateUserRequest
 Splitwise.Models.UpdateUserRequest.<Clone>$() -> Splitwise.Models.UpdateUserRequest!
 Splitwise.Models.UpdateUserRequest.DefaultCurrency.get -> string?
@@ -366,6 +501,7 @@ Splitwise.SplitwiseAuthenticationException.SplitwiseAuthenticationException(stri
 Splitwise.SplitwiseClient
 Splitwise.SplitwiseClient.Comments.get -> Splitwise.ICommentsClient!
 Splitwise.SplitwiseClient.Dispose() -> void
+Splitwise.SplitwiseClient.Expenses.get -> Splitwise.IExpensesClient!
 Splitwise.SplitwiseClient.Friends.get -> Splitwise.IFriendsClient!
 Splitwise.SplitwiseClient.Groups.get -> Splitwise.IGroupsClient!
 Splitwise.SplitwiseClient.Notifications.get -> Splitwise.INotificationsClient!
@@ -431,6 +567,21 @@ override Splitwise.Models.CurrentUser.ToString() -> string!
 override Splitwise.Models.Debt.Equals(object? obj) -> bool
 override Splitwise.Models.Debt.GetHashCode() -> int
 override Splitwise.Models.Debt.ToString() -> string!
+override Splitwise.Models.Expense.Equals(object? obj) -> bool
+override Splitwise.Models.Expense.GetHashCode() -> int
+override Splitwise.Models.Expense.ToString() -> string!
+override Splitwise.Models.ExpenseCategory.Equals(object? obj) -> bool
+override Splitwise.Models.ExpenseCategory.GetHashCode() -> int
+override Splitwise.Models.ExpenseCategory.ToString() -> string!
+override Splitwise.Models.ExpenseQuery.Equals(object? obj) -> bool
+override Splitwise.Models.ExpenseQuery.GetHashCode() -> int
+override Splitwise.Models.ExpenseQuery.ToString() -> string!
+override Splitwise.Models.ExpenseReceipt.Equals(object? obj) -> bool
+override Splitwise.Models.ExpenseReceipt.GetHashCode() -> int
+override Splitwise.Models.ExpenseReceipt.ToString() -> string!
+override Splitwise.Models.ExpenseShare.Equals(object? obj) -> bool
+override Splitwise.Models.ExpenseShare.GetHashCode() -> int
+override Splitwise.Models.ExpenseShare.ToString() -> string!
 override Splitwise.Models.Friend.<Clone>$() -> Splitwise.Models.Friend!
 override Splitwise.Models.Friend.Equals(object? obj) -> bool
 override Splitwise.Models.Friend.GetHashCode() -> int
@@ -460,6 +611,9 @@ override Splitwise.Models.Notification.ToString() -> string!
 override Splitwise.Models.NotificationSource.Equals(object? obj) -> bool
 override Splitwise.Models.NotificationSource.GetHashCode() -> int
 override Splitwise.Models.NotificationSource.ToString() -> string!
+override Splitwise.Models.Repayment.Equals(object? obj) -> bool
+override Splitwise.Models.Repayment.GetHashCode() -> int
+override Splitwise.Models.Repayment.ToString() -> string!
 override Splitwise.Models.UpdateUserRequest.Equals(object? obj) -> bool
 override Splitwise.Models.UpdateUserRequest.GetHashCode() -> int
 override Splitwise.Models.UpdateUserRequest.ToString() -> string!
@@ -492,6 +646,16 @@ static Splitwise.Models.CurrentUser.operator !=(Splitwise.Models.CurrentUser? le
 static Splitwise.Models.CurrentUser.operator ==(Splitwise.Models.CurrentUser? left, Splitwise.Models.CurrentUser? right) -> bool
 static Splitwise.Models.Debt.operator !=(Splitwise.Models.Debt? left, Splitwise.Models.Debt? right) -> bool
 static Splitwise.Models.Debt.operator ==(Splitwise.Models.Debt? left, Splitwise.Models.Debt? right) -> bool
+static Splitwise.Models.Expense.operator !=(Splitwise.Models.Expense? left, Splitwise.Models.Expense? right) -> bool
+static Splitwise.Models.Expense.operator ==(Splitwise.Models.Expense? left, Splitwise.Models.Expense? right) -> bool
+static Splitwise.Models.ExpenseCategory.operator !=(Splitwise.Models.ExpenseCategory? left, Splitwise.Models.ExpenseCategory? right) -> bool
+static Splitwise.Models.ExpenseCategory.operator ==(Splitwise.Models.ExpenseCategory? left, Splitwise.Models.ExpenseCategory? right) -> bool
+static Splitwise.Models.ExpenseQuery.operator !=(Splitwise.Models.ExpenseQuery? left, Splitwise.Models.ExpenseQuery? right) -> bool
+static Splitwise.Models.ExpenseQuery.operator ==(Splitwise.Models.ExpenseQuery? left, Splitwise.Models.ExpenseQuery? right) -> bool
+static Splitwise.Models.ExpenseReceipt.operator !=(Splitwise.Models.ExpenseReceipt? left, Splitwise.Models.ExpenseReceipt? right) -> bool
+static Splitwise.Models.ExpenseReceipt.operator ==(Splitwise.Models.ExpenseReceipt? left, Splitwise.Models.ExpenseReceipt? right) -> bool
+static Splitwise.Models.ExpenseShare.operator !=(Splitwise.Models.ExpenseShare? left, Splitwise.Models.ExpenseShare? right) -> bool
+static Splitwise.Models.ExpenseShare.operator ==(Splitwise.Models.ExpenseShare? left, Splitwise.Models.ExpenseShare? right) -> bool
 static Splitwise.Models.Friend.operator !=(Splitwise.Models.Friend? left, Splitwise.Models.Friend? right) -> bool
 static Splitwise.Models.Friend.operator ==(Splitwise.Models.Friend? left, Splitwise.Models.Friend? right) -> bool
 static Splitwise.Models.FriendGroupBalance.operator !=(Splitwise.Models.FriendGroupBalance? left, Splitwise.Models.FriendGroupBalance? right) -> bool
@@ -512,6 +676,8 @@ static Splitwise.Models.Notification.operator !=(Splitwise.Models.Notification? 
 static Splitwise.Models.Notification.operator ==(Splitwise.Models.Notification? left, Splitwise.Models.Notification? right) -> bool
 static Splitwise.Models.NotificationSource.operator !=(Splitwise.Models.NotificationSource? left, Splitwise.Models.NotificationSource? right) -> bool
 static Splitwise.Models.NotificationSource.operator ==(Splitwise.Models.NotificationSource? left, Splitwise.Models.NotificationSource? right) -> bool
+static Splitwise.Models.Repayment.operator !=(Splitwise.Models.Repayment? left, Splitwise.Models.Repayment? right) -> bool
+static Splitwise.Models.Repayment.operator ==(Splitwise.Models.Repayment? left, Splitwise.Models.Repayment? right) -> bool
 static Splitwise.Models.UpdateUserRequest.operator !=(Splitwise.Models.UpdateUserRequest? left, Splitwise.Models.UpdateUserRequest? right) -> bool
 static Splitwise.Models.UpdateUserRequest.operator ==(Splitwise.Models.UpdateUserRequest? left, Splitwise.Models.UpdateUserRequest? right) -> bool
 static Splitwise.Models.User.operator !=(Splitwise.Models.User? left, Splitwise.Models.User? right) -> bool

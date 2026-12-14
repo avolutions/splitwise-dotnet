@@ -5,7 +5,7 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** Every endpoint except expenses works so far (see Calling the API). This README
+> **Status: work in progress.** Every endpoint works except creating and updating expenses (see Calling the API). This README
 > describes what works today and is updated as features land.
 
 ## Creating a client
@@ -58,6 +58,11 @@ Available today:
 | `client.Friends.CreateAsync(request)` | `POST /create_friend` |
 | `client.Friends.CreateManyAsync(requests)` | `POST /create_friends` |
 | `client.Friends.DeleteAsync(id)` | `POST /delete_friend/{id}` |
+| `client.Expenses.ListAsync(query)` | `GET /get_expenses` (one page) |
+| `client.Expenses.ListAllAsync(query)` | `GET /get_expenses` (all pages, as `IAsyncEnumerable`) |
+| `client.Expenses.GetAsync(id)` | `GET /get_expense/{id}` |
+| `client.Expenses.DeleteAsync(id)` | `POST /delete_expense/{id}` |
+| `client.Expenses.UndeleteAsync(id)` | `POST /undelete_expense/{id}` |
 | `client.Comments.ListAsync(expenseId)` | `GET /get_comments` |
 | `client.Comments.CreateAsync(expenseId, content)` | `POST /create_comment` |
 | `client.Comments.DeleteAsync(id)` | `POST /delete_comment/{id}` |
@@ -125,6 +130,29 @@ await client.Friends.DeleteAsync(grace.Id);
 
 If Splitwise reports an error for one of the users in `CreateManyAsync`, the call throws, even though the other users
 may have been added. Call `ListAsync` to see the result.
+
+Expenses (creating and updating expenses is not available yet):
+
+```csharp
+// One page: Splitwise returns the 20 newest unless you set Limit and Offset.
+IReadOnlyList<Expense> latest = await client.Expenses.ListAsync();
+
+// Every matching expense. Further pages are requested while you enumerate (100 per request unless Limit is set).
+var query = new ExpenseQuery { GroupId = 391, DatedAfter = new DateTimeOffset(2024, 1, 1, 0, 0, 0, TimeSpan.Zero) };
+await foreach (Expense expense in client.Expenses.ListAllAsync(query))
+{
+    if (expense.IsDeleted) continue;
+    Console.WriteLine($"{expense.Date:d} {expense.Description}: {expense.Cost} {expense.CurrencyCode}");
+    foreach (ExpenseShare share in expense.Users)
+    {
+        Console.WriteLine($"  {share.User?.FirstName ?? share.UserId.ToString()}: paid {share.PaidShare}, owes {share.OwedShare}");
+    }
+}
+
+await client.Expenses.DeleteAsync(51023);   // UndeleteAsync restores it
+```
+
+Dates in filters are sent in UTC. With `GroupId` set, Splitwise ignores `FriendId`.
 
 Comments:
 

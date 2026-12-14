@@ -12,7 +12,7 @@ namespace Splitwise.Tests;
 public sealed class EndpointCoverageTests
 {
     // Registry groups whose resource client is not written yet. Remove a group here when its client is added.
-    private static readonly HashSet<string> PendingClients = ["Expenses"];
+    private static readonly HashSet<string> PendingClients = [];
 
     private static readonly string[] HttpMethods = ["get", "put", "post", "delete", "options", "head", "patch", "trace"];
 
