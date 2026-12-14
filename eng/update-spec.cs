@@ -1,7 +1,13 @@
 // Updates the Splitwise OpenAPI spec in openapi/ from https://github.com/splitwise/api-docs.
 //
 // Usage (from anywhere in the repository):
-//   dotnet run eng/update-spec.cs [-- --ref <branch|tag|commit>]     (default ref: main)
+//   dotnet run eng/update-spec.cs [-- [--ref <branch|tag|commit>] [--summary <file>]]
+//
+//   --ref      upstream ref to import (default: main)
+//   --summary  also write the summary as Markdown to this file (used as the pull request body by update-spec.yml)
+//
+// Exits with 1 if the build or the tests fail after the update; the files are updated and the summary is written
+// anyway, so the failure can be reviewed.
 //
 // Requires Node.js (for npx) to bundle the spec with Redocly. Node is only needed here, never to build the library.
 // Set GITHUB_TOKEN to avoid the GitHub API rate limit for anonymous requests.
@@ -22,15 +28,20 @@ const string RedoclyCli = "@redocly/cli@2.91.0";
 string[] specEntries = ["splitwise.yaml", "paths", "schemas", "responses"];
 
 var gitRef = "main";
+string? summaryFile = null;
 for (var i = 0; i < args.Length; i++)
 {
     if (args[i] == "--ref" && i + 1 < args.Length)
     {
         gitRef = args[++i];
     }
+    else if (args[i] == "--summary" && i + 1 < args.Length)
+    {
+        summaryFile = Path.GetFullPath(args[++i]);
+    }
     else
     {
-        Console.Error.WriteLine("Usage: dotnet run eng/update-spec.cs [-- --ref <branch|tag|commit>]");
+        Console.Error.WriteLine("Usage: dotnet run eng/update-spec.cs [-- [--ref <branch|tag|commit>] [--summary <file>]]");
         return 1;
     }
 }
@@ -38,6 +49,18 @@ for (var i = 0; i < args.Length; i++)
 var repoRoot = FindRepositoryRoot();
 var openApiDirectory = Path.Combine(repoRoot, "openapi");
 var upstreamDirectory = Path.Combine(openApiDirectory, "upstream");
+var bundlePath = Path.Combine(openApiDirectory, "splitwise.bundled.json");
+var specVersionPath = Path.Combine(openApiDirectory, "SPEC_VERSION");
+var generatedPath = Path.Combine(repoRoot, "src", "Splitwise", "Generated", "SplitwiseDtos.g.cs");
+
+// Remember the current state for the summary at the end.
+var oldSpec = File.Exists(bundlePath) ? JsonNode.Parse(await File.ReadAllTextAsync(bundlePath)) : null;
+var oldOperations = ReadOperations(oldSpec);
+var oldSchemas = ReadSchemas(oldSpec);
+var oldTypes = File.Exists(generatedPath) ? ReadGeneratedTypes(await File.ReadAllTextAsync(generatedPath)) : [];
+var oldCommit = File.Exists(specVersionPath)
+    ? (await File.ReadAllLinesAsync(specVersionPath)).FirstOrDefault(line => line.StartsWith("commit: ", StringComparison.Ordinal))?["commit: ".Length..]
+    : null;
 
 using var http = new HttpClient();
 http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("splitwise-dotnet-update-spec", "1.0"));
@@ -152,7 +175,7 @@ var bundledJson = spec.ToJsonString(new JsonSerializerOptions
     NewLine = "\n",
     Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // keep quotes, <, > and non-ASCII text readable
 }) + "\n";
-await File.WriteAllTextAsync(Path.Combine(openApiDirectory, "splitwise.bundled.json"), bundledJson);
+await File.WriteAllTextAsync(bundlePath, bundledJson);
 Console.WriteLine("  wrote openapi/splitwise.bundled.json");
 
 // 5. Generate the internal DTOs with NSwag (local dotnet tool, config in openapi/nswag.json).
@@ -182,10 +205,117 @@ var specVersion = $"""
     date: {commitDate.UtcDateTime:yyyy-MM-ddTHH:mm:ssZ}
 
     """.ReplaceLineEndings("\n");
-await File.WriteAllTextAsync(Path.Combine(openApiDirectory, "SPEC_VERSION"), specVersion);
+await File.WriteAllTextAsync(specVersionPath, specVersion);
 Console.WriteLine("  wrote openapi/SPEC_VERSION");
 
-return 0;
+// 7. Build and test with the new spec. A failure is reported in the summary instead of stopping here.
+Console.WriteLine("Building and testing ...");
+var buildPassed = await TryRunAsync("dotnet", ["build", "-warnaserror"], repoRoot);
+var testsPassed = buildPassed && await TryRunAsync("dotnet", ["test", "--no-build"], repoRoot);
+
+// 8. Summary: endpoint changes (method + path), generated type changes, build and test results.
+//    The public API cannot change here: generated types are internal, and any change to the public surface fails
+//    the build through the public API analyzer (PublicAPI.Shipped.txt / PublicAPI.Unshipped.txt).
+var newOperations = ReadOperations(spec);
+var newTypes = ReadGeneratedTypes(await File.ReadAllTextAsync(generatedPath));
+var summary = new List<string>
+{
+    "## Splitwise API spec update",
+    "",
+    oldCommit is null || oldCommit == sha
+        ? $"Upstream: [{UpstreamRepository}@{sha[..7]}](https://github.com/{UpstreamRepository}/commit/{sha}) ({commitDate:yyyy-MM-dd})"
+        : $"Upstream: [{UpstreamRepository}@{sha[..7]}](https://github.com/{UpstreamRepository}/commit/{sha}) ({commitDate:yyyy-MM-dd}), "
+          + $"previously [{oldCommit[..7]}](https://github.com/{UpstreamRepository}/compare/{oldCommit}...{sha})",
+    "",
+    "### Endpoints",
+    "",
+};
+summary.AddRange(ListChanges(
+    added: newOperations.Keys.Except(oldOperations.Keys),
+    removed: oldOperations.Keys.Except(newOperations.Keys),
+    changed: newOperations.Keys.Intersect(oldOperations.Keys).Where(key => !JsonNode.DeepEquals(newOperations[key], oldOperations[key])),
+    none: "No endpoint changes."));
+var newSchemas = ReadSchemas(spec);
+summary.AddRange(["", "### Schemas", ""]);
+summary.AddRange(ListChanges(
+    added: newSchemas.Keys.Except(oldSchemas.Keys),
+    removed: oldSchemas.Keys.Except(newSchemas.Keys),
+    changed: newSchemas.Keys.Intersect(oldSchemas.Keys).Where(key => !JsonNode.DeepEquals(newSchemas[key], oldSchemas[key])),
+    none: "No schema changes."));
+summary.AddRange(["", "### Generated types (internal)", ""]);
+summary.AddRange(ListChanges(
+    added: newTypes.Except(oldTypes),
+    removed: oldTypes.Except(newTypes),
+    changed: [],
+    none: "No types added or removed."));
+summary.AddRange(
+[
+    "",
+    "### Build and tests",
+    "",
+    $"- `dotnet build -warnaserror`: {(buildPassed ? "passed" : "**failed**")}",
+    $"- `dotnet test`: {(testsPassed ? "passed" : buildPassed ? "**failed**" : "not run")}",
+]);
+
+Console.WriteLine();
+foreach (var line in summary)
+{
+    Console.WriteLine(line);
+}
+if (summaryFile is not null)
+{
+    await File.WriteAllLinesAsync(summaryFile, summary);
+}
+
+return buildPassed && testsPassed ? 0 : 1;
+
+// Schema name -> schema, from components/schemas.
+static Dictionary<string, JsonNode?> ReadSchemas(JsonNode? spec) =>
+    (spec?["components"]?["schemas"]?.AsObject() ?? []).ToDictionary(entry => entry.Key, entry => entry.Value);
+
+// "METHOD /path" -> operation, for every operation in the spec. An operation counts as changed when its own
+// definition changes; changes to the schemas it references are listed under Schemas.
+static Dictionary<string, JsonNode?> ReadOperations(JsonNode? spec)
+{
+    var operations = new Dictionary<string, JsonNode?>();
+    foreach (var (path, pathItem) in spec?["paths"]?.AsObject() ?? [])
+    {
+        foreach (var (method, operation) in pathItem?.AsObject() ?? [])
+        {
+            if (method is "get" or "post" or "put" or "patch" or "delete")
+            {
+                operations[$"{method.ToUpperInvariant()} {path}"] = operation;
+            }
+        }
+    }
+    return operations;
+}
+
+static HashSet<string> ReadGeneratedTypes(string code) =>
+    [.. System.Text.RegularExpressions.Regex.Matches(code, @"internal (?:partial class|enum) (\w+)").Select(match => match.Groups[1].Value)];
+
+static IEnumerable<string> ListChanges(IEnumerable<string> added, IEnumerable<string> removed, IEnumerable<string> changed, string none)
+{
+    var lines = added.Order().Select(item => $"- Added: `{item}`")
+        .Concat(removed.Order().Select(item => $"- Removed: `{item}`"))
+        .Concat(changed.Order().Select(item => $"- Changed: `{item}`"))
+        .ToList();
+    return lines.Count > 0 ? lines : [none];
+}
+
+static async Task<bool> TryRunAsync(string fileName, string[] arguments, string workingDirectory)
+{
+    try
+    {
+        await RunAsync(fileName, arguments, workingDirectory);
+        return true;
+    }
+    catch (InvalidOperationException exception)
+    {
+        Console.Error.WriteLine(exception.Message);
+        return false;
+    }
+}
 
 // Redocly names the schemas it pulls in from files after the file (user, by_shares), and keeps upstream's own
 // named entries (User) as pointers to them, so every model would exist twice. This merges each pointer with its

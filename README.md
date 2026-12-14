@@ -50,8 +50,9 @@ The data models are built from the official OpenAPI spec in
 [splitwise/api-docs](https://github.com/splitwise/api-docs). To import the latest version:
 
 ```sh
-dotnet run eng/update-spec.cs                  # latest commit on main
-dotnet run eng/update-spec.cs -- --ref <ref>   # a specific branch, tag or commit
+dotnet run eng/update-spec.cs                          # latest commit on main
+dotnet run eng/update-spec.cs -- --ref <ref>           # a specific branch, tag or commit
+dotnet run eng/update-spec.cs -- --summary summary.md  # also write the summary to a Markdown file
 ```
 
 The wrappers `eng/update-spec.sh` and `eng/update-spec.ps1` do the same and pass their arguments on.
@@ -78,8 +79,27 @@ The script currently:
    [NSwag](https://github.com/RicoSuter/NSwag) (a local dotnet tool, see `.config/dotnet-tools.json`; settings in
    `openapi/nswag.json`).
 8. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
+9. Runs `dotnet build -warnaserror` and `dotnet test`.
+10. Prints a summary: endpoints (method and path) and schemas added, removed or changed, generated types added or
+    removed, and the build and test results.
 
-Running it twice for the same commit produces no changes. Set `GITHUB_TOKEN` if you hit the GitHub API rate limit.
+The script exits with 1 if the build or the tests fail. The files are updated and the summary is printed anyway,
+so you can see what broke. Running it twice for the same commit produces no changes. Set `GITHUB_TOKEN` if you hit
+the GitHub API rate limit.
+
+The public API cannot change during an update: the generated types are internal, and any change to the public
+surface fails the build through the public API analyzer (`PublicAPI.Shipped.txt`, `PublicAPI.Unshipped.txt`).
+
+### Weekly update pull request
+
+The workflow `.github/workflows/update-spec.yml` runs the script every Monday at 06:00 UTC, and on demand from the
+Actions tab (optionally with an upstream ref). If anything changed, it commits to the branch `update-spec` and opens a
+pull request against `develop` with the summary as its description, or updates the open one. A failing build or test
+is marked in the pull request title. It never pushes to `develop` or `main` itself.
+
+One-time setup: in the repository settings under Actions → General, enable "Allow GitHub Actions to create and
+approve pull requests". Pull requests opened with the built-in token do not trigger other workflows, so `ci.yml` does
+not run on them; the update itself builds and tests, and the result is in the description.
 
 ### Generated code
 
