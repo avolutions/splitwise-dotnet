@@ -1,0 +1,78 @@
+# Splitwise .NET client
+
+An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.splitwise.com/).
+
+This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
+means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
+
+> **Status: work in progress.** The client API is not implemented yet. This README describes what works today
+> and is updated as features land.
+
+## Packages
+
+| Package | Contents |
+|---|---|
+| `Avolutions.Splitwise` | The client library. No runtime dependencies besides .NET. |
+| `Avolutions.Splitwise.Extensions.DependencyInjection` | Integration with `Microsoft.Extensions.DependencyInjection` and `IHttpClientFactory`. |
+
+Both target `net10.0` and are trimming and Native AOT compatible. Packages are attached to the
+[GitHub releases](https://github.com/avolutions/splitwise-dotnet/releases); they are not published to a NuGet feed.
+
+## Building and testing
+
+Requirements: the .NET SDK version pinned in `global.json` (currently 10.0.405).
+
+```sh
+dotnet build -warnaserror
+dotnet test
+```
+
+Warnings are errors, and analyzers run at the `latest-recommended` level.
+
+Integration tests against the live API are skipped unless `SPLITWISE_API_KEY` is set.
+
+## Repository layout
+
+```
+src/Splitwise/                                    the client library
+src/Splitwise.Extensions.DependencyInjection/     dependency injection integration
+tests/Splitwise.Tests/                            unit and contract tests
+tests/Splitwise.IntegrationTests/                 tests against the live API (opt-in)
+samples/ConsoleNoDi/                              console sample without DI (Native AOT)
+samples/WorkerWithDi/                             generic host sample with DI
+openapi/                                          the Splitwise OpenAPI spec the models are built from
+eng/                                              maintenance scripts
+```
+
+## Updating the Splitwise API spec
+
+The data models are built from the official OpenAPI spec in
+[splitwise/api-docs](https://github.com/splitwise/api-docs). To import the latest version:
+
+```sh
+dotnet run eng/update-spec.cs                  # latest commit on main
+dotnet run eng/update-spec.cs -- --ref <ref>   # a specific branch, tag or commit
+```
+
+The wrappers `eng/update-spec.sh` and `eng/update-spec.ps1` do the same and pass their arguments on.
+
+The script currently:
+
+1. Resolves the ref to an exact commit through the GitHub API.
+2. Downloads that commit and replaces `openapi/upstream/` with the spec files (`splitwise.yaml`, `paths/`, `schemas/`,
+   `responses/`).
+3. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
+
+Running it twice for the same commit produces no changes. Set `GITHUB_TOKEN` if you hit the GitHub API rate limit.
+
+The files in `openapi/` belong to Splitwise and are not covered by this project's MIT license (see `NOTICE`).
+
+## Versioning and releases
+
+The version of both packages is set by hand in `Directory.Build.props` (`<Version>`). When a new version reaches
+`main`, the release workflow builds, tests and packs, then creates the GitHub release `v<Version>` with the packages
+attached. Pushes that keep the same version do not create a release.
+
+## License
+
+MIT, see `LICENSE`. The Splitwise API spec under `openapi/` is excluded, see `NOTICE`.
