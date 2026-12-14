@@ -1,9 +1,8 @@
 <Project>
 
-  <!-- Versioning: bump MAJOR.MINOR by hand. CI sets the full version with -p:Version=MAJOR.MINOR.<run number>. -->
+  <!-- Version of both packages, set by hand. Pushing a new version to main creates the GitHub release v<Version>. -->
   <PropertyGroup>
-    <VersionPrefix>0.1</VersionPrefix>
-    <Version Condition="'$(Version)' == ''">$(VersionPrefix).0-dev</Version>
+    <Version>0.1.0</Version>
   </PropertyGroup>
 
   <!-- Package identity: change PackageOwner to publish under a different prefix. -->
@@ -31,8 +30,8 @@
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <!-- Debug symbols live inside the DLL, so the package needs no separate symbol package -->
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
 </Project>
