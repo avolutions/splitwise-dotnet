@@ -65,7 +65,7 @@ jobs:
         id: nuget
         uses: NuGet/login@v1
         with:
-          user: ${{ vars.NUGET_USER }}
+          user: ${{ secrets.NUGET_USER }}
 
       - name: Push to nuget.org
         if: steps.check.outputs.exists != 'true'
