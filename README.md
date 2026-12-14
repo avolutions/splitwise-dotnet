@@ -5,8 +5,44 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** The client API is not implemented yet. This README describes what works today
-> and is updated as features land.
+> **Status: work in progress.** The client itself is not implemented yet; the options and exception types below
+> exist. This README describes what works today and is updated as features land.
+
+## Configuration
+
+`SplitwiseClientOptions` holds the settings for a client:
+
+| Option | Default | Meaning |
+|---|---|---|
+| `ApiKey` | none | A personal API key from [secure.splitwise.com/apps](https://secure.splitwise.com/apps). |
+| `TokenProvider` | none | An `ISplitwiseTokenProvider` that supplies OAuth 2 access tokens, called once per request. `StaticTokenProvider` wraps a fixed token. |
+| `BaseAddress` | `https://secure.splitwise.com/api/v3.0/` | The API address. |
+| `Timeout` | 100 seconds | Timeout per request. `Timeout.InfiniteTimeSpan` disables it. |
+| `MaxRetries` | 2 | Retries of GET requests after HTTP 429, HTTP 503 or a transient network error. Other methods are never retried. |
+| `UserAgent` | package name and version | The `User-Agent` header. |
+
+Set exactly one of `ApiKey` and `TokenProvider`. `Validate()` checks the options and throws an `ArgumentException`
+naming the invalid option:
+
+```csharp
+var options = new SplitwiseClientOptions { ApiKey = "your-api-key" };
+options.Validate();
+
+var oauthOptions = new SplitwiseClientOptions { TokenProvider = new StaticTokenProvider(accessToken) };
+```
+
+## Errors
+
+Every rejected request throws a `SplitwiseApiException` (a subclass of `HttpRequestException`) with:
+
+- `StatusCode`: the HTTP status. Splitwise reports failed writes as HTTP 200 with an `errors` object, or with
+  `"success": false`; those throw too, with `StatusCode` 200.
+- `Errors`: all error messages, flattened into readable text.
+- `FieldErrors`: messages per request field, for example `cost`.
+- `RawResponse`: the response body, cut off after 4096 characters.
+
+Specific statuses have their own subclass: `SplitwiseAuthenticationException` (401), `SplitwiseForbiddenException`
+(403), `SplitwiseNotFoundException` (404) and `SplitwiseRateLimitException` (429, with `RetryAfter`).
 
 ## Packages
 

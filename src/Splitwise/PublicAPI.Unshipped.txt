@@ -1,1 +1,38 @@
 #nullable enable
+Splitwise.ISplitwiseTokenProvider
+Splitwise.ISplitwiseTokenProvider.GetAccessTokenAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
+Splitwise.SplitwiseApiException
+Splitwise.SplitwiseApiException.Errors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Splitwise.SplitwiseApiException.FieldErrors.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string![]!>!
+Splitwise.SplitwiseApiException.RawResponse.get -> string?
+Splitwise.SplitwiseApiException.SplitwiseApiException(string! message, System.Net.HttpStatusCode statusCode, System.Collections.Generic.IReadOnlyList<string!>? errors = null, System.Collections.Generic.IReadOnlyDictionary<string!, string![]!>? fieldErrors = null, string? rawResponse = null, System.Exception? innerException = null) -> void
+Splitwise.SplitwiseApiException.StatusCode.get -> System.Net.HttpStatusCode
+Splitwise.SplitwiseAuthenticationException
+Splitwise.SplitwiseAuthenticationException.SplitwiseAuthenticationException(string! message, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
+Splitwise.SplitwiseClientOptions
+Splitwise.SplitwiseClientOptions.ApiKey.get -> string?
+Splitwise.SplitwiseClientOptions.ApiKey.set -> void
+Splitwise.SplitwiseClientOptions.BaseAddress.get -> System.Uri!
+Splitwise.SplitwiseClientOptions.BaseAddress.set -> void
+Splitwise.SplitwiseClientOptions.MaxRetries.get -> int
+Splitwise.SplitwiseClientOptions.MaxRetries.set -> void
+Splitwise.SplitwiseClientOptions.SplitwiseClientOptions() -> void
+Splitwise.SplitwiseClientOptions.Timeout.get -> System.TimeSpan
+Splitwise.SplitwiseClientOptions.Timeout.set -> void
+Splitwise.SplitwiseClientOptions.TokenProvider.get -> Splitwise.ISplitwiseTokenProvider?
+Splitwise.SplitwiseClientOptions.TokenProvider.set -> void
+Splitwise.SplitwiseClientOptions.UserAgent.get -> string?
+Splitwise.SplitwiseClientOptions.UserAgent.set -> void
+Splitwise.SplitwiseClientOptions.Validate() -> void
+Splitwise.SplitwiseForbiddenException
+Splitwise.SplitwiseForbiddenException.SplitwiseForbiddenException(string! message, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
+Splitwise.SplitwiseNotFoundException
+Splitwise.SplitwiseNotFoundException.SplitwiseNotFoundException(string! message, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
+Splitwise.SplitwiseRateLimitException
+Splitwise.SplitwiseRateLimitException.RetryAfter.get -> System.TimeSpan?
+Splitwise.SplitwiseRateLimitException.SplitwiseRateLimitException(string! message, System.TimeSpan? retryAfter = null, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
+Splitwise.StaticTokenProvider
+Splitwise.StaticTokenProvider.GetAccessTokenAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
+Splitwise.StaticTokenProvider.StaticTokenProvider(string! accessToken) -> void
+const Splitwise.SplitwiseApiException.MaxRawResponseLength = 4096 -> int
+static Splitwise.SplitwiseClientOptions.DefaultBaseAddress.get -> System.Uri!
