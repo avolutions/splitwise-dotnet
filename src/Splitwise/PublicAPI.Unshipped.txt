@@ -541,6 +541,18 @@ Splitwise.Models.UserPicture.Medium.init -> void
 Splitwise.Models.UserPicture.Small.get -> System.Uri?
 Splitwise.Models.UserPicture.Small.init -> void
 Splitwise.Models.UserPicture.UserPicture() -> void
+Splitwise.SplitwiseAccessToken
+Splitwise.SplitwiseAccessToken.<Clone>$() -> Splitwise.SplitwiseAccessToken!
+Splitwise.SplitwiseAccessToken.AccessToken.get -> string!
+Splitwise.SplitwiseAccessToken.AccessToken.init -> void
+Splitwise.SplitwiseAccessToken.Equals(Splitwise.SplitwiseAccessToken? other) -> bool
+Splitwise.SplitwiseAccessToken.ExpiresIn.get -> System.TimeSpan?
+Splitwise.SplitwiseAccessToken.ExpiresIn.init -> void
+Splitwise.SplitwiseAccessToken.RefreshToken.get -> string?
+Splitwise.SplitwiseAccessToken.RefreshToken.init -> void
+Splitwise.SplitwiseAccessToken.SplitwiseAccessToken() -> void
+Splitwise.SplitwiseAccessToken.TokenType.get -> string!
+Splitwise.SplitwiseAccessToken.TokenType.init -> void
 Splitwise.SplitwiseApiException
 Splitwise.SplitwiseApiException.Errors.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Splitwise.SplitwiseApiException.FieldErrors.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string![]!>!
@@ -580,6 +592,20 @@ Splitwise.SplitwiseForbiddenException
 Splitwise.SplitwiseForbiddenException.SplitwiseForbiddenException(string! message, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
 Splitwise.SplitwiseNotFoundException
 Splitwise.SplitwiseNotFoundException.SplitwiseNotFoundException(string! message, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
+Splitwise.SplitwiseOAuth
+Splitwise.SplitwiseOAuth.AuthorizationEndpoint.get -> System.Uri!
+Splitwise.SplitwiseOAuth.AuthorizationEndpoint.init -> void
+Splitwise.SplitwiseOAuth.Dispose() -> void
+Splitwise.SplitwiseOAuth.ExchangeCodeAsync(string! code, System.Uri! redirectUri, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.SplitwiseAccessToken!>!
+Splitwise.SplitwiseOAuth.GetAuthorizationUrl(System.Uri! redirectUri, string! state) -> System.Uri!
+Splitwise.SplitwiseOAuth.SplitwiseOAuth(string! clientId, string! clientSecret) -> void
+Splitwise.SplitwiseOAuth.SplitwiseOAuth(string! clientId, string! clientSecret, System.Net.Http.HttpClient! httpClient) -> void
+Splitwise.SplitwiseOAuth.TokenEndpoint.get -> System.Uri!
+Splitwise.SplitwiseOAuth.TokenEndpoint.init -> void
+Splitwise.SplitwiseOAuthException
+Splitwise.SplitwiseOAuthException.Error.get -> string?
+Splitwise.SplitwiseOAuthException.ErrorDescription.get -> string?
+Splitwise.SplitwiseOAuthException.SplitwiseOAuthException(string! message, System.Net.HttpStatusCode statusCode, string? error = null, string? errorDescription = null, System.Exception? innerException = null) -> void
 Splitwise.SplitwiseRateLimitException
 Splitwise.SplitwiseRateLimitException.RetryAfter.get -> System.TimeSpan?
 Splitwise.SplitwiseRateLimitException.SplitwiseRateLimitException(string! message, System.TimeSpan? retryAfter = null, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
@@ -683,6 +709,9 @@ override Splitwise.Models.User.ToString() -> string!
 override Splitwise.Models.UserPicture.Equals(object? obj) -> bool
 override Splitwise.Models.UserPicture.GetHashCode() -> int
 override Splitwise.Models.UserPicture.ToString() -> string!
+override Splitwise.SplitwiseAccessToken.Equals(object? obj) -> bool
+override Splitwise.SplitwiseAccessToken.GetHashCode() -> int
+override Splitwise.SplitwiseAccessToken.ToString() -> string!
 override sealed Splitwise.Models.CurrentUser.Equals(Splitwise.Models.User? other) -> bool
 override sealed Splitwise.Models.Friend.Equals(Splitwise.Models.User? other) -> bool
 override sealed Splitwise.Models.GroupMember.Equals(Splitwise.Models.User? other) -> bool
@@ -755,7 +784,12 @@ static Splitwise.Models.User.operator !=(Splitwise.Models.User? left, Splitwise.
 static Splitwise.Models.User.operator ==(Splitwise.Models.User? left, Splitwise.Models.User? right) -> bool
 static Splitwise.Models.UserPicture.operator !=(Splitwise.Models.UserPicture? left, Splitwise.Models.UserPicture? right) -> bool
 static Splitwise.Models.UserPicture.operator ==(Splitwise.Models.UserPicture? left, Splitwise.Models.UserPicture? right) -> bool
+static Splitwise.SplitwiseAccessToken.operator !=(Splitwise.SplitwiseAccessToken? left, Splitwise.SplitwiseAccessToken? right) -> bool
+static Splitwise.SplitwiseAccessToken.operator ==(Splitwise.SplitwiseAccessToken? left, Splitwise.SplitwiseAccessToken? right) -> bool
 static Splitwise.SplitwiseClientOptions.DefaultBaseAddress.get -> System.Uri!
+static Splitwise.SplitwiseOAuth.CreateState() -> string!
+static Splitwise.SplitwiseOAuth.DefaultAuthorizationEndpoint.get -> System.Uri!
+static Splitwise.SplitwiseOAuth.DefaultTokenEndpoint.get -> System.Uri!
 virtual Splitwise.Models.User.<Clone>$() -> Splitwise.Models.User!
 virtual Splitwise.Models.User.EqualityContract.get -> System.Type!
 virtual Splitwise.Models.User.Equals(Splitwise.Models.User? other) -> bool
