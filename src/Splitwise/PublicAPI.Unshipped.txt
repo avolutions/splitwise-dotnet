@@ -1,4 +1,10 @@
 #nullable enable
+Splitwise.IFriendsClient
+Splitwise.IFriendsClient.CreateAsync(Splitwise.Models.CreateFriendRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.Friend!>!
+Splitwise.IFriendsClient.CreateManyAsync(System.Collections.Generic.IReadOnlyList<Splitwise.Models.CreateFriendRequest!>! requests, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Friend!>!>!
+Splitwise.IFriendsClient.DeleteAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Splitwise.IFriendsClient.GetAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.Friend!>!
+Splitwise.IFriendsClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Friend!>!>!
 Splitwise.IGroupsClient
 Splitwise.IGroupsClient.AddUserAsync(long groupId, Splitwise.Models.GroupMemberRequest! member, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.User?>!
 Splitwise.IGroupsClient.CreateAsync(Splitwise.Models.CreateGroupRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.Group!>!
@@ -8,6 +14,7 @@ Splitwise.IGroupsClient.ListAsync(System.Threading.CancellationToken cancellatio
 Splitwise.IGroupsClient.RemoveUserAsync(long groupId, long userId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Splitwise.IGroupsClient.UndeleteAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Splitwise.ISplitwiseClient
+Splitwise.ISplitwiseClient.Friends.get -> Splitwise.IFriendsClient!
 Splitwise.ISplitwiseClient.Groups.get -> Splitwise.IGroupsClient!
 Splitwise.ISplitwiseClient.Users.get -> Splitwise.IUsersClient!
 Splitwise.ISplitwiseTokenProvider
@@ -24,6 +31,16 @@ Splitwise.Models.Balance.Balance() -> void
 Splitwise.Models.Balance.CurrencyCode.get -> string!
 Splitwise.Models.Balance.CurrencyCode.init -> void
 Splitwise.Models.Balance.Equals(Splitwise.Models.Balance? other) -> bool
+Splitwise.Models.CreateFriendRequest
+Splitwise.Models.CreateFriendRequest.<Clone>$() -> Splitwise.Models.CreateFriendRequest!
+Splitwise.Models.CreateFriendRequest.CreateFriendRequest() -> void
+Splitwise.Models.CreateFriendRequest.Email.get -> string!
+Splitwise.Models.CreateFriendRequest.Email.init -> void
+Splitwise.Models.CreateFriendRequest.Equals(Splitwise.Models.CreateFriendRequest? other) -> bool
+Splitwise.Models.CreateFriendRequest.FirstName.get -> string?
+Splitwise.Models.CreateFriendRequest.FirstName.init -> void
+Splitwise.Models.CreateFriendRequest.LastName.get -> string?
+Splitwise.Models.CreateFriendRequest.LastName.init -> void
 Splitwise.Models.CreateGroupRequest
 Splitwise.Models.CreateGroupRequest.<Clone>$() -> Splitwise.Models.CreateGroupRequest!
 Splitwise.Models.CreateGroupRequest.CreateGroupRequest() -> void
@@ -61,6 +78,23 @@ Splitwise.Models.Debt.From.get -> long
 Splitwise.Models.Debt.From.init -> void
 Splitwise.Models.Debt.To.get -> long
 Splitwise.Models.Debt.To.init -> void
+Splitwise.Models.Friend
+Splitwise.Models.Friend.Balance.get -> System.Collections.Generic.IReadOnlyList<Splitwise.Models.Balance!>!
+Splitwise.Models.Friend.Balance.init -> void
+Splitwise.Models.Friend.Equals(Splitwise.Models.Friend? other) -> bool
+Splitwise.Models.Friend.Friend() -> void
+Splitwise.Models.Friend.Groups.get -> System.Collections.Generic.IReadOnlyList<Splitwise.Models.FriendGroupBalance!>!
+Splitwise.Models.Friend.Groups.init -> void
+Splitwise.Models.Friend.UpdatedAt.get -> System.DateTimeOffset?
+Splitwise.Models.Friend.UpdatedAt.init -> void
+Splitwise.Models.FriendGroupBalance
+Splitwise.Models.FriendGroupBalance.<Clone>$() -> Splitwise.Models.FriendGroupBalance!
+Splitwise.Models.FriendGroupBalance.Balance.get -> System.Collections.Generic.IReadOnlyList<Splitwise.Models.Balance!>!
+Splitwise.Models.FriendGroupBalance.Balance.init -> void
+Splitwise.Models.FriendGroupBalance.Equals(Splitwise.Models.FriendGroupBalance? other) -> bool
+Splitwise.Models.FriendGroupBalance.FriendGroupBalance() -> void
+Splitwise.Models.FriendGroupBalance.GroupId.get -> long
+Splitwise.Models.FriendGroupBalance.GroupId.init -> void
 Splitwise.Models.Group
 Splitwise.Models.Group.<Clone>$() -> Splitwise.Models.Group!
 Splitwise.Models.Group.Avatar.get -> Splitwise.Models.GroupAvatar?
@@ -191,6 +225,7 @@ Splitwise.SplitwiseAuthenticationException
 Splitwise.SplitwiseAuthenticationException.SplitwiseAuthenticationException(string! message, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
 Splitwise.SplitwiseClient
 Splitwise.SplitwiseClient.Dispose() -> void
+Splitwise.SplitwiseClient.Friends.get -> Splitwise.IFriendsClient!
 Splitwise.SplitwiseClient.Groups.get -> Splitwise.IGroupsClient!
 Splitwise.SplitwiseClient.SplitwiseClient(Splitwise.SplitwiseClientOptions! options) -> void
 Splitwise.SplitwiseClient.SplitwiseClient(System.Net.Http.HttpClient! httpClient, Splitwise.SplitwiseClientOptions! options) -> void
@@ -225,6 +260,9 @@ const Splitwise.SplitwiseApiException.MaxRawResponseLength = 4096 -> int
 override Splitwise.Models.Balance.Equals(object? obj) -> bool
 override Splitwise.Models.Balance.GetHashCode() -> int
 override Splitwise.Models.Balance.ToString() -> string!
+override Splitwise.Models.CreateFriendRequest.Equals(object? obj) -> bool
+override Splitwise.Models.CreateFriendRequest.GetHashCode() -> int
+override Splitwise.Models.CreateFriendRequest.ToString() -> string!
 override Splitwise.Models.CreateGroupRequest.Equals(object? obj) -> bool
 override Splitwise.Models.CreateGroupRequest.GetHashCode() -> int
 override Splitwise.Models.CreateGroupRequest.ToString() -> string!
@@ -235,6 +273,13 @@ override Splitwise.Models.CurrentUser.ToString() -> string!
 override Splitwise.Models.Debt.Equals(object? obj) -> bool
 override Splitwise.Models.Debt.GetHashCode() -> int
 override Splitwise.Models.Debt.ToString() -> string!
+override Splitwise.Models.Friend.<Clone>$() -> Splitwise.Models.Friend!
+override Splitwise.Models.Friend.Equals(object? obj) -> bool
+override Splitwise.Models.Friend.GetHashCode() -> int
+override Splitwise.Models.Friend.ToString() -> string!
+override Splitwise.Models.FriendGroupBalance.Equals(object? obj) -> bool
+override Splitwise.Models.FriendGroupBalance.GetHashCode() -> int
+override Splitwise.Models.FriendGroupBalance.ToString() -> string!
 override Splitwise.Models.Group.Equals(object? obj) -> bool
 override Splitwise.Models.Group.GetHashCode() -> int
 override Splitwise.Models.Group.ToString() -> string!
@@ -261,15 +306,22 @@ override Splitwise.Models.UserPicture.Equals(object? obj) -> bool
 override Splitwise.Models.UserPicture.GetHashCode() -> int
 override Splitwise.Models.UserPicture.ToString() -> string!
 override sealed Splitwise.Models.CurrentUser.Equals(Splitwise.Models.User? other) -> bool
+override sealed Splitwise.Models.Friend.Equals(Splitwise.Models.User? other) -> bool
 override sealed Splitwise.Models.GroupMember.Equals(Splitwise.Models.User? other) -> bool
 static Splitwise.Models.Balance.operator !=(Splitwise.Models.Balance? left, Splitwise.Models.Balance? right) -> bool
 static Splitwise.Models.Balance.operator ==(Splitwise.Models.Balance? left, Splitwise.Models.Balance? right) -> bool
+static Splitwise.Models.CreateFriendRequest.operator !=(Splitwise.Models.CreateFriendRequest? left, Splitwise.Models.CreateFriendRequest? right) -> bool
+static Splitwise.Models.CreateFriendRequest.operator ==(Splitwise.Models.CreateFriendRequest? left, Splitwise.Models.CreateFriendRequest? right) -> bool
 static Splitwise.Models.CreateGroupRequest.operator !=(Splitwise.Models.CreateGroupRequest? left, Splitwise.Models.CreateGroupRequest? right) -> bool
 static Splitwise.Models.CreateGroupRequest.operator ==(Splitwise.Models.CreateGroupRequest? left, Splitwise.Models.CreateGroupRequest? right) -> bool
 static Splitwise.Models.CurrentUser.operator !=(Splitwise.Models.CurrentUser? left, Splitwise.Models.CurrentUser? right) -> bool
 static Splitwise.Models.CurrentUser.operator ==(Splitwise.Models.CurrentUser? left, Splitwise.Models.CurrentUser? right) -> bool
 static Splitwise.Models.Debt.operator !=(Splitwise.Models.Debt? left, Splitwise.Models.Debt? right) -> bool
 static Splitwise.Models.Debt.operator ==(Splitwise.Models.Debt? left, Splitwise.Models.Debt? right) -> bool
+static Splitwise.Models.Friend.operator !=(Splitwise.Models.Friend? left, Splitwise.Models.Friend? right) -> bool
+static Splitwise.Models.Friend.operator ==(Splitwise.Models.Friend? left, Splitwise.Models.Friend? right) -> bool
+static Splitwise.Models.FriendGroupBalance.operator !=(Splitwise.Models.FriendGroupBalance? left, Splitwise.Models.FriendGroupBalance? right) -> bool
+static Splitwise.Models.FriendGroupBalance.operator ==(Splitwise.Models.FriendGroupBalance? left, Splitwise.Models.FriendGroupBalance? right) -> bool
 static Splitwise.Models.Group.operator !=(Splitwise.Models.Group? left, Splitwise.Models.Group? right) -> bool
 static Splitwise.Models.Group.operator ==(Splitwise.Models.Group? left, Splitwise.Models.Group? right) -> bool
 static Splitwise.Models.GroupAvatar.operator !=(Splitwise.Models.GroupAvatar? left, Splitwise.Models.GroupAvatar? right) -> bool

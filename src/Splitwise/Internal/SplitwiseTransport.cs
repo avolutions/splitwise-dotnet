@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json.Serialization.Metadata;
+using Splitwise.Internal.Json;
 
 namespace Splitwise.Internal;
 
@@ -103,6 +104,15 @@ internal sealed class SplitwiseTransport : IDisposable
             await Task.Delay(retryDelay, _timeProvider, cancellationToken).ConfigureAwait(false);
         }
     }
+
+    /// <summary>
+    /// Sends a request whose response only reports success, such as a delete. The body is checked for errors and
+    /// <c>"success": false</c> like in <see cref="SendAsync{T}"/>, but not mapped to a type, so its other contents
+    /// do not matter (Splitwise sends <c>"errors"</c> both as <c>{}</c> and as <c>[]</c>).
+    /// </summary>
+    /// <exception cref="SplitwiseApiException">Splitwise rejected the request or reported that it failed.</exception>
+    public Task SendAsync(Func<HttpRequestMessage> createRequest, CancellationToken cancellationToken) =>
+        SendAsync(createRequest, SplitwiseJsonContext.Default.JsonElement, cancellationToken);
 
     public void Dispose() => _invoker.Dispose();
 

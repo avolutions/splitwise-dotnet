@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using Splitwise.Internal.Json;
 using Splitwise.Models;
 using Dto = Splitwise.Generated;
 
@@ -47,18 +46,14 @@ internal static class GroupMapper
         RegistrationStatus = UserMapper.ToRegistrationStatus(dto.Registration_status),
         Picture = UserMapper.ToModel(dto.Picture),
         CustomPicture = dto.Custom_picture ?? false,
-        Balance = dto.Balance?.Select(b => new Balance
-        {
-            CurrencyCode = b.Currency_code ?? "",
-            Amount = ToAmount(b.Amount, "balance"),
-        }).ToList() ?? [],
+        Balance = dto.Balance?.Select(b => BalanceMapper.ToModel(b.Currency_code, b.Amount, "balance")).ToList() ?? [],
     };
 
     public static Debt ToModel(Dto.Debt dto) => new()
     {
         From = dto.From ?? throw MappingErrors.Missing("debt", "from"),
         To = dto.To ?? throw MappingErrors.Missing("debt", "to"),
-        Amount = ToAmount(dto.Amount, "debt"),
+        Amount = BalanceMapper.ToAmount(dto.Amount, "debt"),
         CurrencyCode = dto.Currency_code ?? "",
     };
 
@@ -134,9 +129,4 @@ internal static class GroupMapper
         GroupType.House => "house",
         _ => null,
     };
-
-    private static decimal ToAmount(string? text, string objectName) =>
-        text is null ? 0m
-        : SplitwiseFormat.TryParseDecimal(text, out var amount) ? amount
-        : throw MappingErrors.Invalid(objectName, "amount", text);
 }

@@ -318,6 +318,21 @@ public sealed class GroupsClientTests : IDisposable
         Assert.AreEqual("That user cannot be a member of this group", Assert.ContainsSingle(exception.Errors));
     }
 
+    // Splitwise documents "errors" as an object here, but sends [] in a similar response elsewhere.
+    [TestMethod]
+    public async Task SuccessOnlyCalls_AcceptAnEmptyErrorsArray()
+    {
+        _handler.RespondJson("""{"success":true,"errors":[]}""");
+        _handler.RespondJson("""{"success":true,"errors":[]}""");
+        _handler.RespondJson("""{"success":true,"errors":[]}""");
+
+        await _client.Groups.DeleteAsync(1);
+        await _client.Groups.UndeleteAsync(1);
+        await _client.Groups.RemoveUserAsync(1, 2);
+
+        Assert.HasCount(3, _handler.Requests);
+    }
+
     [TestMethod]
     public async Task RemoveUserAsync_SendsGroupAndUserId()
     {

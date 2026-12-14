@@ -38,16 +38,15 @@ internal sealed class GroupsClient(SplitwiseTransport transport) : IGroupsClient
     }
 
     // A failure arrives as HTTP 200 with "success": false; the transport turns that into an exception.
+    // These responses carry nothing else worth reading, so they are only checked, not mapped.
     public Task DeleteAsync(long id, CancellationToken cancellationToken = default) =>
         transport.SendAsync(
             () => Endpoints.Groups.Delete.CreateRequest(id),
-            SplitwiseJsonContext.Default.DeleteGroupResponse,
             cancellationToken);
 
     public Task UndeleteAsync(long id, CancellationToken cancellationToken = default) =>
         transport.SendAsync(
             () => Endpoints.Groups.Undelete.CreateRequest(id),
-            SplitwiseJsonContext.Default.UndeleteGroupResponse,
             cancellationToken);
 
     public async Task<User?> AddUserAsync(long groupId, GroupMemberRequest member, CancellationToken cancellationToken = default)
@@ -67,7 +66,6 @@ internal sealed class GroupsClient(SplitwiseTransport transport) : IGroupsClient
         var body = new Generated.RemoveUserFromGroupRequest { Group_id = groupId, User_id = userId };
         return transport.SendAsync(
             () => Endpoints.Groups.RemoveUser.CreateRequest(content: JsonContent.Create(body, SplitwiseJsonContext.Default.RemoveUserFromGroupRequest)),
-            SplitwiseJsonContext.Default.RemoveUserFromGroupResponse,
             cancellationToken);
     }
 }

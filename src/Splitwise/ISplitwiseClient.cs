@@ -13,4 +13,7 @@ public interface ISplitwiseClient
 
     /// <summary>Groups: list, read, create and delete groups, and manage their members.</summary>
     IGroupsClient Groups { get; }
+
+    /// <summary>Friends: list, read, add and remove friends.</summary>
+    IFriendsClient Friends { get; }
 }

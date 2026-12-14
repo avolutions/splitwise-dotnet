@@ -5,7 +5,7 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** The user and group endpoints work so far (see Calling the API). This README
+> **Status: work in progress.** The user, group and friend endpoints work so far (see Calling the API). This README
 > describes what works today and is updated as features land.
 
 ## Creating a client
@@ -53,6 +53,11 @@ Available today:
 | `client.Groups.UndeleteAsync(id)` | `POST /undelete_group/{id}` |
 | `client.Groups.AddUserAsync(groupId, member)` | `POST /add_user_to_group` |
 | `client.Groups.RemoveUserAsync(groupId, userId)` | `POST /remove_user_from_group` |
+| `client.Friends.ListAsync()` | `GET /get_friends` |
+| `client.Friends.GetAsync(id)` | `GET /get_friend/{id}` |
+| `client.Friends.CreateAsync(request)` | `POST /create_friend` |
+| `client.Friends.CreateManyAsync(requests)` | `POST /create_friends` |
+| `client.Friends.DeleteAsync(id)` | `POST /delete_friend/{id}` |
 
 ```csharp
 CurrentUser me = await client.Users.GetCurrentAsync();
@@ -90,6 +95,30 @@ await client.Groups.DeleteAsync(trip.Id);            // UndeleteAsync restores i
 Splitwise sometimes answers HTTP 200 with `"success": false` (for example when removing a user who still owes
 money). The client checks this for you: such calls throw a `SplitwiseApiException` with Splitwise's message, so a
 call that returns normally has succeeded.
+
+Friends:
+
+```csharp
+foreach (Friend friend in await client.Friends.ListAsync())
+{
+    // Positive amounts: the friend owes you. Group balances only cover groups you share.
+    Console.WriteLine($"{friend.FirstName}: {string.Join(", ", friend.Balance.Select(b => $"{b.Amount} {b.CurrencyCode}"))}");
+}
+
+// FirstName is needed if the person has no Splitwise account yet; Splitwise invites them.
+Friend grace = await client.Friends.CreateAsync(new CreateFriendRequest { Email = "grace@example.com", FirstName = "Grace" });
+
+IReadOnlyList<Friend> added = await client.Friends.CreateManyAsync(
+[
+    new CreateFriendRequest { Email = "alan@example.org", FirstName = "Alan", LastName = "Turing" },
+    new CreateFriendRequest { Email = "existing_user@example.com" },
+]);
+
+await client.Friends.DeleteAsync(grace.Id);
+```
+
+If Splitwise reports an error for one of the users in `CreateManyAsync`, the call throws, even though the other users
+may have been added. Call `ListAsync` to see the result.
 
 Models are immutable records in `Splitwise.Models`. IDs are `long`. Enum properties have an `Unknown` member, used
 when Splitwise sends a value this version does not know yet, so new values never break your code.

@@ -14,6 +14,8 @@ namespace Splitwise.Internal.Json;
     PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     Converters = [typeof(DecimalStringConverter), typeof(DateTimeOffsetConverter)])]
+// For endpoints that only report success: the body is checked for errors but not mapped to a type.
+[JsonSerializable(typeof(System.Text.Json.JsonElement))]
 [JsonSerializable(typeof(User))]
 [JsonSerializable(typeof(GetCurrentUserResponse))]
 [JsonSerializable(typeof(GetUserResponse))]
