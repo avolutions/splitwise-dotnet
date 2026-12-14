@@ -5,7 +5,7 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** The user, group, friend and comment endpoints work so far (see Calling the API). This README
+> **Status: work in progress.** Every endpoint except expenses works so far (see Calling the API). This README
 > describes what works today and is updated as features land.
 
 ## Creating a client
@@ -61,6 +61,9 @@ Available today:
 | `client.Comments.ListAsync(expenseId)` | `GET /get_comments` |
 | `client.Comments.CreateAsync(expenseId, content)` | `POST /create_comment` |
 | `client.Comments.DeleteAsync(id)` | `POST /delete_comment/{id}` |
+| `client.Notifications.ListAsync(updatedAfter, limit)` | `GET /get_notifications` |
+| `client.Other.GetCurrenciesAsync()` | `GET /get_currencies` |
+| `client.Other.GetCategoriesAsync()` | `GET /get_categories` |
 
 ```csharp
 CurrentUser me = await client.Users.GetCurrentAsync();
@@ -134,6 +137,24 @@ foreach (Comment comment in await client.Comments.ListAsync(expenseId))
 
 Comment question = await client.Comments.CreateAsync(expenseId, "Does this include the delivery fee?");
 Comment deleted = await client.Comments.DeleteAsync(question.Id); // returns the comment, with DeletedAt set
+```
+
+Notifications, currencies and categories:
+
+```csharp
+// Newest first. Both filters are optional.
+var recent = await client.Notifications.ListAsync(updatedAfter: DateTimeOffset.UtcNow.AddDays(-7), limit: 50);
+foreach (Notification n in recent)
+{
+    // Content is HTML; RawType keeps Splitwise's number for types this library does not know yet.
+    Console.WriteLine($"{n.CreatedAt:u} {n.Type} ({n.RawType}): {n.Content}");
+}
+
+IReadOnlyList<Currency> currencies = await client.Other.GetCurrenciesAsync();
+
+// Expenses must use a subcategory, not a top-level category.
+IReadOnlyList<Category> categories = await client.Other.GetCategoriesAsync();
+Category cleaning = categories.SelectMany(c => c.Subcategories).First(c => c.Name == "Cleaning");
 ```
 
 Models are immutable records in `Splitwise.Models`. IDs are `long`. Enum properties have an `Unknown` member, used

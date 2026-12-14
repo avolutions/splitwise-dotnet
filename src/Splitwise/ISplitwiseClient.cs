@@ -19,4 +19,10 @@ public interface ISplitwiseClient
 
     /// <summary>Comments: read, write and delete comments on expenses.</summary>
     ICommentsClient Comments { get; }
+
+    /// <summary>Notifications: the activity feed of the authenticated user.</summary>
+    INotificationsClient Notifications { get; }
+
+    /// <summary>Other: currencies and categories, the values expenses can use.</summary>
+    IOtherClient Other { get; }
 }

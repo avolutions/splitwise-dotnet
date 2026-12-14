@@ -60,6 +60,8 @@ public sealed class SplitwiseClient : ISplitwiseClient, IDisposable
         Groups = new GroupsClient(Transport);
         Friends = new FriendsClient(Transport);
         Comments = new CommentsClient(Transport);
+        Notifications = new NotificationsClient(Transport);
+        Other = new OtherClient(Transport);
     }
 
     internal SplitwiseTransport Transport { get; }
@@ -75,6 +77,12 @@ public sealed class SplitwiseClient : ISplitwiseClient, IDisposable
 
     /// <inheritdoc />
     public ICommentsClient Comments { get; }
+
+    /// <inheritdoc />
+    public INotificationsClient Notifications { get; }
+
+    /// <inheritdoc />
+    public IOtherClient Other { get; }
 
     /// <summary>
     /// Releases the connection pool if the client created it. An <see cref="HttpClient"/> passed to the constructor

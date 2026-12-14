@@ -17,10 +17,17 @@ Splitwise.IGroupsClient.GetAsync(long id, System.Threading.CancellationToken can
 Splitwise.IGroupsClient.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Group!>!>!
 Splitwise.IGroupsClient.RemoveUserAsync(long groupId, long userId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Splitwise.IGroupsClient.UndeleteAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Splitwise.INotificationsClient
+Splitwise.INotificationsClient.ListAsync(System.DateTimeOffset? updatedAfter = null, int? limit = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Notification!>!>!
+Splitwise.IOtherClient
+Splitwise.IOtherClient.GetCategoriesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Category!>!>!
+Splitwise.IOtherClient.GetCurrenciesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Splitwise.Models.Currency!>!>!
 Splitwise.ISplitwiseClient
 Splitwise.ISplitwiseClient.Comments.get -> Splitwise.ICommentsClient!
 Splitwise.ISplitwiseClient.Friends.get -> Splitwise.IFriendsClient!
 Splitwise.ISplitwiseClient.Groups.get -> Splitwise.IGroupsClient!
+Splitwise.ISplitwiseClient.Notifications.get -> Splitwise.INotificationsClient!
+Splitwise.ISplitwiseClient.Other.get -> Splitwise.IOtherClient!
 Splitwise.ISplitwiseClient.Users.get -> Splitwise.IUsersClient!
 Splitwise.ISplitwiseTokenProvider
 Splitwise.ISplitwiseTokenProvider.GetAccessTokenAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
@@ -36,6 +43,32 @@ Splitwise.Models.Balance.Balance() -> void
 Splitwise.Models.Balance.CurrencyCode.get -> string!
 Splitwise.Models.Balance.CurrencyCode.init -> void
 Splitwise.Models.Balance.Equals(Splitwise.Models.Balance? other) -> bool
+Splitwise.Models.Category
+Splitwise.Models.Category.<Clone>$() -> Splitwise.Models.Category!
+Splitwise.Models.Category.Category() -> void
+Splitwise.Models.Category.Equals(Splitwise.Models.Category? other) -> bool
+Splitwise.Models.Category.Icon.get -> System.Uri?
+Splitwise.Models.Category.Icon.init -> void
+Splitwise.Models.Category.IconTypes.get -> Splitwise.Models.CategoryIcons?
+Splitwise.Models.Category.IconTypes.init -> void
+Splitwise.Models.Category.Id.get -> long
+Splitwise.Models.Category.Id.init -> void
+Splitwise.Models.Category.Name.get -> string!
+Splitwise.Models.Category.Name.init -> void
+Splitwise.Models.Category.Subcategories.get -> System.Collections.Generic.IReadOnlyList<Splitwise.Models.Category!>!
+Splitwise.Models.Category.Subcategories.init -> void
+Splitwise.Models.CategoryIcons
+Splitwise.Models.CategoryIcons.<Clone>$() -> Splitwise.Models.CategoryIcons!
+Splitwise.Models.CategoryIcons.CategoryIcons() -> void
+Splitwise.Models.CategoryIcons.Equals(Splitwise.Models.CategoryIcons? other) -> bool
+Splitwise.Models.CategoryIcons.SlimLarge.get -> System.Uri?
+Splitwise.Models.CategoryIcons.SlimLarge.init -> void
+Splitwise.Models.CategoryIcons.SlimSmall.get -> System.Uri?
+Splitwise.Models.CategoryIcons.SlimSmall.init -> void
+Splitwise.Models.CategoryIcons.SquareLarge.get -> System.Uri?
+Splitwise.Models.CategoryIcons.SquareLarge.init -> void
+Splitwise.Models.CategoryIcons.SquareXLarge.get -> System.Uri?
+Splitwise.Models.CategoryIcons.SquareXLarge.init -> void
 Splitwise.Models.Comment
 Splitwise.Models.Comment.<Clone>$() -> Splitwise.Models.Comment!
 Splitwise.Models.Comment.Comment() -> void
@@ -98,6 +131,14 @@ Splitwise.Models.CreateGroupRequest.Name.get -> string!
 Splitwise.Models.CreateGroupRequest.Name.init -> void
 Splitwise.Models.CreateGroupRequest.SimplifyByDefault.get -> bool?
 Splitwise.Models.CreateGroupRequest.SimplifyByDefault.init -> void
+Splitwise.Models.Currency
+Splitwise.Models.Currency.<Clone>$() -> Splitwise.Models.Currency!
+Splitwise.Models.Currency.Currency() -> void
+Splitwise.Models.Currency.CurrencyCode.get -> string!
+Splitwise.Models.Currency.CurrencyCode.init -> void
+Splitwise.Models.Currency.Equals(Splitwise.Models.Currency? other) -> bool
+Splitwise.Models.Currency.Unit.get -> string!
+Splitwise.Models.Currency.Unit.init -> void
 Splitwise.Models.CurrentUser
 Splitwise.Models.CurrentUser.CurrentUser() -> void
 Splitwise.Models.CurrentUser.DefaultCurrency.get -> string?
@@ -212,6 +253,60 @@ Splitwise.Models.GroupType.House = 6 -> Splitwise.Models.GroupType
 Splitwise.Models.GroupType.Other = 4 -> Splitwise.Models.GroupType
 Splitwise.Models.GroupType.Trip = 2 -> Splitwise.Models.GroupType
 Splitwise.Models.GroupType.Unknown = 0 -> Splitwise.Models.GroupType
+Splitwise.Models.Notification
+Splitwise.Models.Notification.<Clone>$() -> Splitwise.Models.Notification!
+Splitwise.Models.Notification.Content.get -> string!
+Splitwise.Models.Notification.Content.init -> void
+Splitwise.Models.Notification.CreatedAt.get -> System.DateTimeOffset?
+Splitwise.Models.Notification.CreatedAt.init -> void
+Splitwise.Models.Notification.CreatedBy.get -> long?
+Splitwise.Models.Notification.CreatedBy.init -> void
+Splitwise.Models.Notification.Equals(Splitwise.Models.Notification? other) -> bool
+Splitwise.Models.Notification.Id.get -> long
+Splitwise.Models.Notification.Id.init -> void
+Splitwise.Models.Notification.ImageShape.get -> Splitwise.Models.NotificationImageShape
+Splitwise.Models.Notification.ImageShape.init -> void
+Splitwise.Models.Notification.ImageUrl.get -> System.Uri?
+Splitwise.Models.Notification.ImageUrl.init -> void
+Splitwise.Models.Notification.Notification() -> void
+Splitwise.Models.Notification.RawType.get -> int
+Splitwise.Models.Notification.RawType.init -> void
+Splitwise.Models.Notification.Source.get -> Splitwise.Models.NotificationSource?
+Splitwise.Models.Notification.Source.init -> void
+Splitwise.Models.Notification.Type.get -> Splitwise.Models.NotificationType
+Splitwise.Models.Notification.Type.init -> void
+Splitwise.Models.NotificationImageShape
+Splitwise.Models.NotificationImageShape.Circle = 2 -> Splitwise.Models.NotificationImageShape
+Splitwise.Models.NotificationImageShape.Square = 1 -> Splitwise.Models.NotificationImageShape
+Splitwise.Models.NotificationImageShape.Unknown = 0 -> Splitwise.Models.NotificationImageShape
+Splitwise.Models.NotificationSource
+Splitwise.Models.NotificationSource.<Clone>$() -> Splitwise.Models.NotificationSource!
+Splitwise.Models.NotificationSource.Equals(Splitwise.Models.NotificationSource? other) -> bool
+Splitwise.Models.NotificationSource.Id.get -> long
+Splitwise.Models.NotificationSource.Id.init -> void
+Splitwise.Models.NotificationSource.NotificationSource() -> void
+Splitwise.Models.NotificationSource.Type.get -> string!
+Splitwise.Models.NotificationSource.Type.init -> void
+Splitwise.Models.NotificationSource.Url.get -> System.Uri?
+Splitwise.Models.NotificationSource.Url.init -> void
+Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.AddedAsFriend = 8 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.AddedToGroup = 4 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.CommentAdded = 3 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.DebtSimplification = 11 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.ExpenseAdded = 0 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.ExpenseDeleted = 2 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.ExpenseUndeleted = 13 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.ExpenseUpdated = 1 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.FriendCurrencyConversion = 15 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.GroupCurrencyConversion = 14 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.GroupDeleted = 6 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.GroupSettingsChanged = 7 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.GroupUndeleted = 12 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.News = 10 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.RemovedAsFriend = 9 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.RemovedFromGroup = 5 -> Splitwise.Models.NotificationType
+Splitwise.Models.NotificationType.Unknown = -1 -> Splitwise.Models.NotificationType
 Splitwise.Models.RegistrationStatus
 Splitwise.Models.RegistrationStatus.Confirmed = 1 -> Splitwise.Models.RegistrationStatus
 Splitwise.Models.RegistrationStatus.Dummy = 2 -> Splitwise.Models.RegistrationStatus
@@ -273,6 +368,8 @@ Splitwise.SplitwiseClient.Comments.get -> Splitwise.ICommentsClient!
 Splitwise.SplitwiseClient.Dispose() -> void
 Splitwise.SplitwiseClient.Friends.get -> Splitwise.IFriendsClient!
 Splitwise.SplitwiseClient.Groups.get -> Splitwise.IGroupsClient!
+Splitwise.SplitwiseClient.Notifications.get -> Splitwise.INotificationsClient!
+Splitwise.SplitwiseClient.Other.get -> Splitwise.IOtherClient!
 Splitwise.SplitwiseClient.SplitwiseClient(Splitwise.SplitwiseClientOptions! options) -> void
 Splitwise.SplitwiseClient.SplitwiseClient(System.Net.Http.HttpClient! httpClient, Splitwise.SplitwiseClientOptions! options) -> void
 Splitwise.SplitwiseClient.SplitwiseClient(string! apiKey) -> void
@@ -306,6 +403,12 @@ const Splitwise.SplitwiseApiException.MaxRawResponseLength = 4096 -> int
 override Splitwise.Models.Balance.Equals(object? obj) -> bool
 override Splitwise.Models.Balance.GetHashCode() -> int
 override Splitwise.Models.Balance.ToString() -> string!
+override Splitwise.Models.Category.Equals(object? obj) -> bool
+override Splitwise.Models.Category.GetHashCode() -> int
+override Splitwise.Models.Category.ToString() -> string!
+override Splitwise.Models.CategoryIcons.Equals(object? obj) -> bool
+override Splitwise.Models.CategoryIcons.GetHashCode() -> int
+override Splitwise.Models.CategoryIcons.ToString() -> string!
 override Splitwise.Models.Comment.Equals(object? obj) -> bool
 override Splitwise.Models.Comment.GetHashCode() -> int
 override Splitwise.Models.Comment.ToString() -> string!
@@ -318,6 +421,9 @@ override Splitwise.Models.CreateFriendRequest.ToString() -> string!
 override Splitwise.Models.CreateGroupRequest.Equals(object? obj) -> bool
 override Splitwise.Models.CreateGroupRequest.GetHashCode() -> int
 override Splitwise.Models.CreateGroupRequest.ToString() -> string!
+override Splitwise.Models.Currency.Equals(object? obj) -> bool
+override Splitwise.Models.Currency.GetHashCode() -> int
+override Splitwise.Models.Currency.ToString() -> string!
 override Splitwise.Models.CurrentUser.<Clone>$() -> Splitwise.Models.CurrentUser!
 override Splitwise.Models.CurrentUser.Equals(object? obj) -> bool
 override Splitwise.Models.CurrentUser.GetHashCode() -> int
@@ -348,6 +454,12 @@ override Splitwise.Models.GroupMember.ToString() -> string!
 override Splitwise.Models.GroupMemberRequest.Equals(object? obj) -> bool
 override Splitwise.Models.GroupMemberRequest.GetHashCode() -> int
 override Splitwise.Models.GroupMemberRequest.ToString() -> string!
+override Splitwise.Models.Notification.Equals(object? obj) -> bool
+override Splitwise.Models.Notification.GetHashCode() -> int
+override Splitwise.Models.Notification.ToString() -> string!
+override Splitwise.Models.NotificationSource.Equals(object? obj) -> bool
+override Splitwise.Models.NotificationSource.GetHashCode() -> int
+override Splitwise.Models.NotificationSource.ToString() -> string!
 override Splitwise.Models.UpdateUserRequest.Equals(object? obj) -> bool
 override Splitwise.Models.UpdateUserRequest.GetHashCode() -> int
 override Splitwise.Models.UpdateUserRequest.ToString() -> string!
@@ -362,6 +474,10 @@ override sealed Splitwise.Models.Friend.Equals(Splitwise.Models.User? other) -> 
 override sealed Splitwise.Models.GroupMember.Equals(Splitwise.Models.User? other) -> bool
 static Splitwise.Models.Balance.operator !=(Splitwise.Models.Balance? left, Splitwise.Models.Balance? right) -> bool
 static Splitwise.Models.Balance.operator ==(Splitwise.Models.Balance? left, Splitwise.Models.Balance? right) -> bool
+static Splitwise.Models.Category.operator !=(Splitwise.Models.Category? left, Splitwise.Models.Category? right) -> bool
+static Splitwise.Models.Category.operator ==(Splitwise.Models.Category? left, Splitwise.Models.Category? right) -> bool
+static Splitwise.Models.CategoryIcons.operator !=(Splitwise.Models.CategoryIcons? left, Splitwise.Models.CategoryIcons? right) -> bool
+static Splitwise.Models.CategoryIcons.operator ==(Splitwise.Models.CategoryIcons? left, Splitwise.Models.CategoryIcons? right) -> bool
 static Splitwise.Models.Comment.operator !=(Splitwise.Models.Comment? left, Splitwise.Models.Comment? right) -> bool
 static Splitwise.Models.Comment.operator ==(Splitwise.Models.Comment? left, Splitwise.Models.Comment? right) -> bool
 static Splitwise.Models.CommentUser.operator !=(Splitwise.Models.CommentUser? left, Splitwise.Models.CommentUser? right) -> bool
@@ -370,6 +486,8 @@ static Splitwise.Models.CreateFriendRequest.operator !=(Splitwise.Models.CreateF
 static Splitwise.Models.CreateFriendRequest.operator ==(Splitwise.Models.CreateFriendRequest? left, Splitwise.Models.CreateFriendRequest? right) -> bool
 static Splitwise.Models.CreateGroupRequest.operator !=(Splitwise.Models.CreateGroupRequest? left, Splitwise.Models.CreateGroupRequest? right) -> bool
 static Splitwise.Models.CreateGroupRequest.operator ==(Splitwise.Models.CreateGroupRequest? left, Splitwise.Models.CreateGroupRequest? right) -> bool
+static Splitwise.Models.Currency.operator !=(Splitwise.Models.Currency? left, Splitwise.Models.Currency? right) -> bool
+static Splitwise.Models.Currency.operator ==(Splitwise.Models.Currency? left, Splitwise.Models.Currency? right) -> bool
 static Splitwise.Models.CurrentUser.operator !=(Splitwise.Models.CurrentUser? left, Splitwise.Models.CurrentUser? right) -> bool
 static Splitwise.Models.CurrentUser.operator ==(Splitwise.Models.CurrentUser? left, Splitwise.Models.CurrentUser? right) -> bool
 static Splitwise.Models.Debt.operator !=(Splitwise.Models.Debt? left, Splitwise.Models.Debt? right) -> bool
@@ -390,6 +508,10 @@ static Splitwise.Models.GroupMemberRequest.ByEmail(string! email, string! firstN
 static Splitwise.Models.GroupMemberRequest.ById(long userId) -> Splitwise.Models.GroupMemberRequest!
 static Splitwise.Models.GroupMemberRequest.operator !=(Splitwise.Models.GroupMemberRequest? left, Splitwise.Models.GroupMemberRequest? right) -> bool
 static Splitwise.Models.GroupMemberRequest.operator ==(Splitwise.Models.GroupMemberRequest? left, Splitwise.Models.GroupMemberRequest? right) -> bool
+static Splitwise.Models.Notification.operator !=(Splitwise.Models.Notification? left, Splitwise.Models.Notification? right) -> bool
+static Splitwise.Models.Notification.operator ==(Splitwise.Models.Notification? left, Splitwise.Models.Notification? right) -> bool
+static Splitwise.Models.NotificationSource.operator !=(Splitwise.Models.NotificationSource? left, Splitwise.Models.NotificationSource? right) -> bool
+static Splitwise.Models.NotificationSource.operator ==(Splitwise.Models.NotificationSource? left, Splitwise.Models.NotificationSource? right) -> bool
 static Splitwise.Models.UpdateUserRequest.operator !=(Splitwise.Models.UpdateUserRequest? left, Splitwise.Models.UpdateUserRequest? right) -> bool
 static Splitwise.Models.UpdateUserRequest.operator ==(Splitwise.Models.UpdateUserRequest? left, Splitwise.Models.UpdateUserRequest? right) -> bool
 static Splitwise.Models.User.operator !=(Splitwise.Models.User? left, Splitwise.Models.User? right) -> bool
