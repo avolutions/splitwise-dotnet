@@ -1,0 +1,37 @@
+<Project>
+
+  <!-- Version of both packages, set by hand. Pushing a new version to main creates the GitHub release v<Version>. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <!-- Package identity: change PackageOwner to publish under a different prefix. -->
+  <PropertyGroup>
+    <PackageOwner>Avolutions</PackageOwner>
+  </PropertyGroup>
+
+  <!-- Language and compiler -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Needed in every project so the compiler reports unused usings (IDE0005) during build.
+         Missing docs (CS1591) are only enforced for src/, see .editorconfig. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- Reproducible builds and SourceLink (built into the .NET SDK for GitHub repositories) -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <!-- Debug symbols live inside the DLL, so the package needs no separate symbol package -->
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+</Project>

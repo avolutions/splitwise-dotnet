@@ -1,0 +1,18 @@
+<Project Sdk="MSTest.Sdk">
+
+  <PropertyGroup>
+    <!-- Proves the library never falls back to reflection-based System.Text.Json serialization -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Splitwise\Splitwise.csproj" />
+    <ProjectReference Include="..\..\src\Splitwise.Extensions.DependencyInjection\Splitwise.Extensions.DependencyInjection.csproj" />
+  </ItemGroup>
+
+</Project>

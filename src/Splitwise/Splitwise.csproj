@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Splitwise</AssemblyName>
+    <RootNamespace>Splitwise</RootNamespace>
+    <PackageId>$(PackageOwner).Splitwise</PackageId>
+    <Description>Unofficial .NET client for the Splitwise API v3.0. No runtime dependencies, trimming and Native AOT compatible.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Splitwise.Tests" />
+    <!-- Read at run time for the default User-Agent "<PackageId>/<version>" -->
+    <AssemblyMetadata Include="PackageId" Value="$(PackageId)" />
+  </ItemGroup>
+
+</Project>

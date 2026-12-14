@@ -1,0 +1,13 @@
+Splitwise .NET client
+Copyright (c) 2026 Alexander Vogt
+
+This project's own source code is licensed under the MIT License (see LICENSE).
+
+The openapi/ directory contains the Splitwise API specification, obtained from
+https://github.com/splitwise/api-docs, together with files derived from it
+(a bundled and patched copy). That material belongs to Splitwise, Inc. and is
+NOT covered by this project's MIT License. It is included only as the input
+used to generate the client's data models.
+
+This is an unofficial client library. It is not affiliated with, endorsed by,
+or supported by Splitwise, Inc. "Splitwise" is a trademark of Splitwise, Inc.
