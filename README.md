@@ -273,6 +273,52 @@ After the last retry, the last error is thrown.
 Specific statuses have their own subclass: `SplitwiseAuthenticationException` (401), `SplitwiseForbiddenException`
 (403), `SplitwiseNotFoundException` (404) and `SplitwiseRateLimitException` (429, with `RetryAfter`).
 
+## Dependency injection
+
+The package `Avolutions.Splitwise.Extensions.DependencyInjection` registers the client with `IHttpClientFactory`:
+
+```csharp
+// From configuration (appsettings.json, environment variables, user secrets, ...)
+builder.Services.AddSplitwiseClient(builder.Configuration.GetSection("Splitwise"));
+
+// Or in code
+builder.Services.AddSplitwiseClient(options => options.ApiKey = apiKey);
+```
+
+```json
+{
+  "Splitwise": {
+    "Timeout": "00:00:30",
+    "MaxRetries": 2
+  }
+}
+```
+
+Keep the API key out of `appsettings.json`: set the environment variable `Splitwise__ApiKey`, or use
+`dotnet user-secrets set Splitwise:ApiKey <key>`. The keys are `ApiKey`, `BaseAddress`, `Timeout`, `MaxRetries` and
+`UserAgent`; missing keys keep their defaults. With both overloads you can pass code that runs after the configuration
+was applied: `AddSplitwiseClient(section, options => options.MaxRetries = 0)`.
+
+Then inject `ISplitwiseClient` (or `SplitwiseClient`):
+
+```csharp
+public sealed class BalanceService(ISplitwiseClient splitwise)
+{
+    public Task<IReadOnlyList<Friend>> FriendsAsync(CancellationToken ct) => splitwise.Friends.ListAsync(ct);
+}
+```
+
+- The options are validated when the host starts, so a missing API key or an unreadable setting stops the
+  application right away, not at the first call. Error messages name the setting but never show its value.
+- For OAuth, register your `ISplitwiseTokenProvider` as a singleton and leave `ApiKey` unset: the client uses the
+  registered provider.
+- `AddSplitwiseClient` returns the `IHttpClientBuilder` of the named client `Splitwise`, so you can add your own
+  handlers. They run after the client has added the `Authorization` header. If you add a resilience handler (for
+  example `AddStandardResilienceHandler()`), set `MaxRetries = 0` so requests are not retried twice.
+- `HttpClient.Timeout` is turned off for this client; `SplitwiseClientOptions.Timeout` applies to every attempt.
+
+The `samples/WorkerWithDi` project shows a complete host: run it with `Splitwise__ApiKey` set.
+
 ## Tracing and metrics
 
 The client publishes an `ActivitySource` and a `Meter`, both named `Splitwise`. Add them to OpenTelemetry like this:
@@ -312,7 +358,7 @@ names or email addresses.
 | Package | Contents |
 |---|---|
 | `Avolutions.Splitwise` | The client library. No runtime dependencies besides .NET. |
-| `Avolutions.Splitwise.Extensions.DependencyInjection` | Integration with `Microsoft.Extensions.DependencyInjection` and `IHttpClientFactory`. |
+| `Avolutions.Splitwise.Extensions.DependencyInjection` | `AddSplitwiseClient` for `Microsoft.Extensions.DependencyInjection` and `IHttpClientFactory` (see Dependency injection). Depends on `Microsoft.Extensions.Http` and `Microsoft.Extensions.Configuration.Abstractions`. |
 
 Both target `net10.0` and are trimming and Native AOT compatible. Packages are attached to the
 [GitHub releases](https://github.com/avolutions/splitwise-dotnet/releases); they are not published to a NuGet feed.

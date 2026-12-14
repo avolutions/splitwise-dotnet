@@ -1,1 +1,5 @@
 #nullable enable
+Microsoft.Extensions.DependencyInjection.SplitwiseServiceCollectionExtensions
+const Microsoft.Extensions.DependencyInjection.SplitwiseServiceCollectionExtensions.HttpClientName = "Splitwise" -> string!
+static Microsoft.Extensions.DependencyInjection.SplitwiseServiceCollectionExtensions.AddSplitwiseClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, System.Action<Splitwise.SplitwiseClientOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static Microsoft.Extensions.DependencyInjection.SplitwiseServiceCollectionExtensions.AddSplitwiseClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Splitwise.SplitwiseClientOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
