@@ -5,7 +5,7 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** A client can be created and configured, but it has no API calls yet. This README
+> **Status: work in progress.** Only the user endpoints work so far (see Calling the API). This README
 > describes what works today and is updated as features land.
 
 ## Creating a client
@@ -32,6 +32,33 @@ options (your client's `BaseAddress` is ignored), and both timeouts apply.
 
 A request that exceeds `Timeout` throws a `TaskCanceledException` whose inner exception is a `TimeoutException`, the
 same as `HttpClient` does. Canceling your `CancellationToken` throws an `OperationCanceledException` unchanged.
+
+## Calling the API
+
+The client groups the endpoints like the [API documentation](https://dev.splitwise.com/): `client.Users`,
+`client.Groups`, `client.Friends`, `client.Expenses`, `client.Comments`, `client.Notifications` and `client.Other`.
+Depend on `ISplitwiseClient` to replace the client in your own tests.
+
+Available today:
+
+| Call | Endpoint |
+|---|---|
+| `client.Users.GetCurrentAsync()` | `GET /get_current_user` |
+| `client.Users.GetAsync(id)` | `GET /get_user/{id}` |
+| `client.Users.UpdateAsync(id, request)` | `POST /update_user/{id}` |
+
+```csharp
+CurrentUser me = await client.Users.GetCurrentAsync();
+Console.WriteLine($"{me.FirstName} ({me.Id}), default currency {me.DefaultCurrency}");
+
+User other = await client.Users.GetAsync(12345);
+
+// Only the properties you set are sent; everything else stays unchanged.
+User updated = await client.Users.UpdateAsync(me.Id, new UpdateUserRequest { DefaultCurrency = "EUR" });
+```
+
+Models are immutable records in `Splitwise.Models`. IDs are `long`. Enum properties have an `Unknown` member, used
+when Splitwise sends a value this version does not know yet, so new values never break your code.
 
 ## Configuration
 
@@ -166,6 +193,10 @@ the GitHub API rate limit.
 
 The public API cannot change during an update: the generated types are internal, and any change to the public
 surface fails the build through the public API analyzer (`PublicAPI.Shipped.txt`, `PublicAPI.Unshipped.txt`).
+
+If Splitwise adds, removes or retags an endpoint, the endpoint coverage tests fail (step 9) and list each difference
+between `openapi/splitwise.bundled.json` and the endpoint registry in `src/Splitwise/Internal/Endpoints.cs`. The
+registry has one group per documentation tag, and each group matches a property of `ISplitwiseClient`.
 
 ### Weekly update pull request
 

@@ -35,6 +35,15 @@ internal static class SplitwiseFormat
             : throw new FormatException($"'{text}' is not a valid date and time.");
 
     /// <summary>
+    /// Parses an ISO 8601 timestamp like <see cref="ParseDateTime"/>, or returns null for a missing or invalid value.
+    /// For optional fields, where a bad value should not make the whole response unreadable.
+    /// </summary>
+    public static DateTimeOffset? TryParseDateTime(string? text) =>
+        DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var value)
+            ? value
+            : null;
+
+    /// <summary>
     /// Formats a timestamp as UTC ISO 8601 without fractions, for example <c>"2012-05-02T13:00:00Z"</c>.
     /// </summary>
     public static string FormatDateTime(DateTimeOffset value) =>

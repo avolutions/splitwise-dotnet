@@ -8,7 +8,7 @@ namespace Splitwise;
 /// <remarks>
 /// The client is thread-safe. Create one and reuse it, for example as a singleton.
 /// </remarks>
-public sealed class SplitwiseClient : IDisposable
+public sealed class SplitwiseClient : ISplitwiseClient, IDisposable
 {
     private static readonly TimeSpan PooledConnectionLifetime = TimeSpan.FromMinutes(15);
 
@@ -56,9 +56,13 @@ public sealed class SplitwiseClient : IDisposable
     {
         options.Validate();
         Transport = new SplitwiseTransport(options, innerHandler);
+        Users = new UsersClient(Transport);
     }
 
     internal SplitwiseTransport Transport { get; }
+
+    /// <inheritdoc />
+    public IUsersClient Users { get; }
 
     /// <summary>
     /// Releases the connection pool if the client created it. An <see cref="HttpClient"/> passed to the constructor

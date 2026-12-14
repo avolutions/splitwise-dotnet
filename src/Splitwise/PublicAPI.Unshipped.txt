@@ -1,6 +1,73 @@
 #nullable enable
+Splitwise.ISplitwiseClient
+Splitwise.ISplitwiseClient.Users.get -> Splitwise.IUsersClient!
 Splitwise.ISplitwiseTokenProvider
 Splitwise.ISplitwiseTokenProvider.GetAccessTokenAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
+Splitwise.IUsersClient
+Splitwise.IUsersClient.GetAsync(long id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.User!>!
+Splitwise.IUsersClient.GetCurrentAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.CurrentUser!>!
+Splitwise.IUsersClient.UpdateAsync(long id, Splitwise.Models.UpdateUserRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Splitwise.Models.User!>!
+Splitwise.Models.CurrentUser
+Splitwise.Models.CurrentUser.CurrentUser() -> void
+Splitwise.Models.CurrentUser.DefaultCurrency.get -> string?
+Splitwise.Models.CurrentUser.DefaultCurrency.init -> void
+Splitwise.Models.CurrentUser.Equals(Splitwise.Models.CurrentUser? other) -> bool
+Splitwise.Models.CurrentUser.Locale.get -> string?
+Splitwise.Models.CurrentUser.Locale.init -> void
+Splitwise.Models.CurrentUser.NotificationSettings.get -> System.Collections.Generic.IReadOnlyDictionary<string!, bool>!
+Splitwise.Models.CurrentUser.NotificationSettings.init -> void
+Splitwise.Models.CurrentUser.NotificationsCount.get -> int
+Splitwise.Models.CurrentUser.NotificationsCount.init -> void
+Splitwise.Models.CurrentUser.NotificationsRead.get -> System.DateTimeOffset?
+Splitwise.Models.CurrentUser.NotificationsRead.init -> void
+Splitwise.Models.RegistrationStatus
+Splitwise.Models.RegistrationStatus.Confirmed = 1 -> Splitwise.Models.RegistrationStatus
+Splitwise.Models.RegistrationStatus.Dummy = 2 -> Splitwise.Models.RegistrationStatus
+Splitwise.Models.RegistrationStatus.Invited = 3 -> Splitwise.Models.RegistrationStatus
+Splitwise.Models.RegistrationStatus.Unknown = 0 -> Splitwise.Models.RegistrationStatus
+Splitwise.Models.UpdateUserRequest
+Splitwise.Models.UpdateUserRequest.<Clone>$() -> Splitwise.Models.UpdateUserRequest!
+Splitwise.Models.UpdateUserRequest.DefaultCurrency.get -> string?
+Splitwise.Models.UpdateUserRequest.DefaultCurrency.init -> void
+Splitwise.Models.UpdateUserRequest.Email.get -> string?
+Splitwise.Models.UpdateUserRequest.Email.init -> void
+Splitwise.Models.UpdateUserRequest.Equals(Splitwise.Models.UpdateUserRequest? other) -> bool
+Splitwise.Models.UpdateUserRequest.FirstName.get -> string?
+Splitwise.Models.UpdateUserRequest.FirstName.init -> void
+Splitwise.Models.UpdateUserRequest.LastName.get -> string?
+Splitwise.Models.UpdateUserRequest.LastName.init -> void
+Splitwise.Models.UpdateUserRequest.Locale.get -> string?
+Splitwise.Models.UpdateUserRequest.Locale.init -> void
+Splitwise.Models.UpdateUserRequest.Password.get -> string?
+Splitwise.Models.UpdateUserRequest.Password.init -> void
+Splitwise.Models.UpdateUserRequest.UpdateUserRequest() -> void
+Splitwise.Models.User
+Splitwise.Models.User.CustomPicture.get -> bool
+Splitwise.Models.User.CustomPicture.init -> void
+Splitwise.Models.User.Email.get -> string?
+Splitwise.Models.User.Email.init -> void
+Splitwise.Models.User.FirstName.get -> string!
+Splitwise.Models.User.FirstName.init -> void
+Splitwise.Models.User.Id.get -> long
+Splitwise.Models.User.Id.init -> void
+Splitwise.Models.User.LastName.get -> string?
+Splitwise.Models.User.LastName.init -> void
+Splitwise.Models.User.Picture.get -> Splitwise.Models.UserPicture?
+Splitwise.Models.User.Picture.init -> void
+Splitwise.Models.User.RegistrationStatus.get -> Splitwise.Models.RegistrationStatus
+Splitwise.Models.User.RegistrationStatus.init -> void
+Splitwise.Models.User.User() -> void
+Splitwise.Models.User.User(Splitwise.Models.User! original) -> void
+Splitwise.Models.UserPicture
+Splitwise.Models.UserPicture.<Clone>$() -> Splitwise.Models.UserPicture!
+Splitwise.Models.UserPicture.Equals(Splitwise.Models.UserPicture? other) -> bool
+Splitwise.Models.UserPicture.Large.get -> System.Uri?
+Splitwise.Models.UserPicture.Large.init -> void
+Splitwise.Models.UserPicture.Medium.get -> System.Uri?
+Splitwise.Models.UserPicture.Medium.init -> void
+Splitwise.Models.UserPicture.Small.get -> System.Uri?
+Splitwise.Models.UserPicture.Small.init -> void
+Splitwise.Models.UserPicture.UserPicture() -> void
 Splitwise.SplitwiseApiException
 Splitwise.SplitwiseApiException.Errors.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Splitwise.SplitwiseApiException.FieldErrors.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string![]!>!
@@ -14,6 +81,7 @@ Splitwise.SplitwiseClient.Dispose() -> void
 Splitwise.SplitwiseClient.SplitwiseClient(Splitwise.SplitwiseClientOptions! options) -> void
 Splitwise.SplitwiseClient.SplitwiseClient(System.Net.Http.HttpClient! httpClient, Splitwise.SplitwiseClientOptions! options) -> void
 Splitwise.SplitwiseClient.SplitwiseClient(string! apiKey) -> void
+Splitwise.SplitwiseClient.Users.get -> Splitwise.IUsersClient!
 Splitwise.SplitwiseClientOptions
 Splitwise.SplitwiseClientOptions.ApiKey.get -> string?
 Splitwise.SplitwiseClientOptions.ApiKey.set -> void
@@ -40,4 +108,30 @@ Splitwise.StaticTokenProvider
 Splitwise.StaticTokenProvider.GetAccessTokenAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string!>
 Splitwise.StaticTokenProvider.StaticTokenProvider(string! accessToken) -> void
 const Splitwise.SplitwiseApiException.MaxRawResponseLength = 4096 -> int
+override Splitwise.Models.CurrentUser.<Clone>$() -> Splitwise.Models.CurrentUser!
+override Splitwise.Models.CurrentUser.Equals(object? obj) -> bool
+override Splitwise.Models.CurrentUser.GetHashCode() -> int
+override Splitwise.Models.CurrentUser.ToString() -> string!
+override Splitwise.Models.UpdateUserRequest.Equals(object? obj) -> bool
+override Splitwise.Models.UpdateUserRequest.GetHashCode() -> int
+override Splitwise.Models.UpdateUserRequest.ToString() -> string!
+override Splitwise.Models.User.Equals(object? obj) -> bool
+override Splitwise.Models.User.GetHashCode() -> int
+override Splitwise.Models.User.ToString() -> string!
+override Splitwise.Models.UserPicture.Equals(object? obj) -> bool
+override Splitwise.Models.UserPicture.GetHashCode() -> int
+override Splitwise.Models.UserPicture.ToString() -> string!
+override sealed Splitwise.Models.CurrentUser.Equals(Splitwise.Models.User? other) -> bool
+static Splitwise.Models.CurrentUser.operator !=(Splitwise.Models.CurrentUser? left, Splitwise.Models.CurrentUser? right) -> bool
+static Splitwise.Models.CurrentUser.operator ==(Splitwise.Models.CurrentUser? left, Splitwise.Models.CurrentUser? right) -> bool
+static Splitwise.Models.UpdateUserRequest.operator !=(Splitwise.Models.UpdateUserRequest? left, Splitwise.Models.UpdateUserRequest? right) -> bool
+static Splitwise.Models.UpdateUserRequest.operator ==(Splitwise.Models.UpdateUserRequest? left, Splitwise.Models.UpdateUserRequest? right) -> bool
+static Splitwise.Models.User.operator !=(Splitwise.Models.User? left, Splitwise.Models.User? right) -> bool
+static Splitwise.Models.User.operator ==(Splitwise.Models.User? left, Splitwise.Models.User? right) -> bool
+static Splitwise.Models.UserPicture.operator !=(Splitwise.Models.UserPicture? left, Splitwise.Models.UserPicture? right) -> bool
+static Splitwise.Models.UserPicture.operator ==(Splitwise.Models.UserPicture? left, Splitwise.Models.UserPicture? right) -> bool
 static Splitwise.SplitwiseClientOptions.DefaultBaseAddress.get -> System.Uri!
+virtual Splitwise.Models.User.<Clone>$() -> Splitwise.Models.User!
+virtual Splitwise.Models.User.EqualityContract.get -> System.Type!
+virtual Splitwise.Models.User.Equals(Splitwise.Models.User? other) -> bool
+virtual Splitwise.Models.User.PrintMembers(System.Text.StringBuilder! builder) -> bool

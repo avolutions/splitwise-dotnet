@@ -61,7 +61,16 @@ internal sealed class FakeHttpMessageHandler : HttpMessageHandler
         Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> respond;
         lock (_lock)
         {
-            _requests.Add(new RecordedRequest(request.Method, request.RequestUri!, request.Headers.NonValidated.ToDictionary(h => h.Key, h => h.Value.ToString()), body));
+            // Request and content headers (such as Content-Type) in one dictionary, compared case-insensitively.
+            var headers = request.Headers.NonValidated.ToDictionary(h => h.Key, h => h.Value.ToString(), StringComparer.OrdinalIgnoreCase);
+            if (request.Content is not null)
+            {
+                foreach (var header in request.Content.Headers.NonValidated)
+                {
+                    headers[header.Key] = header.Value.ToString();
+                }
+            }
+            _requests.Add(new RecordedRequest(request.Method, request.RequestUri!, headers, body));
             respond = _responses.Count > 0
                 ? _responses.Dequeue()
                 : throw new InvalidOperationException($"No response queued for {request.Method} {request.RequestUri}.");
