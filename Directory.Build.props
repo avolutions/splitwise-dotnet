@@ -1,0 +1,35 @@
+<Project>
+
+  <!-- Versioning: bump MAJOR.MINOR by hand. CI sets the full version with -p:Version=MAJOR.MINOR.<run number>. -->
+  <PropertyGroup>
+    <VersionPrefix>0.1</VersionPrefix>
+    <Version Condition="'$(Version)' == ''">$(VersionPrefix).0-dev</Version>
+  </PropertyGroup>
+
+  <!-- Package identity: change PackageOwner to publish under a different prefix. -->
+  <PropertyGroup>
+    <PackageOwner>Avolutions</PackageOwner>
+  </PropertyGroup>
+
+  <!-- Language and compiler -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <!-- Reproducible builds and SourceLink (built into the .NET SDK for GitHub repositories) -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+</Project>
