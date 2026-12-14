@@ -11,7 +11,6 @@ var apiKey = Environment.GetEnvironmentVariable("SPLITWISE_API_KEY");
 if (string.IsNullOrWhiteSpace(apiKey))
 {
     Console.Error.WriteLine("Set the environment variable SPLITWISE_API_KEY to your personal API key.");
-    Console.Error.WriteLine("Create one at https://secure.splitwise.com/apps (open your app, then \"Generate API key\").");
     return 1;
 }
 

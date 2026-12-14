@@ -214,8 +214,7 @@ var buildPassed = await TryRunAsync("dotnet", ["build", "-warnaserror"], repoRoo
 var testsPassed = buildPassed && await TryRunAsync("dotnet", ["test", "--no-build"], repoRoot);
 
 // 8. Summary: endpoint changes (method + path), generated type changes, build and test results.
-//    The public API cannot change here: generated types are internal, and any change to the public surface fails
-//    the build through the public API analyzer (PublicAPI.Shipped.txt / PublicAPI.Unshipped.txt).
+//    The public API does not change here: generated types are internal.
 var newOperations = ReadOperations(spec);
 var newTypes = ReadGeneratedTypes(await File.ReadAllTextAsync(generatedPath));
 var summary = new List<string>

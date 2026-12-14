@@ -6,11 +6,6 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
-  <!-- Build-time only (PrivateAssets="all"), never a runtime dependency -->
-  <ItemGroup>
-    <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
-  </ItemGroup>
-
   <!-- Runtime dependencies of Avolutions.Splitwise.Extensions.DependencyInjection (the core package has none).
        Microsoft.Extensions.* stays on the 10.0 line to match the net10.0 target. -->
   <ItemGroup>

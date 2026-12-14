@@ -8,11 +8,19 @@
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
-  <!-- Public API tracking: any change to the public surface shows up in PublicAPI.Unshipped.txt -->
+  <!-- NuGet package metadata (PackageId and Description are set in each project) -->
+  <PropertyGroup>
+    <Authors>Alexander Vogt</Authors>
+    <Copyright>Copyright (c) 2026 Alexander Vogt</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/avolutions/splitwise-dotnet</PackageProjectUrl>
+    <PackageTags>splitwise;api;client;expenses;sdk</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>https://github.com/avolutions/splitwise-dotnet/blob/main/CHANGELOG.md</PackageReleaseNotes>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
-    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
-    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" Visible="false" />
   </ItemGroup>
 
 </Project>
