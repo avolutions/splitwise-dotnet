@@ -136,6 +136,8 @@ NormalizeComponentNames(spec, "schemas", new Dictionary<string, string>
     ["common"] = "ExpenseCommon",
 });
 NormalizeComponentNames(spec, "responses", new Dictionary<string, string>());
+var namedBodies = NameInlineBodies(spec);
+Console.WriteLine($"  named {namedBodies} inline request and response bodies");
 
 // 4. Fix known errors in the upstream spec with openapi/patches.json (RFC 6902 JSON Patch, reasons in patches.md).
 //    Paths in the patches use the normalized names from step 3.
@@ -152,6 +154,26 @@ var bundledJson = spec.ToJsonString(new JsonSerializerOptions
 }) + "\n";
 await File.WriteAllTextAsync(Path.Combine(openApiDirectory, "splitwise.bundled.json"), bundledJson);
 Console.WriteLine("  wrote openapi/splitwise.bundled.json");
+
+// 5. Generate the internal DTOs with NSwag (local dotnet tool, config in openapi/nswag.json).
+//    NSwag reads a copy of the bundle without enum value lists, so enum-like properties become plain strings:
+//    generated C# enums would throw on any value Splitwise adds later. The public models map these strings to
+//    their own enums, which have an Unknown member.
+Console.WriteLine("Generating DTOs with NSwag ...");
+var codegenInput = Path.Combine(Path.GetTempPath(), $"splitwise-codegen-{Guid.NewGuid():N}.json");
+try
+{
+    var codegenSpec = spec.DeepClone();
+    RemoveEnums(codegenSpec);
+    await File.WriteAllTextAsync(codegenInput, codegenSpec.ToJsonString());
+    await RunAsync("dotnet", ["tool", "restore"], repoRoot);
+    await RunAsync("dotnet", ["nswag", "run", "openapi/nswag.json", $"/variables:Input={codegenInput}"], repoRoot);
+}
+finally
+{
+    File.Delete(codegenInput);
+}
+Console.WriteLine("  wrote src/Splitwise/Generated/SplitwiseDtos.g.cs");
 
 // 6. Record the imported version.
 var specVersion = $"""
@@ -244,6 +266,71 @@ static void RewriteReferences(JsonNode? node, string prefix, Dictionary<string, 
             foreach (var child in array)
             {
                 RewriteReferences(child, prefix, renames);
+            }
+            break;
+    }
+}
+
+// Upstream writes most request and response bodies inline, which generators name Body, Body2, Response17 ...
+// This moves each inline JSON body into components/schemas under a name taken from its endpoint
+// (/create_group -> CreateGroupRequest, CreateGroupResponse, CreateGroup400Response) and points to it with a $ref.
+static int NameInlineBodies(JsonNode spec)
+{
+    var schemas = spec["components"]?["schemas"] as JsonObject
+        ?? throw new InvalidOperationException("The spec has no components/schemas.");
+    var count = 0;
+
+    void Extract(JsonNode? content, string name)
+    {
+        if (content?["application/json"] is not JsonObject json || json["schema"] is not JsonObject schema || schema.ContainsKey("$ref"))
+        {
+            return;
+        }
+        if (!schemas.TryAdd(name, schema.DeepClone()))
+        {
+            throw new InvalidOperationException($"components/schemas/{name} already exists.");
+        }
+        json["schema"] = new JsonObject { ["$ref"] = $"#/components/schemas/{name}" };
+        count++;
+    }
+
+    foreach (var (path, pathItem) in spec["paths"]!.AsObject())
+    {
+        var operationName = ToPascalCase(path.TrimStart('/').Split('/')[0]);
+        foreach (var (method, operation) in pathItem!.AsObject())
+        {
+            if (method is not ("get" or "post" or "put" or "patch" or "delete") || operation is not JsonObject)
+            {
+                continue;
+            }
+            Extract(operation["requestBody"]?["content"], $"{operationName}Request");
+            foreach (var (status, response) in operation["responses"]?.AsObject() ?? [])
+            {
+                Extract(response?["content"], status == "200" ? $"{operationName}Response" : $"{operationName}{status}Response");
+            }
+        }
+    }
+    return count;
+}
+
+static void RemoveEnums(JsonNode? node)
+{
+    switch (node)
+    {
+        case JsonObject obj:
+            if (obj["enum"] is JsonArray && obj["type"] is JsonValue)
+            {
+                obj.Remove("enum");
+            }
+            foreach (var (_, child) in obj)
+            {
+                RemoveEnums(child);
+            }
+            break;
+        case JsonArray array:
+            foreach (var child in array)
+            {
+                RemoveEnums(child);
             }
             break;
     }

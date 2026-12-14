@@ -70,11 +70,29 @@ The script currently:
 4. Gives every schema and response exactly one PascalCase name (for example `User`, `Expense`, `ByShares`), so the
    generated C# types get clean names. Names that need a manual choice are listed as overrides in the script
    (`schemas/expense/common.yaml` becomes `ExpenseCommon`).
-5. Applies `openapi/patches.json` to fix known errors in the upstream spec (see below) and writes the result to
+5. Moves request and response bodies that upstream writes inline into `components/schemas`, named after their
+   endpoint: `CreateGroupRequest`, `CreateGroupResponse`, `CreateGroup400Response`.
+6. Applies `openapi/patches.json` to fix known errors in the upstream spec (see below) and writes the result to
    `openapi/splitwise.bundled.json`.
-6. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
+7. Generates the internal data classes in `src/Splitwise/Generated/SplitwiseDtos.g.cs` with
+   [NSwag](https://github.com/RicoSuter/NSwag) (a local dotnet tool, see `.config/dotnet-tools.json`; settings in
+   `openapi/nswag.json`).
+8. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
 
 Running it twice for the same commit produces no changes. Set `GITHUB_TOKEN` if you hit the GitHub API rate limit.
+
+### Generated code
+
+`src/Splitwise/Generated/` is generated. Never edit it by hand: the next update overwrites it. Fix the spec with a
+patch instead (see below).
+
+The generated classes are `internal` in the namespace `Splitwise.Generated`. They only serve to read and write
+the JSON. The public models (not implemented yet) are written by hand and mapped from them, so a spec update never
+changes the public API unnoticed.
+
+Enum-like values (for example a group's `type`) are generated as plain `string` properties, not C# enums: a
+generated enum would fail to read any value Splitwise adds later. The public models will convert them to enums
+with an `Unknown` member. `splitwise.bundled.json` keeps the allowed values.
 
 ### Fixing errors in the upstream spec
 

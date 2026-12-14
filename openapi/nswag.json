@@ -1,0 +1,36 @@
+{
+  "runtime": "Default",
+  "documentGenerator": {
+    "fromDocument": {
+      "url": "$(Input)"
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "namespace": "Splitwise.Generated",
+      "output": "../src/Splitwise/Generated/SplitwiseDtos.g.cs",
+      "generateClientClasses": false,
+      "generateClientInterfaces": false,
+      "generateExceptionClasses": false,
+      "generateResponseClasses": false,
+      "generateDtoTypes": true,
+      "generateJsonMethods": false,
+      "generateDataAnnotations": false,
+      "jsonLibrary": "SystemTextJson",
+      "classStyle": "Poco",
+      "typeAccessModifier": "internal",
+      "generateNullableReferenceTypes": true,
+      "generateOptionalPropertiesAsNullable": true,
+      "dateType": "System.DateTimeOffset",
+      "dateTimeType": "System.DateTimeOffset",
+      "timeType": "System.TimeSpan",
+      "timeSpanType": "System.TimeSpan",
+      "arrayType": "System.Collections.Generic.List",
+      "arrayInstanceType": "System.Collections.Generic.List",
+      "dictionaryType": "System.Collections.Generic.Dictionary",
+      "dictionaryInstanceType": "System.Collections.Generic.Dictionary",
+      "generateDefaultValues": true,
+      "inlineNamedAny": false
+    }
+  }
+}

@@ -68,12 +68,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "user": {
-                      "$ref": "#/components/schemas/CurrentUser"
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetCurrentUserResponse"
                 }
               }
             }
@@ -107,12 +102,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "user": {
-                      "$ref": "#/components/schemas/User"
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetUserResponse"
                 }
               }
             }
@@ -151,26 +141,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "properties": {
-                  "first_name": {
-                    "type": "string"
-                  },
-                  "last_name": {
-                    "type": "string"
-                  },
-                  "email": {
-                    "type": "string"
-                  },
-                  "password": {
-                    "type": "string"
-                  },
-                  "locale": {
-                    "type": "string"
-                  },
-                  "default_currency": {
-                    "type": "string"
-                  }
-                }
+                "$ref": "#/components/schemas/UpdateUserRequest"
               }
             }
           }
@@ -208,15 +179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "groups": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/Group"
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetGroupsResponse"
                 }
               }
             }
@@ -250,12 +213,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "group": {
-                      "$ref": "#/components/schemas/Group"
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetGroupResponse"
                 }
               }
             }
@@ -284,43 +242,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "group_type": {
-                    "type": "string",
-                    "enum": [
-                      "home",
-                      "trip",
-                      "couple",
-                      "other",
-                      "apartment",
-                      "house"
-                    ],
-                    "example": "home",
-                    "description": "What is the group used for?\n\n**Note**: It is recommended to use `home` in place of `house` or `apartment`.\n"
-                  },
-                  "simplify_by_default": {
-                    "type": "boolean",
-                    "description": "Turn on simplify debts?"
-                  }
-                },
-                "additionalProperties": {
-                  "type": "string",
-                  "x-additionalPropertiesName": "users__{index}__{property}"
-                },
-                "example": {
-                  "name": "The Brain Trust",
-                  "group_type": "trip",
-                  "users__0__first_name": "Alan",
-                  "users__0__last_name": "Turing",
-                  "users__0__email": "alan@example.org",
-                  "users__1__id": 5823
-                },
-                "required": [
-                  "name"
-                ]
+                "$ref": "#/components/schemas/CreateGroupRequest"
               }
             }
           }
@@ -331,12 +253,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "group": {
-                      "$ref": "#/components/schemas/Group"
-                    }
-                  }
+                  "$ref": "#/components/schemas/CreateGroupResponse"
                 }
               }
             }
@@ -346,21 +263,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "errors": {
-                      "type": "object",
-                      "properties": {
-                        "base": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "example": "You cannot add unknown users to a group by user_id"
-                          }
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/CreateGroup400Response"
                 }
               }
             }
@@ -392,12 +295,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    }
-                  }
+                  "$ref": "#/components/schemas/DeleteGroupResponse"
                 }
               }
             }
@@ -438,18 +336,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/UndeleteGroupResponse"
                 },
                 "examples": {
                   "Success": {
@@ -490,58 +377,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "title": "User ID",
-                    "properties": {
-                      "group_id": {
-                        "type": "integer",
-                        "example": 49012,
-                        "format": "int64"
-                      },
-                      "user_id": {
-                        "type": "integer",
-                        "example": 7999632,
-                        "format": "int64"
-                      }
-                    },
-                    "required": [
-                      "user_id"
-                    ]
-                  },
-                  {
-                    "type": "object",
-                    "title": "User info",
-                    "properties": {
-                      "group_id": {
-                        "type": "integer",
-                        "example": 49012,
-                        "format": "int64"
-                      },
-                      "first_name": {
-                        "type": "string",
-                        "example": "Grace"
-                      },
-                      "last_name": {
-                        "type": "string",
-                        "example": "Hopper"
-                      },
-                      "email": {
-                        "type": "string",
-                        "example": "gracehopper@example.com"
-                      }
-                    },
-                    "required": [
-                      "first_name",
-                      "last_name",
-                      "email"
-                    ]
-                  }
-                ],
-                "required": [
-                  "group_id"
-                ]
+                "$ref": "#/components/schemas/AddUserToGroupRequest"
               }
             }
           }
@@ -552,24 +388,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "user": {
-                      "$ref": "#/components/schemas/User"
-                    },
-                    "errors": {
-                      "type": "object",
-                      "additionalProperties": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/AddUserToGroupResponse"
                 },
                 "examples": {
                   "Success": {
@@ -609,23 +428,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "group_id": {
-                    "type": "integer",
-                    "example": 4012,
-                    "format": "int64"
-                  },
-                  "user_id": {
-                    "type": "integer",
-                    "example": 940142,
-                    "format": "int64"
-                  }
-                },
-                "required": [
-                  "user_id",
-                  "group_id"
-                ]
+                "$ref": "#/components/schemas/RemoveUserFromGroupRequest"
               }
             }
           }
@@ -636,21 +439,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "errors": {
-                      "type": "object",
-                      "additionalProperties": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/RemoveUserFromGroupResponse"
                 },
                 "examples": {
                   "Success": {
@@ -689,22 +478,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "friends": {
-                      "type": "array",
-                      "items": {
-                        "allOf": [
-                          {
-                            "$ref": "#/components/schemas/Friend"
-                          },
-                          {
-                            "title": "User"
-                          }
-                        ]
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetFriendsResponse"
                 }
               }
             }
@@ -739,12 +513,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "friend": {
-                      "$ref": "#/components/schemas/Friend"
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetFriendResponse"
                 }
               }
             }
@@ -773,24 +542,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "user_email": {
-                    "type": "string",
-                    "example": "ada@example.com"
-                  },
-                  "user_first_name": {
-                    "type": "string",
-                    "example": "Ada"
-                  },
-                  "user_last_name": {
-                    "type": "string",
-                    "example": "Lovelace"
-                  }
-                },
-                "required": [
-                  "email"
-                ]
+                "$ref": "#/components/schemas/CreateFriendRequest"
               }
             }
           }
@@ -801,12 +553,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "friend": {
-                      "$ref": "#/components/schemas/Friend"
-                    }
-                  }
+                  "$ref": "#/components/schemas/CreateFriendResponse"
                 }
               }
             }
@@ -829,11 +576,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "additionalProperties": {
-                  "type": "string",
-                  "x-additionalPropertiesName": "users__{index}__{property}"
-                }
+                "$ref": "#/components/schemas/CreateFriendsRequest"
               },
               "example": {
                 "users__0__first_name": "Alan",
@@ -850,31 +593,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "users": {
-                      "type": "array",
-                      "items": {
-                        "allOf": [
-                          {
-                            "$ref": "#/components/schemas/Friend"
-                          },
-                          {
-                            "title": "User"
-                          }
-                        ]
-                      }
-                    },
-                    "errors": {
-                      "type": "object",
-                      "additionalProperties": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/CreateFriendsResponse"
                 }
               }
             }
@@ -884,45 +603,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "users": {
-                      "type": "array",
-                      "items": {
-                        "allOf": [
-                          {
-                            "$ref": "#/components/schemas/Friend"
-                          },
-                          {
-                            "title": "User"
-                          }
-                        ]
-                      },
-                      "example": []
-                    },
-                    "errors": {
-                      "type": "object",
-                      "additionalProperties": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "example": {
-                        "base": [
-                          "Please supply a name for this user"
-                        ]
-                      }
-                    }
-                  },
-                  "example": {
-                    "users": [],
-                    "errors": {
-                      "base": [
-                        "That user cannot be a member of this group"
-                      ]
-                    }
-                  }
+                  "$ref": "#/components/schemas/CreateFriends400Response"
                 }
               }
             }
@@ -958,21 +639,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "errors": {
-                      "type": "object",
-                      "additionalProperties": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/DeleteFriendResponse"
                 },
                 "examples": {
                   "Success": {
@@ -1021,26 +688,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "currencies": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "title": "Currency",
-                        "properties": {
-                          "currency_code": {
-                            "type": "string",
-                            "example": "BRL"
-                          },
-                          "unit": {
-                            "type": "string",
-                            "example": "R$"
-                          }
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetCurrenciesResponse"
                 }
               }
             }
@@ -1071,12 +719,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "expense": {
-                      "$ref": "#/components/schemas/Expense"
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetExpenseResponse"
                 }
               }
             }
@@ -1173,15 +816,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "expenses": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/Expense"
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetExpensesResponse"
                 }
               }
             }
@@ -1210,16 +845,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "oneOf": [
-                  {
-                    "$ref": "#/components/schemas/EqualGroupSplit",
-                    "title": "Equal group split"
-                  },
-                  {
-                    "$ref": "#/components/schemas/ByShares",
-                    "title": "Split by shares"
-                  }
-                ]
+                "$ref": "#/components/schemas/CreateExpenseRequest"
               }
             }
           }
@@ -1230,18 +856,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "expenses": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/Expense"
-                      }
-                    },
-                    "errors": {
-                      "type": "object"
-                    }
-                  }
+                  "$ref": "#/components/schemas/CreateExpenseResponse"
                 }
               }
             }
@@ -1251,21 +866,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "errors": {
-                      "type": "object",
-                      "properties": {
-                        "base": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "example": "Unrecognized parameter `bad_parameter`"
-                          }
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/CreateExpense400Response"
                 }
               }
             }
@@ -1314,18 +915,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "expenses": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/Expense"
-                      }
-                    },
-                    "errors": {
-                      "type": "object"
-                    }
-                  }
+                  "$ref": "#/components/schemas/UpdateExpenseResponse"
                 }
               }
             }
@@ -1364,18 +954,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "errors": {
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "success"
-                  ]
+                  "$ref": "#/components/schemas/DeleteExpenseResponse"
                 },
                 "examples": {
                   "Success": {
@@ -1431,12 +1010,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    }
-                  }
+                  "$ref": "#/components/schemas/UndeleteExpenseResponse"
                 }
               }
             }
@@ -1474,15 +1048,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "comments": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/Comment"
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetCommentsResponse"
                 }
               }
             }
@@ -1510,18 +1076,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "expense_id": {
-                    "type": "integer",
-                    "example": 5123,
-                    "format": "int64"
-                  },
-                  "content": {
-                    "type": "string",
-                    "example": "Does this include the delivery fee?"
-                  }
-                }
+                "$ref": "#/components/schemas/CreateCommentRequest"
               }
             }
           }
@@ -1532,33 +1087,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "comment": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/Comment"
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "relation_id": {
-                              "example": 5123
-                            },
-                            "comment_type": {
-                              "example": "User"
-                            },
-                            "content": {
-                              "example": "Does this include the delivery fee?"
-                            },
-                            "user": {
-                              "$ref": "#/components/schemas/CommentUser"
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
+                  "$ref": "#/components/schemas/CreateCommentResponse"
                 }
               }
             }
@@ -1599,30 +1128,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "comment": {
-                      "allOf": [
-                        {
-                          "$ref": "#/components/schemas/Comment"
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "comment_type": {
-                              "example": "User"
-                            },
-                            "content": {
-                              "example": "Does this include the delivery fee?"
-                            },
-                            "user": {
-                              "$ref": "#/components/schemas/CommentUser"
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
+                  "$ref": "#/components/schemas/DeleteCommentResponse"
                 }
               }
             }
@@ -1673,15 +1179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "notifications": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/Notification"
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetNotificationsResponse"
                 }
               }
             }
@@ -1706,15 +1204,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "categories": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/ParentCategory"
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/GetCategoriesResponse"
                 }
               }
             }
@@ -2698,12 +2188,6 @@
           {
             "type": "object",
             "properties": {
-              "id": {
-                "example": 1
-              },
-              "name": {
-                "example": "Utilities"
-              },
               "subcategories": {
                 "type": "array",
                 "items": {
@@ -2713,6 +2197,627 @@
             }
           }
         ]
+      },
+      "GetCurrentUserResponse": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/CurrentUser"
+          }
+        }
+      },
+      "GetUserResponse": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        }
+      },
+      "UpdateUserRequest": {
+        "properties": {
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "default_currency": {
+            "type": "string"
+          }
+        }
+      },
+      "GetGroupsResponse": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Group"
+            }
+          }
+        }
+      },
+      "GetGroupResponse": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "$ref": "#/components/schemas/Group"
+          }
+        }
+      },
+      "CreateGroupRequest": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "group_type": {
+            "type": "string",
+            "enum": [
+              "home",
+              "trip",
+              "couple",
+              "other",
+              "apartment",
+              "house"
+            ],
+            "example": "home",
+            "description": "What is the group used for?\n\n**Note**: It is recommended to use `home` in place of `house` or `apartment`.\n"
+          },
+          "simplify_by_default": {
+            "type": "boolean",
+            "description": "Turn on simplify debts?"
+          }
+        },
+        "additionalProperties": {
+          "type": "string",
+          "x-additionalPropertiesName": "users__{index}__{property}"
+        },
+        "example": {
+          "name": "The Brain Trust",
+          "group_type": "trip",
+          "users__0__first_name": "Alan",
+          "users__0__last_name": "Turing",
+          "users__0__email": "alan@example.org",
+          "users__1__id": 5823
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "CreateGroupResponse": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "$ref": "#/components/schemas/Group"
+          }
+        }
+      },
+      "CreateGroup400Response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "You cannot add unknown users to a group by user_id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DeleteGroupResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UndeleteGroupResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AddUserToGroupRequest": {
+        "oneOf": [
+          {
+            "type": "object",
+            "title": "User ID",
+            "properties": {
+              "group_id": {
+                "type": "integer",
+                "example": 49012,
+                "format": "int64"
+              },
+              "user_id": {
+                "type": "integer",
+                "example": 7999632,
+                "format": "int64"
+              }
+            },
+            "required": [
+              "user_id"
+            ]
+          },
+          {
+            "type": "object",
+            "title": "User info",
+            "properties": {
+              "group_id": {
+                "type": "integer",
+                "example": 49012,
+                "format": "int64"
+              },
+              "first_name": {
+                "type": "string",
+                "example": "Grace"
+              },
+              "last_name": {
+                "type": "string",
+                "example": "Hopper"
+              },
+              "email": {
+                "type": "string",
+                "example": "gracehopper@example.com"
+              }
+            },
+            "required": [
+              "first_name",
+              "last_name",
+              "email"
+            ]
+          }
+        ],
+        "required": [
+          "group_id"
+        ]
+      },
+      "AddUserToGroupResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "RemoveUserFromGroupRequest": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "integer",
+            "example": 4012,
+            "format": "int64"
+          },
+          "user_id": {
+            "type": "integer",
+            "example": 940142,
+            "format": "int64"
+          }
+        },
+        "required": [
+          "user_id",
+          "group_id"
+        ]
+      },
+      "RemoveUserFromGroupResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "GetFriendsResponse": {
+        "type": "object",
+        "properties": {
+          "friends": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Friend"
+                },
+                {
+                  "title": "User"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "GetFriendResponse": {
+        "type": "object",
+        "properties": {
+          "friend": {
+            "$ref": "#/components/schemas/Friend"
+          }
+        }
+      },
+      "CreateFriendRequest": {
+        "type": "object",
+        "properties": {
+          "user_email": {
+            "type": "string",
+            "example": "ada@example.com"
+          },
+          "user_first_name": {
+            "type": "string",
+            "example": "Ada"
+          },
+          "user_last_name": {
+            "type": "string",
+            "example": "Lovelace"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "CreateFriendResponse": {
+        "type": "object",
+        "properties": {
+          "friend": {
+            "$ref": "#/components/schemas/Friend"
+          }
+        }
+      },
+      "CreateFriendsRequest": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "x-additionalPropertiesName": "users__{index}__{property}"
+        }
+      },
+      "CreateFriendsResponse": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Friend"
+                },
+                {
+                  "title": "User"
+                }
+              ]
+            }
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "CreateFriends400Response": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Friend"
+                },
+                {
+                  "title": "User"
+                }
+              ]
+            },
+            "example": []
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": {
+              "base": [
+                "Please supply a name for this user"
+              ]
+            }
+          }
+        },
+        "example": {
+          "users": [],
+          "errors": {
+            "base": [
+              "That user cannot be a member of this group"
+            ]
+          }
+        }
+      },
+      "DeleteFriendResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "GetCurrenciesResponse": {
+        "type": "object",
+        "properties": {
+          "currencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "Currency",
+              "properties": {
+                "currency_code": {
+                  "type": "string",
+                  "example": "BRL"
+                },
+                "unit": {
+                  "type": "string",
+                  "example": "R$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "GetExpenseResponse": {
+        "type": "object",
+        "properties": {
+          "expense": {
+            "$ref": "#/components/schemas/Expense"
+          }
+        }
+      },
+      "GetExpensesResponse": {
+        "type": "object",
+        "properties": {
+          "expenses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Expense"
+            }
+          }
+        }
+      },
+      "CreateExpenseRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EqualGroupSplit",
+            "title": "Equal group split"
+          },
+          {
+            "$ref": "#/components/schemas/ByShares",
+            "title": "Split by shares"
+          }
+        ]
+      },
+      "CreateExpenseResponse": {
+        "type": "object",
+        "properties": {
+          "expenses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Expense"
+            }
+          },
+          "errors": {
+            "type": "object"
+          }
+        }
+      },
+      "CreateExpense400Response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "Unrecognized parameter `bad_parameter`"
+                }
+              }
+            }
+          }
+        }
+      },
+      "UpdateExpenseResponse": {
+        "type": "object",
+        "properties": {
+          "expenses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Expense"
+            }
+          },
+          "errors": {
+            "type": "object"
+          }
+        }
+      },
+      "DeleteExpenseResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
+      "UndeleteExpenseResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GetCommentsResponse": {
+        "type": "object",
+        "properties": {
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            }
+          }
+        }
+      },
+      "CreateCommentRequest": {
+        "type": "object",
+        "properties": {
+          "expense_id": {
+            "type": "integer",
+            "example": 5123,
+            "format": "int64"
+          },
+          "content": {
+            "type": "string",
+            "example": "Does this include the delivery fee?"
+          }
+        }
+      },
+      "CreateCommentResponse": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Comment"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "relation_id": {
+                    "example": 5123
+                  },
+                  "comment_type": {
+                    "example": "User"
+                  },
+                  "content": {
+                    "example": "Does this include the delivery fee?"
+                  },
+                  "user": {
+                    "$ref": "#/components/schemas/CommentUser"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "DeleteCommentResponse": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Comment"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "comment_type": {
+                    "example": "User"
+                  },
+                  "content": {
+                    "example": "Does this include the delivery fee?"
+                  },
+                  "user": {
+                    "$ref": "#/components/schemas/CommentUser"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "GetNotificationsResponse": {
+        "type": "object",
+        "properties": {
+          "notifications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            }
+          }
+        }
+      },
+      "GetCategoriesResponse": {
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ParentCategory"
+            }
+          }
+        }
       }
     }
   }

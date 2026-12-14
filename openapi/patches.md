@@ -29,6 +29,12 @@ overflows as the numbers grow. Every ID gets `format: int64`:
 Counts and sizes stay 32-bit: `limit`, `offset`, `notifications_count`, `comments_count`,
 `email_reminder_in_advance` and `Notification.type`.
 
+## `ParentCategory` re-declares `id` and `name` without a type
+
+`ParentCategory` is `allOf: [Category, {...}]`, and the second part lists `id` and `name` again with only an
+`example`. Without a type, generators turn them into `object` properties that hide `Category.id` and
+`Category.name`. Both are removed, so the typed properties from `Category` apply.
+
 ## `get_expenses`: `updated_after` has format `update-time`
 
 `update-time` is not a format; every other date parameter uses `date-time`. Replaced with `date-time`.
