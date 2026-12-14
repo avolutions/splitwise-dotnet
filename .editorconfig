@@ -61,9 +61,9 @@ generated_code = true
 [*.g.cs]
 generated_code = true
 
-# Tests and samples are applications, not library code:
+# Tests, samples and eng/ scripts are applications, not library code:
 # no ConfigureAwait(false) and no XML docs needed
-[{tests,samples}/**.cs]
+[{tests,samples,eng}/**.cs]
 dotnet_diagnostic.CA2007.severity = none
 dotnet_diagnostic.CS1591.severity = none
 

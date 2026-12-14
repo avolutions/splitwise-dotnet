@@ -1,3 +1,6 @@
 * text=auto
 *.sh text eol=lf
 *.ps1 text eol=crlf
+
+# Keep the OpenAPI files byte-identical to upstream on every OS
+openapi/** text eol=lf
