@@ -11,7 +11,9 @@ using System.Diagnostics;
 using System.Formats.Tar;
 using System.IO.Compression;
 using System.Net.Http.Headers;
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 const string UpstreamRepository = "splitwise/api-docs";
 const string RedoclyCli = "@redocly/cli@2.91.0";
@@ -111,10 +113,37 @@ Console.WriteLine($"Bundling with {RedoclyCli} ...");
 Environment.SetEnvironmentVariable("REDOCLY_TELEMETRY", "off");
 Environment.SetEnvironmentVariable("REDOCLY_SUPPRESS_UPDATE_NOTICE", "true");
 Environment.SetEnvironmentVariable("NPM_CONFIG_UPDATE_NOTIFIER", "false");
-await RunAsync(
-    FindOnPath(OperatingSystem.IsWindows() ? "npx.cmd" : "npx"),
-    ["--yes", RedoclyCli, "bundle", "openapi/upstream/splitwise.yaml", "--output", "openapi/splitwise.bundled.json", "--ext", "json"],
-    repoRoot);
+var redoclyOutput = Path.Combine(Path.GetTempPath(), $"splitwise-bundle-{Guid.NewGuid():N}.json");
+JsonNode spec;
+try
+{
+    await RunAsync(
+        FindOnPath(OperatingSystem.IsWindows() ? "npx.cmd" : "npx"),
+        ["--yes", RedoclyCli, "bundle", "openapi/upstream/splitwise.yaml", "--output", redoclyOutput, "--ext", "json"],
+        repoRoot);
+    spec = JsonNode.Parse(await File.ReadAllTextAsync(redoclyOutput))
+        ?? throw new InvalidOperationException("Redocly produced an empty bundle.");
+}
+finally
+{
+    File.Delete(redoclyOutput);
+}
+
+// Give every schema and response exactly one PascalCase name, so the generated C# types get clean names.
+NormalizeComponentNames(spec, "schemas", new Dictionary<string, string>
+{
+    // From schemas/expense/common.yaml: the properties shared by expenses and expense requests.
+    ["common"] = "ExpenseCommon",
+});
+NormalizeComponentNames(spec, "responses", new Dictionary<string, string>());
+
+var bundledJson = spec.ToJsonString(new JsonSerializerOptions
+{
+    WriteIndented = true,
+    NewLine = "\n",
+    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // keep quotes, <, > and non-ASCII text readable
+}) + "\n";
+await File.WriteAllTextAsync(Path.Combine(openApiDirectory, "splitwise.bundled.json"), bundledJson);
 Console.WriteLine("  wrote openapi/splitwise.bundled.json");
 
 // 6. Record the imported version.
@@ -128,6 +157,93 @@ await File.WriteAllTextAsync(Path.Combine(openApiDirectory, "SPEC_VERSION"), spe
 Console.WriteLine("  wrote openapi/SPEC_VERSION");
 
 return 0;
+
+// Redocly names the schemas it pulls in from files after the file (user, by_shares), and keeps upstream's own
+// named entries (User) as pointers to them, so every model would exist twice. This merges each pointer with its
+// target under the pointer's name, renames everything else to PascalCase (or to the given override), and
+// updates every $ref in the document.
+static void NormalizeComponentNames(JsonNode spec, string kind, IReadOnlyDictionary<string, string> overrides)
+{
+    if (spec["components"]?[kind] is not JsonObject components)
+    {
+        return;
+    }
+    var prefix = $"#/components/{kind}/";
+
+    // Pointers: entries that are only { "$ref": "#/components/<kind>/<target>" }. Maps target -> pointer name.
+    var pointerByTarget = new Dictionary<string, string>();
+    foreach (var (name, value) in components)
+    {
+        if (value is JsonObject { Count: 1 } entry
+            && entry["$ref"]?.GetValue<string>() is { } reference
+            && reference.StartsWith(prefix, StringComparison.Ordinal))
+        {
+            var target = reference[prefix.Length..];
+            if (!components.ContainsKey(target) || !pointerByTarget.TryAdd(target, name))
+            {
+                throw new InvalidOperationException($"components/{kind}/{name}: unexpected pointer to '{target}'.");
+            }
+        }
+    }
+
+    var renames = new Dictionary<string, string>();
+    var entries = components.ToList();
+    components.Clear();
+    foreach (var (name, value) in entries)
+    {
+        if (pointerByTarget.ContainsValue(name))
+        {
+            continue; // merged into its target below
+        }
+
+        var hasPointer = pointerByTarget.TryGetValue(name, out var pointerName);
+        var newName = overrides.TryGetValue(name, out var overrideName)
+            ? overrideName
+            : ToPascalCase(hasPointer ? pointerName! : name);
+        if (components.ContainsKey(newName))
+        {
+            throw new InvalidOperationException($"components/{kind}: two entries would be named '{newName}'.");
+        }
+
+        components[newName] = value;
+        renames[name] = newName;
+        if (hasPointer)
+        {
+            renames[pointerName!] = newName;
+        }
+    }
+
+    RewriteReferences(spec, prefix, renames);
+}
+
+static void RewriteReferences(JsonNode? node, string prefix, Dictionary<string, string> renames)
+{
+    switch (node)
+    {
+        case JsonObject obj:
+            if (obj["$ref"] is JsonValue value
+                && value.GetValue<string>() is { } reference
+                && reference.StartsWith(prefix, StringComparison.Ordinal)
+                && renames.TryGetValue(reference[prefix.Length..], out var newName))
+            {
+                obj["$ref"] = prefix + newName;
+            }
+            foreach (var (_, child) in obj)
+            {
+                RewriteReferences(child, prefix, renames);
+            }
+            break;
+        case JsonArray array:
+            foreach (var child in array)
+            {
+                RewriteReferences(child, prefix, renames);
+            }
+            break;
+    }
+}
+
+static string ToPascalCase(string name) =>
+    string.Concat(name.Split(['_', '-'], StringSplitOptions.RemoveEmptyEntries).Select(part => char.ToUpperInvariant(part[0]) + part[1..]));
 
 // Returns the full path of a program on the PATH. Windows batch files such as npx.cmd misbehave when
 // started by bare name from another process (they resolve their own folder to the working directory).

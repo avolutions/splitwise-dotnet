@@ -67,7 +67,10 @@ The script currently:
 3. Bundles the multi-file spec into `openapi/splitwise.bundled.json` with
    [Redocly CLI](https://redocly.com/docs/cli/) (version pinned in the script). Schemas that upstream only references
    by file become named entries under `components/schemas`.
-4. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
+4. Gives every schema and response exactly one PascalCase name (for example `User`, `Expense`, `ByShares`), so the
+   generated C# types get clean names. Names that need a manual choice are listed as overrides in the script
+   (`schemas/expense/common.yaml` becomes `ExpenseCommon`).
+5. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
 
 Running it twice for the same commit produces no changes. Set `GITHUB_TOKEN` if you hit the GitHub API rate limit.
 

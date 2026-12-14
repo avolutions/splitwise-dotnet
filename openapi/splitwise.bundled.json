@@ -71,7 +71,7 @@
                   "type": "object",
                   "properties": {
                     "user": {
-                      "$ref": "#/components/schemas/current_user"
+                      "$ref": "#/components/schemas/CurrentUser"
                     }
                   }
                 }
@@ -79,7 +79,7 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           }
         }
       }
@@ -109,7 +109,7 @@
                   "type": "object",
                   "properties": {
                     "user": {
-                      "$ref": "#/components/schemas/user"
+                      "$ref": "#/components/schemas/User"
                     }
                   }
                 }
@@ -117,13 +117,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -179,16 +179,16 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/user"
+                  "$ref": "#/components/schemas/User"
                 }
               }
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           }
         }
       }
@@ -211,7 +211,7 @@
                     "groups": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/group"
+                        "$ref": "#/components/schemas/Group"
                       }
                     }
                   }
@@ -220,7 +220,7 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           }
         }
       }
@@ -250,7 +250,7 @@
                   "type": "object",
                   "properties": {
                     "group": {
-                      "$ref": "#/components/schemas/group"
+                      "$ref": "#/components/schemas/Group"
                     }
                   }
                 }
@@ -258,13 +258,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -331,7 +331,7 @@
                   "type": "object",
                   "properties": {
                     "group": {
-                      "$ref": "#/components/schemas/group"
+                      "$ref": "#/components/schemas/Group"
                     }
                   }
                 }
@@ -399,13 +399,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -465,10 +465,10 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           }
         }
       }
@@ -550,7 +550,7 @@
                       "type": "boolean"
                     },
                     "user": {
-                      "$ref": "#/components/schemas/user"
+                      "$ref": "#/components/schemas/User"
                     },
                     "errors": {
                       "type": "object",
@@ -686,7 +686,7 @@
                       "items": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/friend"
+                            "$ref": "#/components/schemas/Friend"
                           },
                           {
                             "title": "User"
@@ -700,7 +700,7 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           }
         }
       }
@@ -731,7 +731,7 @@
                   "type": "object",
                   "properties": {
                     "friend": {
-                      "$ref": "#/components/schemas/friend"
+                      "$ref": "#/components/schemas/Friend"
                     }
                   }
                 }
@@ -739,13 +739,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -793,7 +793,7 @@
                   "type": "object",
                   "properties": {
                     "friend": {
-                      "$ref": "#/components/schemas/friend"
+                      "$ref": "#/components/schemas/Friend"
                     }
                   }
                 }
@@ -801,7 +801,7 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           }
         }
       }
@@ -846,7 +846,7 @@
                       "items": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/friend"
+                            "$ref": "#/components/schemas/Friend"
                           },
                           {
                             "title": "User"
@@ -880,7 +880,7 @@
                       "items": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/friend"
+                            "$ref": "#/components/schemas/Friend"
                           },
                           {
                             "title": "User"
@@ -917,7 +917,7 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           }
         }
       }
@@ -984,13 +984,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -1061,7 +1061,7 @@
                   "type": "object",
                   "properties": {
                     "expense": {
-                      "$ref": "#/components/schemas/expense"
+                      "$ref": "#/components/schemas/Expense"
                     }
                   }
                 }
@@ -1069,13 +1069,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -1163,7 +1163,7 @@
                     "expenses": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/expense"
+                        "$ref": "#/components/schemas/Expense"
                       }
                     }
                   }
@@ -1172,13 +1172,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -1197,11 +1197,11 @@
               "schema": {
                 "oneOf": [
                   {
-                    "$ref": "#/components/schemas/equal_group_split",
+                    "$ref": "#/components/schemas/EqualGroupSplit",
                     "title": "Equal group split"
                   },
                   {
-                    "$ref": "#/components/schemas/by_shares",
+                    "$ref": "#/components/schemas/ByShares",
                     "title": "Split by shares"
                   }
                 ]
@@ -1220,7 +1220,7 @@
                     "expenses": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/expense"
+                        "$ref": "#/components/schemas/Expense"
                       }
                     },
                     "errors": {
@@ -1256,10 +1256,10 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           }
         }
       }
@@ -1287,7 +1287,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/by_shares"
+                "$ref": "#/components/schemas/ByShares"
               }
             }
           }
@@ -1303,7 +1303,7 @@
                     "expenses": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/expense"
+                        "$ref": "#/components/schemas/Expense"
                       }
                     },
                     "errors": {
@@ -1315,10 +1315,10 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           }
         }
       }
@@ -1381,10 +1381,10 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           }
         }
       }
@@ -1424,10 +1424,10 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           }
         }
       }
@@ -1460,7 +1460,7 @@
                     "comments": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/comment"
+                        "$ref": "#/components/schemas/Comment"
                       }
                     }
                   }
@@ -1469,13 +1469,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -1517,7 +1517,7 @@
                     "comment": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/comment"
+                          "$ref": "#/components/schemas/Comment"
                         },
                         {
                           "type": "object",
@@ -1532,7 +1532,7 @@
                               "example": "Does this include the delivery fee?"
                             },
                             "user": {
-                              "$ref": "#/components/schemas/comment_user"
+                              "$ref": "#/components/schemas/CommentUser"
                             }
                           }
                         }
@@ -1544,13 +1544,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -1583,7 +1583,7 @@
                     "comment": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/comment"
+                          "$ref": "#/components/schemas/Comment"
                         },
                         {
                           "type": "object",
@@ -1595,7 +1595,7 @@
                               "example": "Does this include the delivery fee?"
                             },
                             "user": {
-                              "$ref": "#/components/schemas/comment_user"
+                              "$ref": "#/components/schemas/CommentUser"
                             }
                           }
                         }
@@ -1607,13 +1607,13 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "$ref": "#/components/responses/forbidden"
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/not_found"
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -1657,7 +1657,7 @@
                     "notifications": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/notification"
+                        "$ref": "#/components/schemas/Notification"
                       }
                     }
                   }
@@ -1666,7 +1666,7 @@
             }
           },
           "401": {
-            "$ref": "#/components/responses/unauthorized"
+            "$ref": "#/components/responses/Unauthorized"
           }
         }
       }
@@ -1690,7 +1690,7 @@
                     "categories": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/parent_category"
+                        "$ref": "#/components/schemas/ParentCategory"
                       }
                     }
                   }
@@ -1724,71 +1724,38 @@
     },
     "responses": {
       "Unauthorized": {
-        "$ref": "#/components/responses/unauthorized"
-      },
-      "Forbidden": {
-        "$ref": "#/components/responses/forbidden"
-      },
-      "Not_Found": {
-        "$ref": "#/components/responses/not_found"
-      },
-      "unauthorized": {
         "description": "Invalid API key or OAuth access token",
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/unauthorized"
+              "$ref": "#/components/schemas/UnauthorizedError"
             }
           }
         }
       },
-      "forbidden": {
+      "Forbidden": {
         "description": "Forbidden",
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/forbidden"
+              "$ref": "#/components/schemas/ForbiddenError"
             }
           }
         }
       },
-      "not_found": {
+      "NotFound": {
         "description": "Not Found",
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/not_found"
+              "$ref": "#/components/schemas/NotFoundError"
             }
           }
         }
       }
     },
     "schemas": {
-      "Debt": {
-        "$ref": "#/components/schemas/debt"
-      },
       "User": {
-        "$ref": "#/components/schemas/user"
-      },
-      "CurrentUser": {
-        "$ref": "#/components/schemas/current_user"
-      },
-      "NotificationSettings": {
-        "$ref": "#/components/schemas/notification_settings"
-      },
-      "Group": {
-        "$ref": "#/components/schemas/group"
-      },
-      "UnauthorizedError": {
-        "$ref": "#/components/schemas/unauthorized"
-      },
-      "ForbiddenError": {
-        "$ref": "#/components/schemas/forbidden"
-      },
-      "NotFoundError": {
-        "$ref": "#/components/schemas/not_found"
-      },
-      "user": {
         "type": "object",
         "properties": {
           "id": {
@@ -1835,7 +1802,7 @@
           }
         }
       },
-      "notification_settings": {
+      "NotificationSettings": {
         "type": "object",
         "description": "User's notification preferences",
         "additionalProperties": {
@@ -1845,10 +1812,10 @@
           "added_as_friend": true
         }
       },
-      "current_user": {
+      "CurrentUser": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/user"
+            "$ref": "#/components/schemas/User"
           },
           {
             "type": "object",
@@ -1864,7 +1831,7 @@
                 "description": "Number of unread notifications since notifiations_read"
               },
               "notifications": {
-                "$ref": "#/components/schemas/notification_settings"
+                "$ref": "#/components/schemas/NotificationSettings"
               },
               "default_currency": {
                 "type": "string",
@@ -1879,7 +1846,7 @@
           }
         ]
       },
-      "unauthorized": {
+      "UnauthorizedError": {
         "type": "object",
         "properties": {
           "error": {
@@ -1888,7 +1855,7 @@
           }
         }
       },
-      "forbidden": {
+      "ForbiddenError": {
         "type": "object",
         "properties": {
           "errors": {
@@ -1905,7 +1872,7 @@
           }
         }
       },
-      "not_found": {
+      "NotFoundError": {
         "type": "object",
         "properties": {
           "errors": {
@@ -1922,7 +1889,7 @@
           }
         }
       },
-      "debt": {
+      "Debt": {
         "type": "object",
         "properties": {
           "from": {
@@ -1945,7 +1912,7 @@
           }
         }
       },
-      "group": {
+      "Group": {
         "type": "object",
         "properties": {
           "id": {
@@ -1981,7 +1948,7 @@
             "items": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/user"
+                  "$ref": "#/components/schemas/User"
                 },
                 {
                   "type": "object",
@@ -2010,13 +1977,13 @@
           "original_debts": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/debt"
+              "$ref": "#/components/schemas/Debt"
             }
           },
           "simplified_debts": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/debt"
+              "$ref": "#/components/schemas/Debt"
             }
           },
           "avatar": {
@@ -2072,7 +2039,7 @@
           }
         }
       },
-      "balance": {
+      "Balance": {
         "type": "object",
         "properties": {
           "currency_code": {
@@ -2085,10 +2052,10 @@
           }
         }
       },
-      "friend": {
+      "Friend": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/user"
+            "$ref": "#/components/schemas/User"
           },
           {
             "type": "object",
@@ -2105,7 +2072,7 @@
                     "balance": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/balance"
+                        "$ref": "#/components/schemas/Balance"
                       }
                     }
                   }
@@ -2114,7 +2081,7 @@
               "balance": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/balance"
+                  "$ref": "#/components/schemas/Balance"
                 }
               },
               "updated_at": {
@@ -2125,7 +2092,7 @@
           }
         ]
       },
-      "common": {
+      "ExpenseCommon": {
         "type": "object",
         "properties": {
           "cost": {
@@ -2171,7 +2138,7 @@
           }
         }
       },
-      "comment_user": {
+      "CommentUser": {
         "type": "object",
         "properties": {
           "id": {
@@ -2197,11 +2164,11 @@
           }
         }
       },
-      "share": {
+      "Share": {
         "type": "object",
         "properties": {
           "user": {
-            "$ref": "#/components/schemas/comment_user"
+            "$ref": "#/components/schemas/CommentUser"
           },
           "user_id": {
             "type": "integer",
@@ -2221,7 +2188,7 @@
           }
         }
       },
-      "comment": {
+      "Comment": {
         "type": "object",
         "properties": {
           "id": {
@@ -2260,14 +2227,14 @@
             "nullable": true
           },
           "user": {
-            "$ref": "#/components/schemas/comment_user"
+            "$ref": "#/components/schemas/CommentUser"
           }
         }
       },
-      "expense": {
+      "Expense": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/common"
+            "$ref": "#/components/schemas/ExpenseCommon"
           },
           {
             "type": "object",
@@ -2400,7 +2367,7 @@
               "created_by": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/user"
+                    "$ref": "#/components/schemas/User"
                   },
                   {
                     "nullable": true
@@ -2416,7 +2383,7 @@
               "updated_by": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/user"
+                    "$ref": "#/components/schemas/User"
                   },
                   {
                     "nullable": true
@@ -2433,7 +2400,7 @@
               "deleted_by": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/user"
+                    "$ref": "#/components/schemas/User"
                   },
                   {
                     "nullable": true
@@ -2472,23 +2439,23 @@
               "users": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/share"
+                  "$ref": "#/components/schemas/Share"
                 }
               },
               "comments": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/comment"
+                  "$ref": "#/components/schemas/Comment"
                 }
               }
             }
           }
         ]
       },
-      "equal_group_split": {
+      "EqualGroupSplit": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/common"
+            "$ref": "#/components/schemas/ExpenseCommon"
           },
           {
             "type": "object",
@@ -2515,10 +2482,10 @@
           }
         ]
       },
-      "by_shares": {
+      "ByShares": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/common"
+            "$ref": "#/components/schemas/ExpenseCommon"
           },
           {
             "type": "object",
@@ -2578,7 +2545,7 @@
           }
         ]
       },
-      "notification": {
+      "Notification": {
         "type": "object",
         "properties": {
           "id": {
@@ -2631,7 +2598,7 @@
           }
         }
       },
-      "category": {
+      "Category": {
         "type": "object",
         "properties": {
           "id": {
@@ -2679,10 +2646,10 @@
           }
         }
       },
-      "parent_category": {
+      "ParentCategory": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/category"
+            "$ref": "#/components/schemas/Category"
           },
           {
             "type": "object",
@@ -2696,7 +2663,7 @@
               "subcategories": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/category"
+                  "$ref": "#/components/schemas/Category"
                 }
               }
             }
