@@ -17,7 +17,8 @@ public sealed class ResponseHandlingTests : IDisposable
     public ResponseHandlingTests()
     {
         _handler = new FakeHttpMessageHandler();
-        _client = new SplitwiseClient(new SplitwiseClientOptions { ApiKey = "key" }, _handler);
+        // No retries here: these tests are about mapping a single response. RetryTests cover retries.
+        _client = new SplitwiseClient(new SplitwiseClientOptions { ApiKey = "key", MaxRetries = 0 }, _handler);
     }
 
     public void Dispose()
@@ -28,13 +29,13 @@ public sealed class ResponseHandlingTests : IDisposable
 
     private Task<GetExpensesResponse> GetExpensesAsync() =>
         _client.Transport.SendAsync(
-            new HttpRequestMessage(HttpMethod.Get, new Uri("get_expenses", UriKind.Relative)),
+            () => new HttpRequestMessage(HttpMethod.Get, new Uri("get_expenses", UriKind.Relative)),
             SplitwiseJsonContext.Default.GetExpensesResponse,
             CancellationToken.None);
 
     private Task<DeleteGroupResponse> DeleteGroupAsync() =>
         _client.Transport.SendAsync(
-            new HttpRequestMessage(HttpMethod.Post, new Uri("delete_group/1", UriKind.Relative)),
+            () => new HttpRequestMessage(HttpMethod.Post, new Uri("delete_group/1", UriKind.Relative)),
             SplitwiseJsonContext.Default.DeleteGroupResponse,
             CancellationToken.None);
 

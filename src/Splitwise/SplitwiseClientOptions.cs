@@ -46,6 +46,11 @@ public sealed class SplitwiseClientOptions
     public string? UserAgent { get; set; }
 
     /// <summary>
+    /// The clock for timeouts and retry delays. Only tests replace it, to run without real waiting.
+    /// </summary>
+    internal TimeProvider TimeProvider { get; set; } = TimeProvider.System;
+
+    /// <summary>
     /// Checks that the options are complete and consistent.
     /// </summary>
     /// <exception cref="ArgumentException">

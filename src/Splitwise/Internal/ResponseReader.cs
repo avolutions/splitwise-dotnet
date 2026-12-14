@@ -16,14 +16,14 @@ internal static class ResponseReader
     /// The status is not successful; the body reports errors or <c>"success": false</c> (status 200); or the body is
     /// empty, not JSON, or does not match <typeparamref name="T"/>.
     /// </exception>
-    public static async Task<T> ReadAsync<T>(HttpResponseMessage response, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken)
+    public static async Task<T> ReadAsync<T>(HttpResponseMessage response, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken, TimeProvider? timeProvider = null)
     {
         var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
         var status = response.StatusCode;
 
         if (!response.IsSuccessStatusCode)
         {
-            throw CreateException(status, ErrorParser.Parse(body), body, RetryAfter(response));
+            throw CreateException(status, ErrorParser.Parse(body), body, RetryAfter(response, timeProvider));
         }
 
         if (string.IsNullOrWhiteSpace(body))
