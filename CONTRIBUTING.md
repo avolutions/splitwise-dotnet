@@ -164,7 +164,7 @@ do nothing. A failed run can be started again from the Actions tab; packages alr
 The workflow signs in to nuget.org with [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing),
 so no API key is stored in GitHub. One-time setup:
 
-1. On nuget.org, under your account's Trusted Publishing settings, add a policy for the repository
-   `avolutions/splitwise-dotnet` and the workflow file `publish.yml`.
-2. In the GitHub repository settings under Secrets and variables → Actions → Variables, add `NUGET_USER` with the
-   nuget.org user name that owns the packages.
+1. On nuget.org, add a Trusted Publishing policy for the repository `avolutions/splitwise-dotnet` and the workflow
+   file `publish.yml`.
+2. In the GitHub repository settings under Secrets and variables → Actions → Secrets, add the repository secret
+   `NUGET_USER` with the nuget.org user name that owns the policy.
