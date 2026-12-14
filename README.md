@@ -404,6 +404,14 @@ Warnings are errors, and analyzers run at the `latest-recommended` level.
 
 Integration tests against the live API are skipped unless `SPLITWISE_API_KEY` is set.
 
+The contract tests in `tests/Splitwise.Tests/Contract` check every endpoint against `openapi/splitwise.bundled.json`:
+the request must use the documented method and path, a response built from the documented schema must be readable,
+the response examples of the spec must succeed or fail as documented, and every documented error status must throw its
+exception type (for example 404 → `SplitwiseNotFoundException`).
+
+CI also publishes `samples/ConsoleNoDi` with Native AOT, so trimming or AOT warnings in the library fail the build.
+Publishing it locally on Windows needs the "Desktop development with C++" workload of Visual Studio.
+
 ## Repository layout
 
 ```
@@ -411,7 +419,7 @@ src/Splitwise/                                    the client library
 src/Splitwise.Extensions.DependencyInjection/     dependency injection integration
 tests/Splitwise.Tests/                            unit and contract tests
 tests/Splitwise.IntegrationTests/                 tests against the live API (opt-in)
-samples/ConsoleNoDi/                              console sample without DI (Native AOT)
+samples/ConsoleNoDi/                              console sample without DI, published with Native AOT
 samples/WorkerWithDi/                             generic host sample with DI
 openapi/                                          the Splitwise OpenAPI spec the models are built from
 eng/                                              maintenance scripts
@@ -465,7 +473,8 @@ surface fails the build through the public API analyzer (`PublicAPI.Shipped.txt`
 
 If Splitwise adds, removes or retags an endpoint, the endpoint coverage tests fail (step 9) and list each difference
 between `openapi/splitwise.bundled.json` and the endpoint registry in `src/Splitwise/Internal/Endpoints.cs`. The
-registry has one group per documentation tag, and each group matches a property of `ISplitwiseClient`.
+registry has one group per documentation tag, and each group matches a property of `ISplitwiseClient`. If a response
+changes in a way the client cannot read, the contract tests fail and name the endpoint.
 
 ### Weekly update pull request
 

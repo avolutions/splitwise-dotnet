@@ -70,7 +70,7 @@ public sealed class EndpointCoverageTests
     // "GET /get_user/{id}" -> tag, read from the bundled spec.
     private static Dictionary<string, string> SpecEndpoints()
     {
-        using var document = JsonDocument.Parse(File.ReadAllText(SpecPath()));
+        using var document = JsonDocument.Parse(File.ReadAllText(Contract.BundledSpec.Path));
         var endpoints = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var path in document.RootElement.GetProperty("paths").EnumerateObject())
         {
@@ -98,17 +98,5 @@ public sealed class EndpointCoverageTests
             }
         }
         return endpoints;
-    }
-
-    private static string SpecPath()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "Splitwise.slnx")))
-            {
-                return Path.Combine(directory.FullName, "openapi", "splitwise.bundled.json");
-            }
-        }
-        throw new InvalidOperationException("Could not find the repository root (Splitwise.slnx) above " + AppContext.BaseDirectory);
     }
 }
