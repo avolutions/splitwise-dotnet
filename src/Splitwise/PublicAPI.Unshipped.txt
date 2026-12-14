@@ -9,6 +9,11 @@ Splitwise.SplitwiseApiException.SplitwiseApiException(string! message, System.Ne
 Splitwise.SplitwiseApiException.StatusCode.get -> System.Net.HttpStatusCode
 Splitwise.SplitwiseAuthenticationException
 Splitwise.SplitwiseAuthenticationException.SplitwiseAuthenticationException(string! message, System.Collections.Generic.IReadOnlyList<string!>? errors = null, string? rawResponse = null) -> void
+Splitwise.SplitwiseClient
+Splitwise.SplitwiseClient.Dispose() -> void
+Splitwise.SplitwiseClient.SplitwiseClient(Splitwise.SplitwiseClientOptions! options) -> void
+Splitwise.SplitwiseClient.SplitwiseClient(System.Net.Http.HttpClient! httpClient, Splitwise.SplitwiseClientOptions! options) -> void
+Splitwise.SplitwiseClient.SplitwiseClient(string! apiKey) -> void
 Splitwise.SplitwiseClientOptions
 Splitwise.SplitwiseClientOptions.ApiKey.get -> string?
 Splitwise.SplitwiseClientOptions.ApiKey.set -> void

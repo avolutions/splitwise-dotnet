@@ -5,8 +5,33 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** The client itself is not implemented yet; the options and exception types below
-> exist. This README describes what works today and is updated as features land.
+> **Status: work in progress.** A client can be created and configured, but it has no API calls yet. This README
+> describes what works today and is updated as features land.
+
+## Creating a client
+
+```csharp
+// Personal API key
+using var client = new SplitwiseClient("your-api-key");
+
+// Options (see Configuration)
+using var client = new SplitwiseClient(new SplitwiseClientOptions { ApiKey = "your-api-key", MaxRetries = 3 });
+
+// Your own HttpClient: you dispose it, the Splitwise client never does
+using var httpClient = new HttpClient();
+using var client = new SplitwiseClient(httpClient, new SplitwiseClientOptions { ApiKey = "your-api-key" });
+```
+
+The client is thread-safe: create one and reuse it, for example as a singleton. The constructors validate the
+options and copy them, so changing the options object afterwards has no effect.
+
+Without an `HttpClient`, the client creates its own connection pool (connections are renewed every 15 minutes, so DNS
+changes are picked up) and releases it in `Dispose()`. With your own `HttpClient`, the client adds the
+`Authorization` and `User-Agent` headers before your client's handlers run, sends requests to `BaseAddress` from the
+options (your client's `BaseAddress` is ignored), and both timeouts apply.
+
+A request that exceeds `Timeout` throws a `TaskCanceledException` whose inner exception is a `TimeoutException`, the
+same as `HttpClient` does. Canceling your `CancellationToken` throws an `OperationCanceledException` unchanged.
 
 ## Configuration
 

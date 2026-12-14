@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Splitwise.Tests" />
+    <!-- Read at run time for the default User-Agent "<PackageId>/<version>" -->
+    <AssemblyMetadata Include="PackageId" Value="$(PackageId)" />
   </ItemGroup>
 
 </Project>
