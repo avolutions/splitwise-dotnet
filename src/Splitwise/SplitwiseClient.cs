@@ -57,12 +57,16 @@ public sealed class SplitwiseClient : ISplitwiseClient, IDisposable
         options.Validate();
         Transport = new SplitwiseTransport(options, innerHandler);
         Users = new UsersClient(Transport);
+        Groups = new GroupsClient(Transport);
     }
 
     internal SplitwiseTransport Transport { get; }
 
     /// <inheritdoc />
     public IUsersClient Users { get; }
+
+    /// <inheritdoc />
+    public IGroupsClient Groups { get; }
 
     /// <summary>
     /// Releases the connection pool if the client created it. An <see cref="HttpClient"/> passed to the constructor

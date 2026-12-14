@@ -10,4 +10,7 @@ public interface ISplitwiseClient
 {
     /// <summary>Users: the authenticated user and other users.</summary>
     IUsersClient Users { get; }
+
+    /// <summary>Groups: list, read, create and delete groups, and manage their members.</summary>
+    IGroupsClient Groups { get; }
 }

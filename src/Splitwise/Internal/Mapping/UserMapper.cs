@@ -54,9 +54,9 @@ internal static class UserMapper
         _ => RegistrationStatus.Unknown,
     };
 
-    private static UserPicture? ToModel(Dto.Picture? dto) => dto is null
+    public static UserPicture? ToModel(Dto.Picture? dto) => dto is null
         ? null
         : new UserPicture { Small = ToUri(dto.Small), Medium = ToUri(dto.Medium), Large = ToUri(dto.Large) };
 
-    private static Uri? ToUri(string? value) => Uri.TryCreate(value, UriKind.Absolute, out var uri) ? uri : null;
+    public static Uri? ToUri(string? value) => Uri.TryCreate(value, UriKind.Absolute, out var uri) ? uri : null;
 }

@@ -5,7 +5,7 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** Only the user endpoints work so far (see Calling the API). This README
+> **Status: work in progress.** The user and group endpoints work so far (see Calling the API). This README
 > describes what works today and is updated as features land.
 
 ## Creating a client
@@ -46,6 +46,13 @@ Available today:
 | `client.Users.GetCurrentAsync()` | `GET /get_current_user` |
 | `client.Users.GetAsync(id)` | `GET /get_user/{id}` |
 | `client.Users.UpdateAsync(id, request)` | `POST /update_user/{id}` |
+| `client.Groups.ListAsync()` | `GET /get_groups` |
+| `client.Groups.GetAsync(id)` | `GET /get_group/{id}` |
+| `client.Groups.CreateAsync(request)` | `POST /create_group` |
+| `client.Groups.DeleteAsync(id)` | `POST /delete_group/{id}` |
+| `client.Groups.UndeleteAsync(id)` | `POST /undelete_group/{id}` |
+| `client.Groups.AddUserAsync(groupId, member)` | `POST /add_user_to_group` |
+| `client.Groups.RemoveUserAsync(groupId, userId)` | `POST /remove_user_from_group` |
 
 ```csharp
 CurrentUser me = await client.Users.GetCurrentAsync();
@@ -56,6 +63,33 @@ User other = await client.Users.GetAsync(12345);
 // Only the properties you set are sent; everything else stays unchanged.
 User updated = await client.Users.UpdateAsync(me.Id, new UpdateUserRequest { DefaultCurrency = "EUR" });
 ```
+
+Groups:
+
+```csharp
+// Splitwise also lists a group with ID 0: the expenses outside any group.
+IReadOnlyList<Group> groups = await client.Groups.ListAsync();
+
+Group trip = await client.Groups.CreateAsync(new CreateGroupRequest
+{
+    Name = "Ski trip",
+    GroupType = GroupType.Trip,
+    Members = [GroupMemberRequest.ById(12345), GroupMemberRequest.ByEmail("alan@example.org", "Alan", "Turing")],
+});
+
+foreach (GroupMember member in trip.Members)
+{
+    Console.WriteLine($"{member.FirstName}: {string.Join(", ", member.Balance.Select(b => $"{b.Amount} {b.CurrencyCode}"))}");
+}
+
+await client.Groups.AddUserAsync(trip.Id, GroupMemberRequest.ById(67890));
+await client.Groups.RemoveUserAsync(trip.Id, 67890); // fails if the user's balance is not zero
+await client.Groups.DeleteAsync(trip.Id);            // UndeleteAsync restores it
+```
+
+Splitwise sometimes answers HTTP 200 with `"success": false` (for example when removing a user who still owes
+money). The client checks this for you: such calls throw a `SplitwiseApiException` with Splitwise's message, so a
+call that returns normally has succeeded.
 
 Models are immutable records in `Splitwise.Models`. IDs are `long`. Enum properties have an `Unknown` member, used
 when Splitwise sends a value this version does not know yet, so new values never break your code.
