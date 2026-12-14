@@ -90,7 +90,8 @@
           "in": "path",
           "name": "id",
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64"
           },
           "required": true
         }
@@ -134,7 +135,8 @@
           "in": "path",
           "name": "id",
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64"
           },
           "required": true
         }
@@ -231,7 +233,8 @@
           "in": "path",
           "name": "id",
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64"
           },
           "required": true
         }
@@ -377,7 +380,8 @@
             "in": "path",
             "name": "id",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "required": true
           }
@@ -416,7 +420,8 @@
           "in": "path",
           "name": "id",
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64"
           },
           "required": true
         }
@@ -492,11 +497,13 @@
                     "properties": {
                       "group_id": {
                         "type": "integer",
-                        "example": 49012
+                        "example": 49012,
+                        "format": "int64"
                       },
                       "user_id": {
                         "type": "integer",
-                        "example": 7999632
+                        "example": 7999632,
+                        "format": "int64"
                       }
                     },
                     "required": [
@@ -509,7 +516,8 @@
                     "properties": {
                       "group_id": {
                         "type": "integer",
-                        "example": 49012
+                        "example": 49012,
+                        "format": "int64"
                       },
                       "first_name": {
                         "type": "string",
@@ -605,11 +613,13 @@
                 "properties": {
                   "group_id": {
                     "type": "integer",
-                    "example": 4012
+                    "example": 4012,
+                    "format": "int64"
                   },
                   "user_id": {
                     "type": "integer",
-                    "example": 940142
+                    "example": 940142,
+                    "format": "int64"
                   }
                 },
                 "required": [
@@ -712,7 +722,8 @@
           "name": "id",
           "description": "User ID of the friend",
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64"
           },
           "required": true
         }
@@ -935,7 +946,8 @@
             "name": "id",
             "description": "User ID of the friend",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "required": true
           }
@@ -1042,7 +1054,8 @@
           "in": "path",
           "name": "id",
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64"
           },
           "required": true
         }
@@ -1091,7 +1104,8 @@
             "in": "query",
             "name": "group_id",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "description": "If provided, only expenses in that group will be returned, and `friend_id` will be ignored."
           },
@@ -1099,7 +1113,8 @@
             "in": "query",
             "name": "friend_id",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "description": "ID of another user. If provided, only expenses between the current and provided user will be returned."
           },
@@ -1124,7 +1139,7 @@
             "name": "updated_after",
             "schema": {
               "type": "string",
-              "format": "update-time"
+              "format": "date-time"
             }
           },
           {
@@ -1277,7 +1292,8 @@
             "name": "id",
             "description": "ID of the expense to update",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "required": true
           }
@@ -1336,7 +1352,8 @@
             "name": "id",
             "description": "ID of the expense to delete",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "required": true
           }
@@ -1402,7 +1419,8 @@
             "name": "id",
             "description": "ID of the expense to restore",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "required": true
           }
@@ -1443,7 +1461,8 @@
             "in": "query",
             "name": "expense_id",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "required": true,
             "example": 4193
@@ -1495,7 +1514,8 @@
                 "properties": {
                   "expense_id": {
                     "type": "integer",
-                    "example": 5123
+                    "example": 5123,
+                    "format": "int64"
                   },
                   "content": {
                     "type": "string",
@@ -1562,7 +1582,8 @@
             "in": "path",
             "name": "id",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "format": "int64"
             },
             "required": true
           }
@@ -1759,7 +1780,8 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64"
           },
           "first_name": {
             "type": "string",
@@ -1895,12 +1917,14 @@
           "from": {
             "type": "integer",
             "example": 18523,
-            "description": "User ID"
+            "description": "User ID",
+            "format": "int64"
           },
           "to": {
             "type": "integer",
             "example": 90261,
-            "description": "User ID"
+            "description": "User ID",
+            "format": "int64"
           },
           "amount": {
             "type": "string",
@@ -1917,7 +1941,8 @@
         "properties": {
           "id": {
             "type": "integer",
-            "example": 321
+            "example": 321,
+            "format": "int64"
           },
           "name": {
             "type": "string",
@@ -2067,7 +2092,8 @@
                   "properties": {
                     "group_id": {
                       "type": "integer",
-                      "example": 571
+                      "example": 571,
+                      "format": "int64"
                     },
                     "balance": {
                       "type": "array",
@@ -2134,7 +2160,8 @@
           "category_id": {
             "type": "integer",
             "description": "A category id from `get_categories`",
-            "example": 15
+            "example": 15,
+            "format": "int64"
           }
         }
       },
@@ -2143,7 +2170,8 @@
         "properties": {
           "id": {
             "type": "integer",
-            "example": 491923
+            "example": 491923,
+            "format": "int64"
           },
           "first_name": {
             "type": "string",
@@ -2172,7 +2200,8 @@
           },
           "user_id": {
             "type": "integer",
-            "example": 491923
+            "example": 491923,
+            "format": "int64"
           },
           "paid_share": {
             "type": "string",
@@ -2193,7 +2222,8 @@
         "properties": {
           "id": {
             "type": "integer",
-            "example": 79800950
+            "example": 79800950,
+            "format": "int64"
           },
           "content": {
             "type": "string",
@@ -2215,7 +2245,8 @@
           "relation_id": {
             "type": "integer",
             "example": 855870953,
-            "description": "ID of the subject of the comment"
+            "description": "ID of the subject of the comment",
+            "format": "int64"
           },
           "created_at": {
             "type": "string",
@@ -2248,18 +2279,21 @@
                 "type": "integer",
                 "example": 391,
                 "nullable": true,
-                "description": "Null if the expense is not associated with a group."
+                "description": "Null if the expense is not associated with a group.",
+                "format": "int64"
               },
               "friendship_id": {
                 "type": "integer",
                 "example": 4818,
                 "nullable": true,
-                "description": "Null if the expense is not associated with a friendship."
+                "description": "Null if the expense is not associated with a friendship.",
+                "format": "int64"
               },
               "expense_bundle_id": {
                 "type": "integer",
                 "example": 491030,
-                "nullable": true
+                "nullable": true,
+                "format": "int64"
               },
               "description": {
                 "type": "string",
@@ -2338,12 +2372,14 @@
                     "from": {
                       "type": "integer",
                       "description": "ID of the owing user",
-                      "example": 6788709
+                      "example": 6788709,
+                      "format": "int64"
                     },
                     "to": {
                       "type": "integer",
                       "description": "ID of the owed user",
-                      "example": 270896089
+                      "example": 270896089,
+                      "format": "int64"
                     },
                     "amount": {
                       "type": "string",
@@ -2412,7 +2448,8 @@
                 "properties": {
                   "id": {
                     "type": "integer",
-                    "example": 5
+                    "example": 5,
+                    "format": "int64"
                   },
                   "name": {
                     "type": "string",
@@ -2462,7 +2499,8 @@
             "properties": {
               "group_id": {
                 "type": "integer",
-                "description": "The group to put this expense in."
+                "description": "The group to put this expense in.",
+                "format": "int64"
               },
               "split_equally": {
                 "type": "boolean",
@@ -2492,11 +2530,13 @@
             "properties": {
               "group_id": {
                 "type": "integer",
-                "description": "The group to put this expense in, or `0` to create an expense outside of a group."
+                "description": "The group to put this expense in, or `0` to create an expense outside of a group.",
+                "format": "int64"
               },
               "users__0__user_id": {
                 "type": "integer",
-                "example": 54123
+                "example": 54123,
+                "format": "int64"
               },
               "users__0__paid_share": {
                 "type": "string",
@@ -2550,7 +2590,8 @@
         "properties": {
           "id": {
             "type": "integer",
-            "example": 32514315
+            "example": 32514315,
+            "format": "int64"
           },
           "type": {
             "type": "integer"
@@ -2561,7 +2602,8 @@
           },
           "created_by": {
             "type": "integer",
-            "example": 2
+            "example": 2,
+            "format": "int64"
           },
           "source": {
             "type": "object",
@@ -2573,7 +2615,8 @@
               },
               "id": {
                 "type": "integer",
-                "example": 865077
+                "example": 865077,
+                "format": "int64"
               },
               "url": {
                 "type": "string",
@@ -2603,7 +2646,8 @@
         "properties": {
           "id": {
             "type": "integer",
-            "example": 48
+            "example": 48,
+            "format": "int64"
           },
           "name": {
             "type": "string",

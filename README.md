@@ -70,9 +70,27 @@ The script currently:
 4. Gives every schema and response exactly one PascalCase name (for example `User`, `Expense`, `ByShares`), so the
    generated C# types get clean names. Names that need a manual choice are listed as overrides in the script
    (`schemas/expense/common.yaml` becomes `ExpenseCommon`).
-5. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
+5. Applies `openapi/patches.json` to fix known errors in the upstream spec (see below) and writes the result to
+   `openapi/splitwise.bundled.json`.
+6. Writes the imported commit and its date to `openapi/SPEC_VERSION`.
 
 Running it twice for the same commit produces no changes. Set `GITHUB_TOKEN` if you hit the GitHub API rate limit.
+
+### Fixing errors in the upstream spec
+
+Errors in the upstream spec (for example IDs declared as 32-bit integers) are fixed in `openapi/patches.json`,
+never in generated code. The file is an [RFC 6902 JSON Patch](https://datatracker.ietf.org/doc/html/rfc6902)
+supporting `add`, `remove`, `replace` and `test`, applied to the bundled spec after renaming, so paths use the
+final names:
+
+```json
+{"op": "add", "path": "/components/schemas/User/properties/id/format", "value": "int64"}
+```
+
+To add a patch: add the operation to `patches.json`, explain it in `openapi/patches.md`, and run the update script.
+When a patch no longer applies because upstream changed, the update fails and names the operation. Fix or remove
+it and run the script again. To patch an array element by position, put a `test` operation in front of it (as the
+existing query parameter patches do), so a reordering upstream fails instead of patching the wrong element.
 
 The files in `openapi/` belong to Splitwise and are not covered by this project's MIT license (see `NOTICE`).
 

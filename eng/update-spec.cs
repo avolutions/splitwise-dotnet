@@ -137,6 +137,13 @@ NormalizeComponentNames(spec, "schemas", new Dictionary<string, string>
 });
 NormalizeComponentNames(spec, "responses", new Dictionary<string, string>());
 
+// 4. Fix known errors in the upstream spec with openapi/patches.json (RFC 6902 JSON Patch, reasons in patches.md).
+//    Paths in the patches use the normalized names from step 3.
+var patches = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(openApiDirectory, "patches.json"))) as JsonArray
+    ?? throw new InvalidOperationException("openapi/patches.json must contain a JSON array.");
+ApplyJsonPatch(spec, patches);
+Console.WriteLine($"  applied {patches.Count} operations from openapi/patches.json");
+
 var bundledJson = spec.ToJsonString(new JsonSerializerOptions
 {
     WriteIndented = true,
@@ -239,6 +246,102 @@ static void RewriteReferences(JsonNode? node, string prefix, Dictionary<string, 
                 RewriteReferences(child, prefix, renames);
             }
             break;
+    }
+}
+
+// Minimal RFC 6902 JSON Patch: add, remove, replace and test. Any operation that does not apply fails the update,
+// so a patch that no longer matches upstream is noticed instead of silently skipped.
+static void ApplyJsonPatch(JsonNode document, JsonArray operations)
+{
+    for (var i = 0; i < operations.Count; i++)
+    {
+        var operation = operations[i] as JsonObject;
+        var op = operation?["op"]?.GetValue<string>();
+        var path = operation?["path"]?.GetValue<string>();
+        try
+        {
+            if (operation is null || op is null || path is null || !path.StartsWith('/'))
+            {
+                throw new InvalidOperationException("needs \"op\" and a \"path\" starting with '/'");
+            }
+
+            // Walk to the parent of the target. JSON Pointer escapes '/' as ~1 and '~' as ~0.
+            var tokens = path[1..].Split('/').Select(token => token.Replace("~1", "/", StringComparison.Ordinal).Replace("~0", "~", StringComparison.Ordinal)).ToArray();
+            var parent = document;
+            foreach (var token in tokens[..^1])
+            {
+                parent = GetChild(parent, token);
+            }
+            var key = tokens[^1];
+            var value = operation["value"]?.DeepClone();
+
+            switch (op)
+            {
+                case "test":
+                    if (!JsonNode.DeepEquals(GetChild(parent, key), value))
+                    {
+                        throw new InvalidOperationException($"expected {value?.ToJsonString() ?? "null"} but found {GetChild(parent, key)?.ToJsonString() ?? "null"}");
+                    }
+                    break;
+                case "add" when parent is JsonObject obj:
+                    obj[key] = value;
+                    break;
+                case "add" when parent is JsonArray array:
+                    if (key == "-")
+                    {
+                        array.Add(value);
+                    }
+                    else
+                    {
+                        array.Insert(ParseIndex(array, key, allowEnd: true), value);
+                    }
+                    break;
+                case "replace":
+                    _ = GetChild(parent, key); // must exist
+                    if (parent is JsonObject replaceObj)
+                    {
+                        replaceObj[key] = value;
+                    }
+                    else
+                    {
+                        parent.AsArray()[ParseIndex(parent.AsArray(), key, allowEnd: false)] = value;
+                    }
+                    break;
+                case "remove":
+                    _ = GetChild(parent, key); // must exist
+                    if (parent is JsonObject removeObj)
+                    {
+                        removeObj.Remove(key);
+                    }
+                    else
+                    {
+                        parent.AsArray().RemoveAt(ParseIndex(parent.AsArray(), key, allowEnd: false));
+                    }
+                    break;
+                default:
+                    throw new InvalidOperationException($"unsupported operation '{op}' (supported: add, remove, replace, test)");
+            }
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or KeyNotFoundException)
+        {
+            throw new InvalidOperationException($"openapi/patches.json, operation {i} ({op} {path}): {exception.Message}", exception);
+        }
+    }
+
+    static JsonNode GetChild(JsonNode node, string token) => node switch
+    {
+        JsonObject obj when obj.TryGetPropertyValue(token, out var child) && child is not null => child,
+        JsonArray array => array[ParseIndex(array, token, allowEnd: false)]
+            ?? throw new KeyNotFoundException($"'{token}' is null"),
+        _ => throw new KeyNotFoundException($"'{token}' not found"),
+    };
+
+    static int ParseIndex(JsonArray array, string token, bool allowEnd)
+    {
+        var max = allowEnd ? array.Count : array.Count - 1;
+        return int.TryParse(token, out var index) && index >= 0 && index <= max
+            ? index
+            : throw new KeyNotFoundException($"array index '{token}' out of range");
     }
 }
 
