@@ -62,9 +62,14 @@ Every rejected request throws a `SplitwiseApiException` (a subclass of `HttpRequ
 
 - `StatusCode`: the HTTP status. Splitwise reports failed writes as HTTP 200 with an `errors` object, or with
   `"success": false`; those throw too, with `StatusCode` 200.
-- `Errors`: all error messages, flattened into readable text.
-- `FieldErrors`: messages per request field, for example `cost`.
+- `Errors`: all error messages, flattened into readable text. Messages about a request field are prefixed with its
+  name, for example `cost: must be positive`.
+- `FieldErrors`: messages per request field, for example `FieldErrors["cost"]`. General messages are only in
+  `Errors`.
 - `RawResponse`: the response body, cut off after 4096 characters.
+
+A response that cannot be read (an empty body, invalid JSON, or JSON of an unexpected shape) also throws a
+`SplitwiseApiException`, with the reading error as `InnerException`.
 
 Specific statuses have their own subclass: `SplitwiseAuthenticationException` (401), `SplitwiseForbiddenException`
 (403), `SplitwiseNotFoundException` (404) and `SplitwiseRateLimitException` (429, with `RetryAfter`).

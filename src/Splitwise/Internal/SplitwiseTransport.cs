@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization.Metadata;
+
 namespace Splitwise.Internal;
 
 /// <summary>
@@ -28,13 +30,37 @@ internal sealed class SplitwiseTransport : IDisposable
     /// </summary>
     /// <exception cref="TaskCanceledException">The request timed out; the inner exception is a <see cref="TimeoutException"/>.</exception>
     /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
-    public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    public Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+        WithTimeoutAsync(token => _invoker.SendAsync(Resolve(request), token), cancellationToken);
+
+    /// <summary>
+    /// Sends a request and reads the response as <typeparamref name="T"/>. The timeout covers reading the body too.
+    /// </summary>
+    /// <exception cref="SplitwiseApiException">Splitwise rejected the request, see <see cref="ResponseReader.ReadAsync"/>.</exception>
+    /// <exception cref="TaskCanceledException">The request timed out; the inner exception is a <see cref="TimeoutException"/>.</exception>
+    /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
+    public Task<T> SendAsync<T>(HttpRequestMessage request, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken) =>
+        WithTimeoutAsync(
+            async token =>
+            {
+                using var response = await _invoker.SendAsync(Resolve(request), token).ConfigureAwait(false);
+                return await ResponseReader.ReadAsync(response, typeInfo, token).ConfigureAwait(false);
+            },
+            cancellationToken);
+
+    public void Dispose() => _invoker.Dispose();
+
+    private HttpRequestMessage Resolve(HttpRequestMessage request)
     {
         if (request.RequestUri is { IsAbsoluteUri: false } relative)
         {
             request.RequestUri = new Uri(_baseAddress, relative);
         }
+        return request;
+    }
 
+    private async Task<T> WithTimeoutAsync<T>(Func<CancellationToken, Task<T>> operation, CancellationToken cancellationToken)
+    {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         if (_timeout != Timeout.InfiniteTimeSpan)
         {
@@ -43,7 +69,7 @@ internal sealed class SplitwiseTransport : IDisposable
 
         try
         {
-            return await _invoker.SendAsync(request, timeout.Token).ConfigureAwait(false);
+            return await operation(timeout.Token).ConfigureAwait(false);
         }
         catch (OperationCanceledException exception) when (!cancellationToken.IsCancellationRequested && timeout.IsCancellationRequested)
         {
@@ -52,6 +78,4 @@ internal sealed class SplitwiseTransport : IDisposable
             throw new TaskCanceledException(message, new TimeoutException(message, exception));
         }
     }
-
-    public void Dispose() => _invoker.Dispose();
 }
