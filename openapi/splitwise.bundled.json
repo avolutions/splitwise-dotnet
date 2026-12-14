@@ -2746,28 +2746,7 @@
         "type": "object",
         "properties": {
           "comment": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Comment"
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "relation_id": {
-                    "example": 5123
-                  },
-                  "comment_type": {
-                    "example": "User"
-                  },
-                  "content": {
-                    "example": "Does this include the delivery fee?"
-                  },
-                  "user": {
-                    "$ref": "#/components/schemas/CommentUser"
-                  }
-                }
-              }
-            ]
+            "$ref": "#/components/schemas/Comment"
           }
         }
       },
@@ -2775,25 +2754,7 @@
         "type": "object",
         "properties": {
           "comment": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Comment"
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "comment_type": {
-                    "example": "User"
-                  },
-                  "content": {
-                    "example": "Does this include the delivery fee?"
-                  },
-                  "user": {
-                    "$ref": "#/components/schemas/CommentUser"
-                  }
-                }
-              }
-            ]
+            "$ref": "#/components/schemas/Comment"
           }
         }
       },

@@ -1,3 +1,6 @@
+using System.Globalization;
+using System.Text;
+
 namespace Splitwise.Internal;
 
 /// <summary>
@@ -6,19 +9,35 @@ namespace Splitwise.Internal;
 internal sealed record Endpoint(HttpMethod Method, string Path)
 {
     /// <summary>
-    /// Creates a request with a URI relative to the base address, for example <c>get_user/42</c>.
+    /// Creates a request with a URI relative to the base address, for example <c>get_user/42</c> or
+    /// <c>get_comments?expense_id=42</c>.
     /// </summary>
     /// <param name="id">The value for the <c>{id}</c> path parameter, if the path has one.</param>
     /// <param name="content">The request body, if any.</param>
-    public HttpRequestMessage CreateRequest(long? id = null, HttpContent? content = null)
+    /// <param name="query">Query parameters, already formatted as text. Pairs with a null value are left out.</param>
+    public HttpRequestMessage CreateRequest(
+        long? id = null,
+        HttpContent? content = null,
+        IEnumerable<KeyValuePair<string, string?>>? query = null)
     {
-        var path = Path.TrimStart('/');
-        if (path.Contains("{id}", StringComparison.Ordinal))
+        var path = new StringBuilder(Path.TrimStart('/'));
+        if (Path.Contains("{id}", StringComparison.Ordinal))
         {
-            path = path.Replace("{id}", (id ?? throw new ArgumentNullException(nameof(id), $"{Path} needs an id.")).ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
+            var value = id ?? throw new ArgumentNullException(nameof(id), $"{Path} needs an id.");
+            path.Replace("{id}", value.ToString(CultureInfo.InvariantCulture));
         }
 
-        return new HttpRequestMessage(Method, new Uri(path, UriKind.Relative)) { Content = content };
+        var separator = '?';
+        foreach (var (name, value) in query ?? [])
+        {
+            if (value is not null)
+            {
+                path.Append(separator).Append(Uri.EscapeDataString(name)).Append('=').Append(Uri.EscapeDataString(value));
+                separator = '&';
+            }
+        }
+
+        return new HttpRequestMessage(Method, new Uri(path.ToString(), UriKind.Relative)) { Content = content };
     }
 
     public override string ToString() => $"{Method} {Path}";

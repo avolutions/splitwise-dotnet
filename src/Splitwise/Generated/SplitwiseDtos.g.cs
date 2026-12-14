@@ -1354,7 +1354,7 @@ namespace Splitwise.Generated
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("comment")]
-        public Comment2? Comment { get; set; } = default!;
+        public Comment? Comment { get; set; } = default!;
 
         private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 
@@ -1372,7 +1372,7 @@ namespace Splitwise.Generated
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("comment")]
-        public Comment3? Comment { get; set; } = default!;
+        public Comment? Comment { get; set; } = default!;
 
         private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 
@@ -1793,39 +1793,6 @@ namespace Splitwise.Generated
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
             set { _additionalProperties = value; }
         }
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.8.0.0 (NJsonSchema v11.6.2.0 (Newtonsoft.Json v13.0.0.0))")]
-    internal partial class Comment2 : Comment
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("relation_id")]
-        public object? Relation_id { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("comment_type")]
-        public object? Comment_type { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("content")]
-        public object? Content { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("user")]
-        public CommentUser? User { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.8.0.0 (NJsonSchema v11.6.2.0 (Newtonsoft.Json v13.0.0.0))")]
-    internal partial class Comment3 : Comment
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("comment_type")]
-        public object? Comment_type { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("content")]
-        public object? Content { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("user")]
-        public CommentUser? User { get; set; } = default!;
 
     }
 

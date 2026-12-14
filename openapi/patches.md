@@ -35,6 +35,14 @@ Counts and sizes stay 32-bit: `limit`, `offset`, `notifications_count`, `comment
 `example`. Without a type, generators turn them into `object` properties that hide `Category.id` and
 `Category.name`. Both are removed, so the typed properties from `Category` apply.
 
+## `create_comment` and `delete_comment` re-declare comment fields without a type
+
+Both responses describe `comment` as `allOf: [Comment, {...}]`, where the second part only repeats `relation_id`,
+`comment_type`, `content` and `user` with an `example` (or the same `CommentUser` reference). As with
+`ParentCategory`, the untyped properties would become `object` and hide the typed ones, so `content` and
+`comment_type` could not be read. `comment` is replaced with a plain reference to `Comment`; the `test` operations
+before each replacement fail the update if upstream changes this shape.
+
 ## `get_expenses`: `updated_after` has format `update-time`
 
 `update-time` is not a format; every other date parameter uses `date-time`. Replaced with `date-time`.

@@ -16,4 +16,7 @@ public interface ISplitwiseClient
 
     /// <summary>Friends: list, read, add and remove friends.</summary>
     IFriendsClient Friends { get; }
+
+    /// <summary>Comments: read, write and delete comments on expenses.</summary>
+    ICommentsClient Comments { get; }
 }

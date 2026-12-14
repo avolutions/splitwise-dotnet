@@ -5,7 +5,7 @@ An **unofficial** .NET client library for the [Splitwise API v3.0](https://dev.s
 This project is not affiliated with, endorsed by, or supported by Splitwise, Inc. Using the Splitwise API
 means accepting the [Splitwise API Terms of Use](https://dev.splitwise.com/#section/Terms-of-Use).
 
-> **Status: work in progress.** The user, group and friend endpoints work so far (see Calling the API). This README
+> **Status: work in progress.** The user, group, friend and comment endpoints work so far (see Calling the API). This README
 > describes what works today and is updated as features land.
 
 ## Creating a client
@@ -58,6 +58,9 @@ Available today:
 | `client.Friends.CreateAsync(request)` | `POST /create_friend` |
 | `client.Friends.CreateManyAsync(requests)` | `POST /create_friends` |
 | `client.Friends.DeleteAsync(id)` | `POST /delete_friend/{id}` |
+| `client.Comments.ListAsync(expenseId)` | `GET /get_comments` |
+| `client.Comments.CreateAsync(expenseId, content)` | `POST /create_comment` |
+| `client.Comments.DeleteAsync(id)` | `POST /delete_comment/{id}` |
 
 ```csharp
 CurrentUser me = await client.Users.GetCurrentAsync();
@@ -119,6 +122,19 @@ await client.Friends.DeleteAsync(grace.Id);
 
 If Splitwise reports an error for one of the users in `CreateManyAsync`, the call throws, even though the other users
 may have been added. Call `ListAsync` to see the result.
+
+Comments:
+
+```csharp
+foreach (Comment comment in await client.Comments.ListAsync(expenseId))
+{
+    // CommentType.System marks the notes Splitwise writes when an expense changes.
+    Console.WriteLine($"{comment.User?.FirstName ?? "Splitwise"} ({comment.CommentType}): {comment.Content}");
+}
+
+Comment question = await client.Comments.CreateAsync(expenseId, "Does this include the delivery fee?");
+Comment deleted = await client.Comments.DeleteAsync(question.Id); // returns the comment, with DeletedAt set
+```
 
 Models are immutable records in `Splitwise.Models`. IDs are `long`. Enum properties have an `Unknown` member, used
 when Splitwise sends a value this version does not know yet, so new values never break your code.
