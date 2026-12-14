@@ -60,3 +60,13 @@ generated_code = true
 
 [*.g.cs]
 generated_code = true
+
+# Tests and samples are applications, not library code:
+# no ConfigureAwait(false) and no XML docs needed
+[{tests,samples}/**.cs]
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.CS1591.severity = none
+
+# Test method names use underscores (Method_Condition_Result)
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none

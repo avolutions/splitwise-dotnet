@@ -20,6 +20,9 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Needed in every project so the compiler reports unused usings (IDE0005) during build.
+         Missing docs (CS1591) are only enforced for src/, see .editorconfig. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <!-- Reproducible builds and SourceLink (built into the .NET SDK for GitHub repositories) -->
