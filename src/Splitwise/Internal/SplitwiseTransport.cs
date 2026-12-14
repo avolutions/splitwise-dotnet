@@ -62,46 +62,65 @@ internal sealed class SplitwiseTransport : IDisposable
     /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
     public async Task<T> SendAsync<T>(Func<HttpRequestMessage> createRequest, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken)
     {
-        for (var attempt = 0; ; attempt++)
+        var next = createRequest();
+        using var operation = SplitwiseTelemetry.Start(next, _timeProvider);
+        try
         {
-            using var request = Resolve(createRequest());
-            var canRetry = request.Method == HttpMethod.Get && attempt < _maxRetries;
+            for (var attempt = 0; ; attempt++)
+            {
+                using var request = Resolve(next ?? createRequest());
+                next = null;
+                var canRetry = request.Method == HttpMethod.Get && attempt < _maxRetries;
+                HttpStatusCode? status = null;
 
-            var (done, result, retryDelay) = await WithTimeoutAsync(
-                async token =>
-                {
-                    HttpResponseMessage response;
-                    try
+                var (done, result, retryDelay) = await WithTimeoutAsync(
+                    async token =>
                     {
-                        response = await _invoker.SendAsync(request, token).ConfigureAwait(false);
-                    }
-                    catch (HttpRequestException) when (canRetry && !token.IsCancellationRequested)
-                    {
-                        return (false, default(T), Backoff(attempt));
-                    }
-
-                    using (response)
-                    {
-                        if (canRetry && response.StatusCode is HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable)
+                        HttpResponseMessage response;
+                        try
                         {
-                            var delay = ResponseReader.RetryAfter(response, _timeProvider) ?? Backoff(attempt);
-                            if (_timeout == Timeout.InfiniteTimeSpan || delay <= _timeout)
-                            {
-                                return (false, default(T), delay);
-                            }
+                            response = await _invoker.SendAsync(request, token).ConfigureAwait(false);
+                        }
+                        catch (HttpRequestException) when (canRetry && !token.IsCancellationRequested)
+                        {
+                            return (false, default(T), Backoff(attempt));
                         }
 
-                        return (true, await ResponseReader.ReadAsync(response, typeInfo, token, _timeProvider).ConfigureAwait(false), TimeSpan.Zero);
-                    }
-                },
-                cancellationToken).ConfigureAwait(false);
+                        using (response)
+                        {
+                            status = response.StatusCode;
+                            if (canRetry && response.StatusCode is HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable)
+                            {
+                                var delay = ResponseReader.RetryAfter(response, _timeProvider) ?? Backoff(attempt);
+                                if (_timeout == Timeout.InfiniteTimeSpan || delay <= _timeout)
+                                {
+                                    return (false, default(T), delay);
+                                }
+                            }
 
-            if (done)
-            {
-                return result!;
+                            return (true, await ResponseReader.ReadAsync(response, typeInfo, token, _timeProvider).ConfigureAwait(false), TimeSpan.Zero);
+                        }
+                    },
+                    cancellationToken).ConfigureAwait(false);
+
+                if (done)
+                {
+                    operation.Succeeded(status!.Value);
+                    return result!;
+                }
+
+                operation.Retrying(status, retryDelay);
+                await Task.Delay(retryDelay, _timeProvider, cancellationToken).ConfigureAwait(false);
             }
-
-            await Task.Delay(retryDelay, _timeProvider, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception exception)
+        {
+            operation.Failed(exception);
+            throw;
+        }
+        finally
+        {
+            next?.Dispose();
         }
     }
 

@@ -37,7 +37,9 @@ internal sealed record Endpoint(HttpMethod Method, string Path)
             }
         }
 
-        return new HttpRequestMessage(Method, new Uri(path.ToString(), UriKind.Relative)) { Content = content };
+        var request = new HttpRequestMessage(Method, new Uri(path.ToString(), UriKind.Relative)) { Content = content };
+        request.Options.Set(SplitwiseTelemetry.EndpointKey, this);
+        return request;
     }
 
     public override string ToString() => $"{Method} {Path}";

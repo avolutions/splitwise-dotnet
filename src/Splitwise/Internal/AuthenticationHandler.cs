@@ -48,8 +48,6 @@ internal sealed class AuthenticationHandler : DelegatingHandler
     {
         var assembly = typeof(AuthenticationHandler).Assembly;
         var packageId = assembly.GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "PackageId")?.Value ?? "Splitwise";
-        var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0";
-        var plus = version.IndexOf('+', StringComparison.Ordinal); // drop the "+<commit>" suffix added by SourceLink
-        return $"{packageId}/{(plus >= 0 ? version[..plus] : version)}";
+        return $"{packageId}/{SplitwiseTelemetry.Version}";
     }
 }
