@@ -61,11 +61,40 @@ Expense brunch = await client.Expenses.CreateAsync(
     ExpenseRequest.SplitEqually(groupId: 391, cost: 25m, description: "Brunch") with { CurrencyCode = "EUR" });
 ```
 
-With dependency injection, register the client once and inject `ISplitwiseClient`:
+With dependency injection (package `Avolutions.Splitwise.Extensions.DependencyInjection`), register the client once
+and inject `ISplitwiseClient` wherever you need it:
 
 ```csharp
+// Program.cs
 builder.Services.AddSplitwiseClient(builder.Configuration.GetSection("Splitwise"));
+builder.Services.AddScoped<BalanceService>();
+
+// BalanceService.cs
+public sealed class BalanceService(ISplitwiseClient splitwise)
+{
+    public async Task<decimal> GetOpenBalanceAsync(string currency, CancellationToken cancellationToken)
+    {
+        var friends = await splitwise.Friends.ListAsync(cancellationToken);
+        return friends.SelectMany(f => f.Balance).Where(b => b.CurrencyCode == currency).Sum(b => b.Amount);
+    }
+}
 ```
+
+The settings come from configuration, so the key stays out of your code. Set it as the environment variable
+`Splitwise__ApiKey` or with `dotnet user-secrets set Splitwise:ApiKey <key>`, and other options in `appsettings.json`:
+
+```json
+{
+  "Splitwise": {
+    "Timeout": "00:00:30",
+    "MaxRetries": 2
+  }
+}
+```
+
+A missing key stops the application at startup, not at the first call. See
+[Dependency injection](https://github.com/avolutions/splitwise-dotnet/blob/main/docs/dependency-injection.md) for all
+options.
 
 ## With OAuth
 
