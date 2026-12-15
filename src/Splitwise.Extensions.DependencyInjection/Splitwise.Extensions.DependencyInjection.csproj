@@ -4,7 +4,7 @@
     <AssemblyName>Splitwise.Extensions.DependencyInjection</AssemblyName>
     <RootNamespace>Splitwise.Extensions.DependencyInjection</RootNamespace>
     <PackageId>$(PackageOwner).Splitwise.Extensions.DependencyInjection</PackageId>
-    <Description>Unofficial dependency injection integration (IHttpClientFactory, options) for the Splitwise .NET client.</Description>
+    <Description>Dependency injection integration (IHttpClientFactory, options) for the Splitwise .NET client.</Description>
   </PropertyGroup>
 
   <ItemGroup>
