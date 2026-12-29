@@ -110,9 +110,11 @@ changes in a way the client cannot read, the contract tests fail and name the en
 ### Weekly update pull request
 
 The workflow `.github/workflows/update-spec.yml` runs the script every Monday at 06:00 UTC, and on demand from the
-Actions tab (optionally with an upstream ref). If anything changed, it commits to the branch `update-spec` and opens a
-pull request against `develop` with the summary as its description, or updates the open one. A failing build or test
-is marked in the pull request title. It never pushes to `develop` or `main` itself.
+Actions tab (optionally with an upstream ref). If anything changed, it commits to the branch
+`chore/update-splitwise-spec` and opens a pull request against `develop` with the summary as its description. While
+that pull request is open, later runs replace the branch and update the pull request, so there is only ever one
+pending update, always against the latest spec. A failing build or test is marked in the pull request title. It never
+pushes to `develop` or `main` itself.
 
 One-time setup: in the repository settings under Actions → General, enable "Allow GitHub Actions to create and
 approve pull requests". Pull requests opened with the built-in token do not trigger other workflows, so `ci.yml` does
