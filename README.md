@@ -173,7 +173,7 @@ The client groups the endpoints like the [API documentation](https://dev.splitwi
 - [Tracing and metrics](https://github.com/avolutions/splitwise-dotnet/blob/main/docs/telemetry.md)
 - Samples: [console app with Native AOT](https://github.com/avolutions/splitwise-dotnet/tree/main/samples/ConsoleNoDi)
   and [worker with dependency injection](https://github.com/avolutions/splitwise-dotnet/tree/main/samples/WorkerWithDi)
-- [Changelog](https://github.com/avolutions/splitwise-dotnet/blob/main/CHANGELOG.md)
+- [Releases](https://github.com/avolutions/splitwise-dotnet/releases): what changed in each version
 - [Contributing](https://github.com/avolutions/splitwise-dotnet/blob/main/CONTRIBUTING.md): building, testing,
   updating the API spec and releasing
 

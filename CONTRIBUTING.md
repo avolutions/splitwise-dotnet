@@ -153,15 +153,21 @@ The files in `openapi/` belong to Splitwise and are not covered by this project'
 
 ## Versioning and releases
 
-The version of both packages is set by hand in `Directory.Build.props` (`<Version>`), following
-[Semantic Versioning](https://semver.org/). To release:
+Versions follow [Semantic Versioning](https://semver.org/). Both packages share the `<Version>` in
+`Directory.Build.props`, which is set from the release branch name. To release:
 
-1. On `develop`, set the new `<Version>` and add its section to `CHANGELOG.md`.
-2. Merge `develop` into `main`.
+1. Create the branch `release/<version>` from `develop`, for example `release/0.2.0`, and push it.
+   `.github/workflows/release-branch.yml` sets `<Version>` to `0.2.0` and commits it to the branch. A name that is not
+   a version (`major.minor.patch`, optionally with a pre-release suffix such as `-beta.1`) fails the workflow.
+2. Merge the changes for the release into the release branch through pull requests.
+3. Merge the release branch into `main` with a pull request (a merge commit, not squash), and into `develop` so it
+   has the changes too.
 
 When a new version reaches `main`, `.github/workflows/publish.yml` builds, tests and packs, pushes both packages to
-nuget.org, and creates the GitHub release `v<Version>` with the packages attached. Pushes that keep the same version
-do nothing. A failed run can be started again from the Actions tab; packages already on nuget.org are skipped.
+nuget.org, and creates the GitHub release `v<Version>` with the packages attached. The release notes are generated
+from the pull requests merged since the previous release, so give pull requests meaningful titles (Conventional
+Commits, for example `feat: add ...`). Pushes that keep the same version do nothing. A failed run can be started
+again from the Actions tab; packages already on nuget.org are skipped.
 
 The workflow signs in to nuget.org with [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing),
 so no API key is stored in GitHub. One-time setup:
