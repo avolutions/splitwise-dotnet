@@ -16,7 +16,7 @@
     <PackageProjectUrl>https://github.com/avolutions/splitwise-dotnet</PackageProjectUrl>
     <PackageTags>splitwise;api;client;expenses;sdk</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>https://github.com/avolutions/splitwise-dotnet/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PackageReleaseNotes>https://github.com/avolutions/splitwise-dotnet/releases</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

@@ -110,9 +110,11 @@ changes in a way the client cannot read, the contract tests fail and name the en
 ### Weekly update pull request
 
 The workflow `.github/workflows/update-spec.yml` runs the script every Monday at 06:00 UTC, and on demand from the
-Actions tab (optionally with an upstream ref). If anything changed, it commits to the branch `update-spec` and opens a
-pull request against `develop` with the summary as its description, or updates the open one. A failing build or test
-is marked in the pull request title. It never pushes to `develop` or `main` itself.
+Actions tab (optionally with an upstream ref). If anything changed, it commits to the branch
+`chore/update-splitwise-spec` and opens a pull request against `develop` with the summary as its description. While
+that pull request is open, later runs replace the branch and update the pull request, so there is only ever one
+pending update, always against the latest spec. A failing build or test is marked in the pull request title. It never
+pushes to `develop` or `main` itself.
 
 One-time setup: in the repository settings under Actions → General, enable "Allow GitHub Actions to create and
 approve pull requests". Pull requests opened with the built-in token do not trigger other workflows, so `ci.yml` does
@@ -151,15 +153,25 @@ The files in `openapi/` belong to Splitwise and are not covered by this project'
 
 ## Versioning and releases
 
-The version of both packages is set by hand in `Directory.Build.props` (`<Version>`), following
-[Semantic Versioning](https://semver.org/). To release:
+Versions follow [Semantic Versioning](https://semver.org/). Both packages share the `<Version>` in
+`Directory.Build.props`, which is set from the release branch name. To release:
 
-1. On `develop`, set the new `<Version>` and add its section to `CHANGELOG.md`.
-2. Merge `develop` into `main`.
+1. Create the branch `release/<version>` from `develop`, for example `release/0.2.0`, and push it.
+   `.github/workflows/release-branch.yml` sets `<Version>` to `0.2.0` and commits it to the branch. A name that is not
+   a version (`major.minor.patch`, optionally with a pre-release suffix such as `-beta.1`) fails the workflow.
+2. Merge the changes for the release into the release branch through pull requests.
+3. Merge the release branch into `develop` with a pull request. The release branch can be deleted afterwards.
+4. Merge `develop` into `main` with a pull request. Use a merge commit, not squash, so `main` and `develop` keep the
+   same history.
+
+`main` only ever receives changes from `develop`. Wait with other merges into `develop` until the release is out, or
+they are released with it.
 
 When a new version reaches `main`, `.github/workflows/publish.yml` builds, tests and packs, pushes both packages to
-nuget.org, and creates the GitHub release `v<Version>` with the packages attached. Pushes that keep the same version
-do nothing. A failed run can be started again from the Actions tab; packages already on nuget.org are skipped.
+nuget.org, and creates the GitHub release `v<Version>` with the packages attached. The release notes are generated
+from the pull requests merged since the previous release, so give pull requests meaningful titles (Conventional
+Commits, for example `feat: add ...`). Pushes that keep the same version do nothing. A failed run can be started
+again from the Actions tab; packages already on nuget.org are skipped.
 
 The workflow signs in to nuget.org with [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing),
 so no API key is stored in GitHub. One-time setup:

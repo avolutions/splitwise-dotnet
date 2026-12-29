@@ -1,0 +1,39 @@
+name: Release branch
+
+# Sets <Version> in Directory.Build.props from the name of a release/<version> branch, for example
+# release/0.2.0 -> 0.2.0, and commits it to that branch. Runs on every push to a release branch and does nothing if the
+# version is already set. Commits made with the built-in token do not start workflows, so this never runs in a loop.
+on:
+  push:
+    branches:
+      - release/**
+
+permissions:
+  contents: write
+
+jobs:
+  set-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set the version from the branch name
+        run: |
+          version="${GITHUB_REF_NAME#release/}"
+          if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::'$GITHUB_REF_NAME' is not release/<major.minor.patch>, for example release/0.2.0."
+            exit 1
+          fi
+
+          current=$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' Directory.Build.props)
+          if [ "$current" = "$version" ]; then
+            echo "Version is already $version."
+            exit 0
+          fi
+
+          sed -i "s|<Version>.*</Version>|<Version>$version</Version>|" Directory.Build.props
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: set version to $version"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "Version changed from $current to $version."

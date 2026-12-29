@@ -21,7 +21,7 @@ concurrency:
 
 env:
   BASE_BRANCH: develop
-  UPDATE_BRANCH: update-spec
+  UPDATE_BRANCH: chore/update-splitwise-spec
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
