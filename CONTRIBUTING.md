@@ -160,8 +160,12 @@ Versions follow [Semantic Versioning](https://semver.org/). Both packages share 
    `.github/workflows/release-branch.yml` sets `<Version>` to `0.2.0` and commits it to the branch. A name that is not
    a version (`major.minor.patch`, optionally with a pre-release suffix such as `-beta.1`) fails the workflow.
 2. Merge the changes for the release into the release branch through pull requests.
-3. Merge the release branch into `main` with a pull request (a merge commit, not squash), and into `develop` so it
-   has the changes too.
+3. Merge the release branch into `develop` with a pull request. The release branch can be deleted afterwards.
+4. Merge `develop` into `main` with a pull request. Use a merge commit, not squash, so `main` and `develop` keep the
+   same history.
+
+`main` only ever receives changes from `develop`. Wait with other merges into `develop` until the release is out, or
+they are released with it.
 
 When a new version reaches `main`, `.github/workflows/publish.yml` builds, tests and packs, pushes both packages to
 nuget.org, and creates the GitHub release `v<Version>` with the packages attached. The release notes are generated
